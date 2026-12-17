@@ -60,7 +60,7 @@ for src in sorted(f for d in ('UI','Control','tmp') for f in (root/d).rglob('*.x
                 el.set(k,'/ZM336Preview;component/'+path)
             elif key=='FontSize' and v.startswith('{Binding'):
                 ident=el.get(x+'Name','')
-                size=22 if ident.startswith('Btn_Function') else 23 if ident in ('Label_Statistics61','Label_Statistics62') else 18 if ident=='Label_Title' else 15
+                size=16 if ident=='Btn_Function10' else 18 if ident.startswith('Btn_Function') else 20 if ident in ('Label_Statistics61','Label_Statistics62') else 16 if ident=='Label_Title' else 12 if ident.startswith('Btn_Property') else 14
                 el.set(k,str(size))
     text=E.tostring(view,encoding='unicode')
     text=text.replace('<UserControl ','<UserControl xmlns:preview="clr-namespace:Offline" ',1)

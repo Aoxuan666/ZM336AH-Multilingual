@@ -1,4 +1,4 @@
-﻿<Window x:Class="ZMSYSTEM.UI.SimulatedWindow"
+<Window x:Class="ZMSYSTEM.UI.SimulatedWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -2747,13 +2747,13 @@
                         <GroupBox Grid.Row="3" Header="{lang:Tr 运行}" BorderBrush="#FF216FD4" BorderThickness="1" Foreground="White" Margin="0,0,0,8">
                             <Grid Margin="10,6">
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="{lang:Tr 模拟停顿时间}" Foreground="White" FontSize="14"/></Viewbox>
-                                <TextBox x:Name="Tb_StopTime" Grid.Column="1" CaretBrush="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="24" Width="54" Margin="0,0,6,0" Text="0.1" PreviewTextInput="Tb_StopTime_PreviewTextInput" TextChanged="Tb_StopTime_TextChanged" Background="#22FFFFFF" BorderBrush="#FF28C8EA" Foreground="White" FontSize="14"/>
-                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="sec" Foreground="White" FontSize="14"/>
+                                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,10,0"><TextBlock Text="{lang:Tr 模拟停顿时间}" Foreground="White" FontSize="14"/></Viewbox>
+                                <TextBox x:Name="Tb_StopTime" Grid.Column="1" CaretBrush="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="24" Width="54" Margin="0,0,6,0" Text="0.1" PreviewTextInput="Tb_StopTime_PreviewTextInput" TextChanged="Tb_StopTime_TextChanged" Background="{x:Null}" Foreground="White" FontSize="14"/>
+                                <TextBlock Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Text="sec" Foreground="White" FontSize="14"/>
                             </Grid>
                         </GroupBox>
                         <GroupBox Grid.Row="4" Header="{lang:Tr 单步移动}" BorderBrush="#FF216FD4" BorderThickness="1" Foreground="White" Margin="0,0,0,8">

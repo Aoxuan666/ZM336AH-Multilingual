@@ -1,26 +1,27 @@
-﻿<Window x:Class="ZMSYSTEM.UI.InsertWindow"
+<Window x:Class="ZMSYSTEM.UI.InsertWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ZMSYSTEM.UI"
         mc:Ignorable="d"
-        Title="InsertWindow" Height="155" Width="310" WindowStyle="None" ResizeMode="NoResize" Background="#FFF8FAFC" Topmost="True"
+        Title="InsertWindow" Height="155" Width="310" WindowStyle="None" ResizeMode="NoResize" Background="#FFD197F1" Topmost="True"
         xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
-    <Border BorderBrush="#FFCBD5E1" BorderThickness="1.5" Background="#FFF8FAFC">
+    <Border BorderBrush="#FF787878" BorderThickness="1" Background="#FFD197F1">
         <Grid Margin="14,12">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="{lang:Tr 欲插入编号}" FontSize="14" FontWeight="SemiBold" Foreground="#FF1E293B" Margin="0,0,0,10"/>
+            <TextBlock Grid.Row="0" Text="{lang:Tr 欲插入编号}" FontSize="13" Foreground="Black" Margin="0,0,0,10"/>
             <Grid Grid.Row="1" VerticalAlignment="Center">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="72"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="{lang:Tr '请输入欲插入编号:'}" Foreground="#FF334155"/></Viewbox>
+                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="{lang:Tr '请输入欲插入编号:'}" Foreground="Black"/></Viewbox>
                 <TextBox x:Name="Tb_Number" Grid.Column="1" Height="26" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="1" PreviewTextInput="Tb_Number_PreviewTextInput"/>
             </Grid>
             <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">

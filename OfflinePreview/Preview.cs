@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Reflection;
 using System.IO;
 using System.Linq;
@@ -66,6 +67,9 @@ namespace Offline {
     [STAThread] public static void Main(string[] args){
         bool batch=args.Contains("--check");
         try{
+            FrameworkElement.LanguageProperty.OverrideMetadata(
+                typeof(FrameworkElement),
+                new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
             var app=new Application();
             app.Resources=(ResourceDictionary)Application.LoadComponent(new Uri("Styles.xaml",UriKind.Relative));
             var window=new Preview();
@@ -147,27 +151,31 @@ namespace Offline {
         return tab==null?null:ItemsControl.ItemsControlFromItemContainer(tab) as TabControl;
     }
     FrameworkElement BuildMesPreview(){
-        var root=new Grid{Background=new SolidColorBrush(Color.FromRgb(241,245,249))};
+        var root=new Grid{Background=Brushes.White};
         root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         root.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});
 
-        // Top Card: MES Connection Settings (localized via current language pack)
+        // Top Box: MES Connection Settings (matches original white/gray sharp-border style + tight label-value pairing)
         var cfgCard=new Border{
-            Background=Brushes.White, BorderBrush=new SolidColorBrush(Color.FromRgb(220,229,240)),
-            BorderThickness=new Thickness(1), CornerRadius=new CornerRadius(8),
-            Padding=new Thickness(14,10,14,10), Margin=new Thickness(0,0,0,10)
+            Background=Brushes.White, BorderBrush=Brushes.Gray,
+            BorderThickness=new Thickness(1), CornerRadius=new CornerRadius(0),
+            Padding=new Thickness(12,8,12,8), Margin=new Thickness(0,0,0,8)
         };
         var cfgStack=new StackPanel();
-        var titleRow=new DockPanel{Margin=new Thickness(0,0,0,8)};
-        titleRow.Children.Add(new TextBlock{Text=T("MES连接参数设置"),FontSize=14,FontWeight=FontWeights.SemiBold,Foreground=new SolidColorBrush(Color.FromRgb(29,78,216)),VerticalAlignment=VerticalAlignment.Center});
-        var badge=new Border{Background=new SolidColorBrush(Color.FromRgb(239,246,255)),BorderBrush=new SolidColorBrush(Color.FromRgb(147,197,253)),BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(4),Padding=new Thickness(8,2,8,2),HorizontalAlignment=HorizontalAlignment.Right};
-        badge.Child=new TextBlock{Text=T("离线预览模式 · 模拟MES与本地CSV数据"),FontSize=12,Foreground=new SolidColorBrush(Color.FromRgb(29,78,216))};
+        var titleRow=new DockPanel{Margin=new Thickness(0,0,0,6)};
+        titleRow.Children.Add(new TextBlock{Text=T("MES连接参数设置"),FontSize=14,Foreground=Brushes.Black,VerticalAlignment=VerticalAlignment.Center});
+        var badge=new Border{Background=Brushes.WhiteSmoke,BorderBrush=Brushes.Gray,BorderThickness=new Thickness(1),Padding=new Thickness(6,2,6,2),HorizontalAlignment=HorizontalAlignment.Right};
+        badge.Child=new TextBlock{Text=T("离线预览模式 · 模拟MES与本地CSV数据"),FontSize=12,Foreground=new SolidColorBrush(Color.FromRgb(65,140,240))};
         DockPanel.SetDock(badge,Dock.Right);
         titleRow.Children.Add(badge);
         cfgStack.Children.Add(titleRow);
 
         var form=new Grid();
-        for(int c=0;c<6;c++) form.ColumnDefinitions.Add(new ColumnDefinition{Width=c%2==0?new GridLength(1.1,GridUnitType.Star):new GridLength(1.4,GridUnitType.Star)});
+        for(int p=0;p<3;p++){
+            form.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
+            form.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(p==0?210:150)});
+        }
+        form.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
         for(int r=0;r<3;r++) form.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
 
         var fields=new[]{
@@ -177,39 +185,39 @@ namespace Offline {
         };
         for(int r=0;r<fields.Length;r++){
             for(int p=0;p<3;p++){
-                var lbl=new TextBlock{Text=fields[r][p*2]+":",VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(6,4,6,4),Foreground=new SolidColorBrush(Color.FromRgb(51,65,85)),FontSize=12.5,TextTrimming=TextTrimming.CharacterEllipsis};
+                var lbl=new TextBlock{Text=fields[r][p*2]+":",VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(p==0?2:16,3,6,3),Foreground=Brushes.Black,FontSize=12};
                 Grid.SetRow(lbl,r); Grid.SetColumn(lbl,p*2); form.Children.Add(lbl);
-                var tb=new TextBox{Text=fields[r][p*2+1],Margin=new Thickness(2,3,10,3),MinHeight=25,FontSize=12.5,VerticalContentAlignment=VerticalAlignment.Center,Padding=new Thickness(6,1,6,1)};
+                var tb=new TextBox{Text=fields[r][p*2+1],Margin=new Thickness(0,3,6,3),Height=22,FontSize=12,VerticalContentAlignment=VerticalAlignment.Center,Padding=new Thickness(3,1,3,1)};
                 Grid.SetRow(tb,r); Grid.SetColumn(tb,p*2+1); form.Children.Add(tb);
             }
         }
         cfgStack.Children.Add(form);
 
-        var actionRow=new WrapPanel{Margin=new Thickness(4,8,4,0)};
-        actionRow.Children.Add(new CheckBox{Content=T("启用MES"),IsChecked=true,Margin=new Thickness(0,4,16,4),VerticalAlignment=VerticalAlignment.Center});
-        actionRow.Children.Add(new CheckBox{Content=T("在线模式"),IsChecked=true,Margin=new Thickness(0,4,18,4),VerticalAlignment=VerticalAlignment.Center});
+        var actionRow=new WrapPanel{Margin=new Thickness(2,8,2,0)};
+        actionRow.Children.Add(new CheckBox{Content=T("启用MES"),IsChecked=true,Margin=new Thickness(0,4,14,4),VerticalAlignment=VerticalAlignment.Center});
+        actionRow.Children.Add(new CheckBox{Content=T("在线模式"),IsChecked=true,Margin=new Thickness(0,4,16,4),VerticalAlignment=VerticalAlignment.Center});
         foreach(var label in new[]{T("保存"),T("上传条码"),T("获取条码状态"),T("开启心跳"),T("关闭心跳"),T("上传数据")}){
-            actionRow.Children.Add(new Button{Content=label,Padding=new Thickness(12,4,12,4),Margin=new Thickness(0,2,8,2),MinHeight=28,Background=new SolidColorBrush(Color.FromRgb(239,246,255)),BorderBrush=new SolidColorBrush(Color.FromRgb(147,197,253)),Foreground=new SolidColorBrush(Color.FromRgb(29,78,216)),FontWeight=FontWeights.SemiBold});
+            actionRow.Children.Add(new Button{Content=label,Padding=new Thickness(10,3,10,3),Margin=new Thickness(0,2,8,2),MinHeight=26,Foreground=Brushes.Black});
         }
         cfgStack.Children.Add(actionRow);
         cfgCard.Child=cfgStack;
         Grid.SetRow(cfgCard,0); root.Children.Add(cfgCard);
 
-        // Bottom Card: Local MES Daily CSV Data Table (all 17 localized columns!)
+        // Bottom Box: Local MES Daily CSV Data Table (all 17 localized columns!)
         var csvCard=new Border{
-            Background=Brushes.White, BorderBrush=new SolidColorBrush(Color.FromRgb(220,229,240)),
-            BorderThickness=new Thickness(1), CornerRadius=new CornerRadius(8),
-            Padding=new Thickness(14,10,14,10)
+            Background=Brushes.White, BorderBrush=Brushes.Gray,
+            BorderThickness=new Thickness(1), CornerRadius=new CornerRadius(0),
+            Padding=new Thickness(12,8,12,8)
         };
         var csvGrid=new Grid();
         csvGrid.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         csvGrid.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});
 
-        var csvHead=new DockPanel{Margin=new Thickness(0,0,0,8)};
-        csvHead.Children.Add(new TextBlock{Text=T("本地MES数据记录 (CSV)"),FontSize=14,FontWeight=FontWeights.SemiBold,Foreground=new SolidColorBrush(Color.FromRgb(29,78,216)),VerticalAlignment=VerticalAlignment.Center});
+        var csvHead=new DockPanel{Margin=new Thickness(0,0,0,6)};
+        csvHead.Children.Add(new TextBlock{Text=T("本地MES数据记录 (CSV)"),FontSize=14,Foreground=Brushes.Black,VerticalAlignment=VerticalAlignment.Center});
         var csvBtns=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
-        csvBtns.Children.Add(new Button{Content=T("刷新"),Padding=new Thickness(10,3,10,3),Margin=new Thickness(0,0,8,0),MinHeight=26,Background=new SolidColorBrush(Color.FromRgb(239,246,255)),BorderBrush=new SolidColorBrush(Color.FromRgb(147,197,253)),Foreground=new SolidColorBrush(Color.FromRgb(29,78,216))});
-        csvBtns.Children.Add(new Button{Content=T("导出CSV"),Padding=new Thickness(10,3,10,3),MinHeight=26,Background=new SolidColorBrush(Color.FromRgb(37,99,235)),BorderBrush=new SolidColorBrush(Color.FromRgb(29,78,216)),Foreground=Brushes.White});
+        csvBtns.Children.Add(new Button{Content=T("刷新"),Padding=new Thickness(10,2,10,2),Margin=new Thickness(0,0,8,0),MinHeight=24,Foreground=Brushes.Black});
+        csvBtns.Children.Add(new Button{Content=T("导出CSV"),Padding=new Thickness(10,2,10,2),MinHeight=24,Foreground=new SolidColorBrush(Color.FromRgb(65,140,240))});
         DockPanel.SetDock(csvBtns,Dock.Right);
         csvHead.Children.Add(csvBtns);
         Grid.SetRow(csvHead,0); csvGrid.Children.Add(csvHead);

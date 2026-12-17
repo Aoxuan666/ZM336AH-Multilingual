@@ -1,4 +1,4 @@
-﻿<Page x:Class="ZMSYSTEM.UI.Pages.AutomaticToolChangePage"
+<Page x:Class="ZMSYSTEM.UI.Pages.AutomaticToolChangePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -2074,24 +2074,24 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <RadioButton x:Name="Rb_1Plate" Content="{lang:Tr 1平台}" Margin="0,0,36,0" Checked="Cb_1Plate_Checked" GroupName="Plat" Foreground="White" FontSize="13"/>
-            <RadioButton x:Name="Rb_2Plate" Content="{lang:Tr 2平台}" Checked="Cb_2Plate_Checked" GroupName="Plat" Foreground="White" FontSize="13"/>
+            <RadioButton x:Name="Rb_1Plate" Content="{lang:Tr 1平台}" Margin="0,0,36,0" Checked="Cb_1Plate_Checked" GroupName="Plat" Foreground="White"/>
+            <RadioButton x:Name="Rb_2Plate" Content="{lang:Tr 2平台}" Checked="Cb_2Plate_Checked" GroupName="Plat" Foreground="White"/>
         </StackPanel>
-        <Border Grid.Row="1" BorderBrush="#FFCBD5E1" BorderThickness="1" CornerRadius="4" Margin="4,0,4,4" Background="#FFF1F5F9">
+        <Border Grid.Row="1" BorderThickness="1" Margin="0" Background="#FFC47DFF">
             <Grid x:Name="RCPopupGrid" Margin="6">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="170"/>
                     <ColumnDefinition Width="185"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <ListBox x:Name="Lb_ResolutionCompute" Grid.Column="0" Margin="0,0,6,0" BorderBrush="#FFCBD5E1">
+                <ListBox x:Name="Lb_ResolutionCompute" Grid.Column="0" Margin="0,0,6,0" >
                     <ListBox.ItemContainerStyle>
                         <Style TargetType="ListBoxItem">
                             <Setter Property="Background" Value="White"/>
-                            <Setter Property="Foreground" Value="#FF1E293B"/>
+                            <Setter Property="Foreground" Value="Black"/>
                             <Style.Triggers>
                                 <Trigger Property="IsSelected" Value="True">
-                                    <Setter Property="Background" Value="#FF2563EB"/>
+                                    <Setter Property="Background" Value="Blue"/>
                                     <Setter Property="Foreground" Value="White"/>
                                 </Trigger>
                             </Style.Triggers>
@@ -2099,7 +2099,7 @@
                     </ListBox.ItemContainerStyle>
                 </ListBox>
                 <StackPanel Grid.Column="1" Margin="4,0">
-                    <TextBlock Text="{lang:Tr 设定刀槽坐标}" FontWeight="SemiBold" Foreground="#FF1E293B" FontSize="12" Margin="0,0,0,4" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{lang:Tr 设定刀槽坐标}" Foreground="Black" FontSize="12" Margin="0,0,0,4" TextTrimming="CharacterEllipsis"/>
                     <Grid Margin="0,0,0,4">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="4"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
                         <Button x:Name="Btn_ToCutter1" Grid.Column="0" Content="{lang:Tr 到第一刀槽}" ContentTemplate="{StaticResource CompactCaption}" Height="26" Click="Btn_ToCutter1_Click"/>
@@ -2116,20 +2116,20 @@
                         <ComboBoxItem Content="{lang:Tr 左台板}"/>
                         <ComboBoxItem Content="{lang:Tr 右台板}"/>
                     </ComboBox>
-                    <Border Height="1" Background="#FFCBD5E1" Margin="0,2,0,4"/>
-                    <Label x:Name="Tb_set" Content="{lang:Tr 设定靶标坐标}" ContentTemplate="{StaticResource CompactCaption}" Padding="0,2" FontWeight="SemiBold" Foreground="#FF1E293B" FontSize="12"/>
+                    <Border Height="1" Background="White" Margin="0,2,0,4"/>
+                    <Label x:Name="Tb_set" Content="{lang:Tr 设定靶标坐标}" ContentTemplate="{StaticResource CompactCaption}" Padding="0,2" Foreground="Black" FontSize="12"/>
                     <Grid Margin="0,2,0,6">
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="46"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,4,0"><TextBlock Text="{lang:Tr 相似度}" Foreground="#FF334155" FontSize="12"/></Viewbox>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="{lang:Tr 相似度}" Foreground="Black" FontSize="12"/></Viewbox>
                         <TextBox x:Name="Tb_CutterSimilarity" Grid.Column="1" Height="22" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="3" PreviewTextInput="Tb_Displacement_PreviewTextInput" TextChanged="Tb_CutterSimilarity_TextChanged"/>
-                        <TextBlock Grid.Column="2" Text="%" VerticalAlignment="Center" Margin="4,0,0,0" Foreground="#FF334155"/>
+                        <TextBlock Grid.Column="2" Text="%" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0" Foreground="Black"/>
                     </Grid>
                     <Button x:Name="Btn_GetCamera" Content="{lang:Tr 取像}" ContentTemplate="{StaticResource CompactCaption}" Height="26" Margin="0,0,0,4" Click="Btn_GetCamera_Click"/>
                     <Button x:Name="Btn_SetCutterPos" Content="{lang:Tr 设定标靶1}" ContentTemplate="{StaticResource CompactCaption}" Height="26" Margin="0,0,0,4" Click="Btn_SetCutterPos_Click"/>
                     <Button x:Name="Btn_Save" Content="{lang:Tr 存档}" ContentTemplate="{StaticResource CompactCaption}" Height="26" Margin="0,0,0,4" Click="Btn_Save_Click"/>
-                    <Button x:Name="Btn_Close" Content="{lang:Tr 离开}" ContentTemplate="{StaticResource CompactCaption}" Height="26" Foreground="#FFDC2626" Click="Btn_Close_Click"/>
+                    <Button x:Name="Btn_Close" Content="{lang:Tr 离开}" ContentTemplate="{StaticResource CompactCaption}" Height="26" Foreground="Black" Click="Btn_Close_Click"/>
                 </StackPanel>
-                <Border Grid.Column="2" Margin="6,8,0,8" Background="#FF0F172A" BorderBrush="#FFCBD5E1" BorderThickness="1" CornerRadius="4">
+                <Border Grid.Column="2" Margin="6,8,0,8" Background="Transparent" BorderThickness="0">
                     <Image x:Name="pic" Stretch="Uniform"/>
                 </Border>
             </Grid>

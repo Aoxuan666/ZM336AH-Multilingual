@@ -1,4 +1,4 @@
-﻿<Window x:Class="ZMSYSTEM.UI.CutterSetWindow"
+<Window x:Class="ZMSYSTEM.UI.CutterSetWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -32,22 +32,22 @@
             </Setter>
         </Style>
         <Style x:Key="CutterInput" TargetType="TextBox">
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontSize" Value="16"/>
             <Setter Property="Height" Value="26"/>
             <Setter Property="Width" Value="92"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Background" Value="#33020D24"/>
+            <Setter Property="Background" Value="{x:Null}"/>
             <Setter Property="BorderBrush" Value="#FF25C8E9"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Foreground" Value="#FFE0F2FE"/>
+            <Setter Property="Foreground" Value="#FFCB06F7"/>
             <Setter Property="CaretBrush" Value="White"/>
         </Style>
         <Style x:Key="CutterLabel" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Foreground" Value="#FFF1F5F9"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="White"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="HorizontalAlignment" Value="Right"/>
             <Setter Property="Margin" Value="0,0,12,0"/>
@@ -57,12 +57,12 @@
             <Setter Property="Height" Value="34"/>
             <Setter Property="Margin" Value="5,4"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Foreground" Value="#FF86EFAC"/>
+            <Setter Property="Foreground" Value="#FF5ED926"/>
             <Setter Property="BorderBrush" Value="#FF26C8E9"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="bd" CornerRadius="5" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="8,2">
+                        <Border x:Name="bd" CornerRadius="0" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="8,2">
                             <Border.Background>
                                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                     <GradientStop Color="#FF0B4970" Offset="0"/>
@@ -75,7 +75,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="BorderBrush" Value="#FF7DD3FC"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#FF26C8E9"/>
                                 <Setter TargetName="bd" Property="Opacity" Value="0.92"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
@@ -87,8 +87,11 @@
             </Setter>
         </Style>
     </Window.Resources>
-    <Border BorderBrush="#FF25C8E9" BorderThickness="1.5" Background="#FF071E42">
-        <Grid Margin="16,10,16,12">
+    <Border BorderBrush="#FF787878" BorderThickness="1">
+        <Border BorderThickness="0">
+            <Border.Background><ImageBrush ImageSource="/ZMQX;component/Image/边框.png"/></Border.Background>
+            <Grid Background="#330A67F9" Margin="2,0,2,5">
+                <Grid Margin="14,8,14,10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="34"/>
                 <RowDefinition Height="*"/>
@@ -103,8 +106,8 @@
                     <ColumnDefinition Width="1*"/>
                     <ColumnDefinition Width="1*"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="1" FontSize="15" FontWeight="SemiBold" Foreground="#FF7DD3FC" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 左}"/>
-                <TextBlock Grid.Column="2" FontSize="15" FontWeight="SemiBold" Foreground="#FF7DD3FC" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 右}"/>
+                <TextBlock Grid.Column="1" FontSize="16" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 左}"/>
+                <TextBlock Grid.Column="2" FontSize="16" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 右}"/>
                 <Button x:Name="Btn_Close" Grid.Column="2" Content="" VerticalAlignment="Center" HorizontalAlignment="Right" Height="24" Width="24" Click="Button_Click" Style="{DynamicResource ButtonStyle1}"/>
             </Grid>
 
@@ -203,9 +206,11 @@
                 <Button x:Name="Btn_SawCutterReset" Grid.Row="0" Grid.Column="2" Style="{StaticResource CutterActionBtn}" Content="{lang:Tr 锯片寿命归零钮}" Click="Btn_SawCutterReset_Click"/>
                 <Button x:Name="Btn_ResetCutterNumber" Grid.Row="1" Grid.Column="0" Style="{StaticResource CutterActionBtn}" Content="{lang:Tr 铣刀库存数重置}" Click="Btn_ResetCutterNumber_Click"/>
                 <Button x:Name="Btn_Reset2CutterNumber" Grid.Row="1" Grid.Column="1" Style="{StaticResource CutterActionBtn}" Content="{lang:Tr 铣刀2库存数重置}" Click="Btn_Reset2CutterNumber_Click"/>
-                <TextBlock x:Name="Tb_CutterNumber" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Center" Margin="0,2,0,0" Text="12" FontSize="13" Foreground="#FFCBD5E1"/>
-                <TextBlock x:Name="Tb_CutterNumber2" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" Margin="0,2,0,0" Text="12" FontSize="13" Foreground="#FFCBD5E1"/>
+                <TextBlock x:Name="Tb_CutterNumber" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Center" Margin="0,2,0,0" Text="12" FontSize="13" Foreground="White"/>
+                <TextBlock x:Name="Tb_CutterNumber2" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" Margin="0,2,0,0" Text="12" FontSize="13" Foreground="White"/>
             </Grid>
-        </Grid>
+                </Grid>
+            </Grid>
+        </Border>
     </Border>
 </Window>

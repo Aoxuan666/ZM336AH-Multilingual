@@ -77,6 +77,12 @@ namespace ZMSYSTEM
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            // 还原原版 WPF 默认字体回退语言（不修改线程 CultureInfo.CurrentCulture，保证数字/日期解析一致）
+            FrameworkElement.LanguageProperty.OverrideMetadata(
+                typeof(FrameworkElement),
+                new FrameworkPropertyMetadata(
+                    XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
+
             // 多语言引擎初始化：从外部 Languages\*.json 加载语言包，绝不修改系统 CultureInfo.CurrentCulture
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
             string filePath = Path.Combine(baseDir, "Config", "language.ini");

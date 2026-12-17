@@ -1,4 +1,4 @@
-﻿<Page x:Class="ZMSYSTEM.UI.Pages.resolutionComputePage"
+<Page x:Class="ZMSYSTEM.UI.Pages.resolutionComputePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -2155,15 +2155,15 @@
 
     </Page.Resources>
 
-    <Grid x:Name="RCPopupGrid" Background="#FFF1F5F9" Height="350" Width="540">
+    <Grid x:Name="RCPopupGrid" Background="#FFC47DFF" Height="350" Width="540">
         <Grid.RowDefinitions>
             <RowDefinition Height="34"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Border Grid.Row="0" Background="#FF0F294A">
+        <Border Grid.Row="0" Background="Transparent">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
-                <RadioButton x:Name="Rb_1Plate" Content="{lang:Tr 1平台}" Margin="0,0,28,0" Checked="Cb_1Plate_Checked" GroupName="Plat" Foreground="White" FontSize="13"/>
-                <RadioButton x:Name="Rb_2Plate" Content="{lang:Tr 2平台}" Checked="Cb_2Plate_Checked" GroupName="Plat" Foreground="White" FontSize="13"/>
+                <RadioButton x:Name="Rb_1Plate" Content="{lang:Tr 1平台}" Margin="0,0,28,0" Checked="Cb_1Plate_Checked" GroupName="Plat" Foreground="White"/>
+                <RadioButton x:Name="Rb_2Plate" Content="{lang:Tr 2平台}" Checked="Cb_2Plate_Checked" GroupName="Plat" Foreground="White"/>
             </StackPanel>
         </Border>
         <Grid Grid.Row="1" Margin="12,10">
@@ -2187,10 +2187,10 @@
                     <RowDefinition Height="8"/>
                     <RowDefinition Height="30"/>
                 </Grid.RowDefinitions>
-                <Viewbox Grid.Row="0" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="{lang:Tr 位移}" FontSize="14" FontWeight="SemiBold" Foreground="#FF1E293B"/></Viewbox>
+                <Viewbox Grid.Row="0" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="{lang:Tr 位移}" FontSize="14" Foreground="Black"/></Viewbox>
                 <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBox x:Name="Tb_Displacement" Height="26" Width="58" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="2" PreviewTextInput="Tb_Displacement_PreviewTextInput"/>
-                    <TextBlock Text="mm" VerticalAlignment="Center" Margin="6,0,0,0" FontSize="13" Foreground="#FF334155"/>
+                    <TextBlock Text="mm" VerticalAlignment="Center" Margin="6,0,0,0" Foreground="Black"/>
                 </StackPanel>
                 <Button x:Name="Btn_ResolutionCompute1" Grid.Row="0" Grid.Column="2" Content="{lang:Tr 计算X1}" ContentTemplate="{StaticResource CompactCaption}" Click="Btn_ResolutionCompute1_Click"/>
                 <Button x:Name="Btn_ResolutionCompute2" Grid.Row="2" Grid.Column="2" Content="{lang:Tr 计算Y1}" ContentTemplate="{StaticResource CompactCaption}" Click="Btn_ResolutionCompute2_Click"/>
@@ -2205,12 +2205,12 @@
                     <ColumnDefinition Width="16"/>
                     <ColumnDefinition Width="1*"/>
                 </Grid.ColumnDefinitions>
-                <ListBox x:Name="Lb_ResolutionCompute" Grid.Column="0" BorderBrush="#FFCBD5E1"/>
+                <ListBox x:Name="Lb_ResolutionCompute" Grid.Column="0"/>
                 <UniformGrid Grid.Column="2" Columns="1" Rows="4">
                     <Button x:Name="Btn_ResolutionCompute7" Content="{lang:Tr 标靶设定}" ContentTemplate="{StaticResource CompactCaption}" Margin="0,0,0,8" Click="Btn_ResolutionCompute7_Click"/>
                     <Button x:Name="Btn_ResolutionCompute8_Copy" Content="{lang:Tr 解析}" ContentTemplate="{StaticResource CompactCaption}" Margin="0,0,0,8" Click="Btn_ResolutionCompute81_Click" IsEnabled="True" Visibility="Visible"/>
                     <Button x:Name="Btn_ResolutionCompute8" Content="{lang:Tr 取回}" ContentTemplate="{StaticResource CompactCaption}" Margin="0,0,0,8" Click="Btn_ResolutionCompute8_Click" IsEnabled="False"/>
-                    <Button x:Name="Btn_Close" Content="{lang:Tr 放弃}" ContentTemplate="{StaticResource CompactCaption}" FontSize="14" Foreground="#FFDC2626" Click="Btn_Close_Click"/>
+                    <Button x:Name="Btn_Close" Content="{lang:Tr 放弃}" ContentTemplate="{StaticResource CompactCaption}" FontSize="14" Foreground="Red" Click="Btn_Close_Click"/>
                 </UniformGrid>
             </Grid>
         </Grid>
