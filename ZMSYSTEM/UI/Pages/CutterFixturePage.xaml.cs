@@ -530,7 +530,7 @@ namespace ZMSYSTEM.UI.Pages
                 {
                     if (!(bool)Cb_Spline1.IsChecked && !(bool)Cb_Spline2.IsChecked)
                     {
-                        Seprays.Core.Control.MessageWindow.ShowDialog("请先勾选相应的主轴!", MessageButton.Yes, MessageLevel.Warn);
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请先勾选相应的主轴!"), MessageButton.Yes, MessageLevel.Warn);
                         return;
                     }
                 }
@@ -837,7 +837,7 @@ namespace ZMSYSTEM.UI.Pages
             {
                 if (!(bool)Cb_Spline1.IsChecked && !(bool)Cb_Spline2.IsChecked)
                 {
-                    Seprays.Core.Control.MessageWindow.ShowDialog("请先勾选相应的主轴!", MessageButton.Yes, MessageLevel.Warn);
+                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请先勾选相应的主轴!"), MessageButton.Yes, MessageLevel.Warn);
                     return;
                 }
             }

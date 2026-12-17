@@ -694,7 +694,7 @@ public void InspectionAuthorization()
 
             if (global.Machine.currMachineState == MachineState.RUN || global.Machine.currMachineState == MachineState.OPERATE)
             {
-                System.Windows.MessageBox.Show("运行中或操作中不允许关闭软件", "Warn", MessageBoxButton.OK, MessageBoxImage.Warning);
+                System.Windows.MessageBox.Show(Lang.T("运行中或操作中不允许关闭软件"), Lang.T("警告"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -1394,7 +1394,7 @@ public void InspectionAuthorization()
                       
                             Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("左档案为空,请重新配置/检查所有参数"), MessageButton.Yes, MessageLevel.Error);
 
-                            Common.Common.WriteMessage(false, thisFile, "LoadParamData", 0, "左档案为空");
+                            Common.Common.WriteMessage(false, thisFile, "LoadParamData", 0, Lang.T("左档案为空"));
                             global.leftParameter = new LRParam();
                             //为空时新建个空档案，使用默认值，防止操作异常
                             Dispatcher.Invoke(new Action(() =>
@@ -1514,7 +1514,7 @@ public void InspectionAuthorization()
                           //  Common.Common.ShowMessageBox(System.Windows.Application.Current.Resources["RIGHT_FILE_EMPT"] as string);
                             Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("右档案为空,请重新配置/检查所有参数"), MessageButton.Yes, MessageLevel.Error);
 
-                            Common.Common.WriteMessage(false, thisFile, "LoadParamData", 0, "右档案为空");
+                            Common.Common.WriteMessage(false, thisFile, "LoadParamData", 0, Lang.T("右档案为空"));
                             global.rightParameter = new LRParam();
                             Dispatcher.Invoke(new Action(() =>
                             {
@@ -5137,7 +5137,7 @@ public void InspectionAuthorization()
             global.Machine.GetSafeDoorState(ref open, ref sigType, ref err);
             if (open)
             {
-                MessageResult SafeDoor = Seprays.Core.Control.MessageWindow.ShowDialog("安全门处于打开状态，请确认是否继续停止!", MessageButton.YesNo, MessageLevel.Warn);
+                MessageResult SafeDoor = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("安全门处于打开状态，请确认是否继续停止!"), MessageButton.YesNo, MessageLevel.Warn);
                 if(SafeDoor.Type == ResultType.No)
                 {
                     return;
@@ -11744,13 +11744,13 @@ public void InspectionAuthorization()
                 || global.Machine.currMachineState == MachineState.STARTING
                 || global.Machine.currMachineState == MachineState.STOPPING)
             {
-                Seprays.Core.Control.MessageWindow.ShowDialog("设备运行中禁止解锁正面安全门！", MessageButton.Yes, MessageLevel.Warn);
+                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("设备运行中禁止解锁正面安全门！"), MessageButton.Yes, MessageLevel.Warn);
                 return;
             }
             int err = 0;
             if (Common.Common.SwitchSafeDoorLock(false, ref err))
             {
-                Seprays.Core.Control.MessageWindow.ShowDialog("正面安全门解锁成功。", MessageButton.Yes, MessageLevel.None);
+                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("正面安全门解锁成功。"), MessageButton.Yes, MessageLevel.None);
             }
         }
 
@@ -11872,7 +11872,7 @@ public void InspectionAuthorization()
                         MesLogger.Error("收到MES请求机台修改档案具体数据");
                         break;
                     case AllEnum.MesServerControlMachineCommandEnum.MACHINE_STOP:
-                        MesLogger.Info($"收到MES请求停止机台");
+                        MesLogger.Info(Lang.T("收到MES请求停止机台"));
                         // 异步执行：停止机器 + 禁用按钮 + 弹窗（无需等待）
                         dispatcher.BeginInvoke(new Action(() =>
                         {
@@ -11899,9 +11899,9 @@ public void InspectionAuthorization()
                             Btn_Start.IsEnabled = false;
 
                             Seprays.Core.Control.MessageWindow.ShowDialog(
-                                $"收到MES请求停止机台",
+                                Lang.T("收到MES请求停止机台"),
                                 MessageButton.Yes, MessageLevel.Warn);
-                            Common.Common.WriteMessage(true, thisFile, "HandleMesCommand", (int)SystemErr.Err_None, $"收到MES请求停止机台");
+                            Common.Common.WriteMessage(true, thisFile, "HandleMesCommand", (int)SystemErr.Err_None, Lang.T("收到MES请求停止机台"));
                         }));
                         break;
                     default:
@@ -12289,8 +12289,8 @@ public void InspectionAuthorization()
         {
             if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
             {
-                Common.Common.WriteMessage(false, thisFile, "SwitchRecipe", (int)SystemErr.Err_System_LoadProject_Failed, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss") + " 文件不存在");
-                Seprays.Core.Control.MessageWindow.ShowDialog("档案文件不存在！", MessageButton.Yes, MessageLevel.Error);
+                Common.Common.WriteMessage(false, thisFile, "SwitchRecipe", (int)SystemErr.Err_System_LoadProject_Failed, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss") + " " + Lang.T("文件不存在"));
+                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("档案文件不存在！"), MessageButton.Yes, MessageLevel.Error);
                 return false;
             }
 
@@ -12310,8 +12310,8 @@ public void InspectionAuthorization()
                 else
                 {
                     // 没有明确后缀时，默认按当前激活平台或左侧处理（可根据需要调整）
-                    Common.Common.WriteMessage(false, thisFile, "SwitchRecipe", (int)SystemErr.Err_System_LoadProject_Failed, "文件名需包含 -L 或 -R 后缀");
-                    Seprays.Core.Control.MessageWindow.ShowDialog("Recipe 文件名必须包含 -L 或 -R 后缀！", MessageButton.Yes, MessageLevel.Warn);
+                    Common.Common.WriteMessage(false, thisFile, "SwitchRecipe", (int)SystemErr.Err_System_LoadProject_Failed, Lang.T("文件名需包含 -L 或 -R 后缀"));
+                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Recipe 文件名必须包含 -L 或 -R 后缀！"), MessageButton.Yes, MessageLevel.Warn);
                     return false;
                 }
 
@@ -12339,8 +12339,8 @@ public void InspectionAuthorization()
                         global.systemParameter.LeftProjPath = oldLeftPath;
                         global.systemParameter.LeftProjName = oldLeftName;
                         global.leftParameter = oldLeftParam;
-                        Common.Common.WriteMessage(false, thisFile, "SwitchRecipe", (int)SystemErr.Err_System_LoadProject_Failed, "反序列化失败");
-                        Seprays.Core.Control.MessageWindow.ShowDialog("档案文件加载失败！", MessageButton.Yes, MessageLevel.Error);
+                        Common.Common.WriteMessage(false, thisFile, "SwitchRecipe", (int)SystemErr.Err_System_LoadProject_Failed, Lang.T("反序列化失败"));
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("档案文件加载失败！"), MessageButton.Yes, MessageLevel.Error);
                         return false;
                     }
 
@@ -12378,8 +12378,8 @@ public void InspectionAuthorization()
                         global.systemParameter.RightProjPath = oldRightPath;
                         global.systemParameter.RightProjName = oldRightName;
                         global.rightParameter = oldRightParam;
-                        Common.Common.WriteMessage(false, thisFile, "SwitchRecipe", (int)SystemErr.Err_System_LoadProject_Failed, "反序列化失败");
-                        Seprays.Core.Control.MessageWindow.ShowDialog("档案文件加载失败！", MessageButton.Yes, MessageLevel.Error);
+                        Common.Common.WriteMessage(false, thisFile, "SwitchRecipe", (int)SystemErr.Err_System_LoadProject_Failed, Lang.T("反序列化失败"));
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("档案文件加载失败！"), MessageButton.Yes, MessageLevel.Error);
                         return false;
                     }
 
@@ -12403,13 +12403,13 @@ public void InspectionAuthorization()
                 // 触发 MES 相关通知或更新工单显示
                 // MesHelper.LoadProdect();
 
-                Common.Common.WriteMessage(true, thisFile, "SwitchRecipe", 0, $"Recipe 切换成功：{projName}");
+                Common.Common.WriteMessage(true, thisFile, "SwitchRecipe", 0, Lang.F("Recipe 切换成功：{0}", projName));
                 return true;
             }
             catch (Exception ex)
             {
                 Common.Common.WriteMessage(false, thisFile, "SwitchRecipe", (int)SystemErr.Err_System_LoadProject_Failed, ex.Message);
-                Seprays.Core.Control.MessageWindow.ShowDialog("Recipe 切换异常：" + ex.Message, MessageButton.Yes, MessageLevel.Error);
+                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("Recipe 切换异常：{0}", ex.Message), MessageButton.Yes, MessageLevel.Error);
                 return false;
             }
         }

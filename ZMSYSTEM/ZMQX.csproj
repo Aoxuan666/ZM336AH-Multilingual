@@ -285,6 +285,7 @@
     <Compile Include="Mark\MarkTool.cs" />
     <Compile Include="MES\MesHelper.cs" />
     <Compile Include="MES\MesHelpFunc.cs" />
+    <Compile Include="MES\MesViewLocalization.cs" />
     <Compile Include="MES\ScheduledUploadMachineData.cs" />
     <Compile Include="Scan\CCD\IDecode.cs" />
     <Compile Include="Scan\CCD\MVPDecodecs.cs" />

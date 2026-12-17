@@ -98,37 +98,42 @@
             </Setter>
         </Style>
         <Style x:Key="ButtonStyle3" TargetType="{x:Type Button}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
-                        <Grid>
-                            <Border x:Name="border" Margin="0" BorderThickness="0" BorderBrush="{x:Null}">
-                                <Border.Background>
-                                    <ImageBrush ImageSource="/ZMQX;component/Image/表格1.png"/>
-                                </Border.Background>
-                                <Grid Margin="0">
-                                    <TextBlock x:Name="textBlock" Width="auto" VerticalAlignment="Top" Text="{lang:Tr 主轴筒夹1}" TextWrapping="Wrap" Margin="0,10,0,0" Height="35" HorizontalAlignment="Center" Foreground="White"/>
-                                </Grid>
-                            </Border>
-                        </Grid>
+                        <Border x:Name="border" CornerRadius="6" BorderThickness="1.2" BorderBrush="#38BDF8" SnapsToDevicePixels="True">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#0A4580" Offset="0"/>
+                                    <GradientStop Color="#062B54" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Viewbox StretchDirection="DownOnly" Margin="10,4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                            </Viewbox>
+                        </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsFocused" Value="True"/>
-                            <Trigger Property="IsDefaulted" Value="True"/>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" TargetName="border">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#7DD3FC"/>
+                                <Setter TargetName="border" Property="Background">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格3.png"/>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#0D5CA8" Offset="0"/>
+                                            <GradientStop Color="#0A3D73" Offset="1"/>
+                                        </LinearGradientBrush>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
-                            <Trigger Property="IsPressed" Value="True"/>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.85"/>
+                            </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Foreground" TargetName="textBlock" Value="#FF989898"/>
-                                <Setter Property="Background" TargetName="border">
-                                    <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格4.png"/>
-                                    </Setter.Value>
-                                </Setter>
+                                <Setter TargetName="border" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#475569"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -136,31 +141,42 @@
             </Setter>
         </Style>
         <Style x:Key="ButtonStyle4" TargetType="{x:Type Button}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
-                        <Grid>
-                            <Border x:Name="border" Margin="0" BorderThickness="0" BorderBrush="{x:Null}">
-                                <Border.Background>
-                                    <ImageBrush ImageSource="/ZMQX;component/Image/表格2.png"/>
-                                </Border.Background>
-                                <Grid Margin="0">
-                                    <TextBlock x:Name="textBlock" Width="64.836" VerticalAlignment="Top" Text="{lang:Tr 主轴筒夹1}" TextWrapping="Wrap" Margin="49.538,7.802,0,0" Height="20" HorizontalAlignment="Left" Foreground="White"/>
-                                </Grid>
-                            </Border>
-                        </Grid>
+                        <Border x:Name="border" CornerRadius="6" BorderThickness="1.2" BorderBrush="#38BDF8" SnapsToDevicePixels="True">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#0A4580" Offset="0"/>
+                                    <GradientStop Color="#062B54" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Viewbox StretchDirection="DownOnly" Margin="10,4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                            </Viewbox>
+                        </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsFocused" Value="True"/>
-                            <Trigger Property="IsDefaulted" Value="True"/>
-                            <Trigger Property="IsMouseOver" Value="True"/>
-                            <Trigger Property="IsPressed" Value="True"/>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Foreground" TargetName="textBlock" Value="#FF989898"/>
-                                <Setter Property="Background" TargetName="border">
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#7DD3FC"/>
+                                <Setter TargetName="border" Property="Background">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格4.png"/>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#0D5CA8" Offset="0"/>
+                                            <GradientStop Color="#0A3D73" Offset="1"/>
+                                        </LinearGradientBrush>
                                     </Setter.Value>
                                 </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#475569"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -168,47 +184,42 @@
             </Setter>
         </Style>
         <Style x:Key="ButtonStyle5" TargetType="{x:Type Button}">
-            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
-            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
-                        <Border x:Name="border" SnapsToDevicePixels="true">
+                        <Border x:Name="border" CornerRadius="6" BorderThickness="1.2" BorderBrush="#38BDF8" SnapsToDevicePixels="True">
                             <Border.Background>
-                                <ImageBrush ImageSource="/ZMQX;component/Image/表格1.png"/>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#0A4580" Offset="0"/>
+                                    <GradientStop Color="#062B54" Offset="1"/>
+                                </LinearGradientBrush>
                             </Border.Background>
-                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            <Viewbox StretchDirection="DownOnly" Margin="10,4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                            </Viewbox>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsDefaulted" Value="true">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
-                            </Trigger>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{x:Null}"/>
-                                <Setter Property="Background" TargetName="border">
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#7DD3FC"/>
+                                <Setter TargetName="border" Property="Background">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格3.png"/>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#0D5CA8" Offset="0"/>
+                                            <GradientStop Color="#0A3D73" Offset="1"/>
+                                        </LinearGradientBrush>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
-                            <Trigger Property="IsPressed" Value="true">
-                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.85"/>
                             </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
-                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
-                                <Setter Property="Background" TargetName="border">
-                                    <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格4.png"/>
-                                    </Setter.Value>
-                                </Setter>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#475569"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -216,47 +227,42 @@
             </Setter>
         </Style>
         <Style x:Key="ButtonStyle6" TargetType="{x:Type Button}">
-            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
-            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
-                        <Border x:Name="border" SnapsToDevicePixels="true">
+                        <Border x:Name="border" CornerRadius="6" BorderThickness="1.2" BorderBrush="#38BDF8" SnapsToDevicePixels="True">
                             <Border.Background>
-                                <ImageBrush ImageSource="/ZMQX;component/Image/表格1.png"/>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#0A4580" Offset="0"/>
+                                    <GradientStop Color="#062B54" Offset="1"/>
+                                </LinearGradientBrush>
                             </Border.Background>
-                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            <Viewbox StretchDirection="DownOnly" Margin="10,4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                            </Viewbox>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsDefaulted" Value="true">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
-                            </Trigger>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{x:Null}"/>
-                                <Setter Property="Background" TargetName="border">
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#7DD3FC"/>
+                                <Setter TargetName="border" Property="Background">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格3.png"/>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#0D5CA8" Offset="0"/>
+                                            <GradientStop Color="#0A3D73" Offset="1"/>
+                                        </LinearGradientBrush>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
-                            <Trigger Property="IsPressed" Value="true">
-                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.85"/>
                             </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
-                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
-                                <Setter Property="Background" TargetName="border">
-                                    <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格4.png"/>
-                                    </Setter.Value>
-                                </Setter>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#475569"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -264,47 +270,42 @@
             </Setter>
         </Style>
         <Style x:Key="ButtonStyle7" TargetType="{x:Type Button}">
-            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
-            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
-                        <Border x:Name="border" SnapsToDevicePixels="true">
+                        <Border x:Name="border" CornerRadius="6" BorderThickness="1.2" BorderBrush="#38BDF8" SnapsToDevicePixels="True">
                             <Border.Background>
-                                <ImageBrush ImageSource="/ZMQX;component/Image/表格1.png"/>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#0A4580" Offset="0"/>
+                                    <GradientStop Color="#062B54" Offset="1"/>
+                                </LinearGradientBrush>
                             </Border.Background>
-                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            <Viewbox StretchDirection="DownOnly" Margin="10,4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                            </Viewbox>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsDefaulted" Value="true">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
-                            </Trigger>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{x:Null}"/>
-                                <Setter Property="Background" TargetName="border">
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#7DD3FC"/>
+                                <Setter TargetName="border" Property="Background">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格3.png"/>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#0D5CA8" Offset="0"/>
+                                            <GradientStop Color="#0A3D73" Offset="1"/>
+                                        </LinearGradientBrush>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
-                            <Trigger Property="IsPressed" Value="true">
-                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.85"/>
                             </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
-                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
-                                <Setter Property="Background" TargetName="border">
-                                    <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格4.png"/>
-                                    </Setter.Value>
-                                </Setter>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#475569"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -419,16 +420,20 @@
         </Grid.Background>
         <Border BorderThickness="1" Margin="0,0,0,0">
             <Grid Width="{Binding ActualWidth,RelativeSource={RelativeSource AncestorType=Border}}" Height="{Binding ActualHeight,RelativeSource={RelativeSource AncestorType=Border}}" HorizontalAlignment="Center">
-                <CheckBox x:Name="Cb_Spline1" Content="{lang:Tr 主轴1}" HorizontalAlignment="Center" Height="16" Margin="-60,54,0,0" VerticalAlignment="Top" Width="100" Foreground="#FFACFAFE" FontSize="14" Checked="Cb_Spline1_Checked" Visibility="Visible"/>
-                <CheckBox x:Name="Cb_Spline2" Content="{lang:Tr 主轴2}" HorizontalAlignment="Center" Height="16" Margin="150,54,0,0" VerticalAlignment="Top" Width="100" Foreground="#FFACFAFE" FontSize="14" Checked="Cb_Spline2_Checked" Visibility="Visible"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,52,0,0">
+                    <CheckBox x:Name="Cb_Spline1" Content="{lang:Tr 主轴1}" Margin="0,0,28,0" Foreground="#FFACFAFE" FontSize="14" Checked="Cb_Spline1_Checked" Visibility="Visible"/>
+                    <CheckBox x:Name="Cb_Spline2" Content="{lang:Tr 主轴2}" Foreground="#FFACFAFE" FontSize="14" Checked="Cb_Spline2_Checked" Visibility="Visible"/>
+                </StackPanel>
                 <Button x:Name="Btn_CutterFixture2"  Content="{lang:Tr 换刀}" HorizontalAlignment="Center" Height="35" Margin="82,159,82,0" VerticalAlignment="Top" Width="201" Style="{DynamicResource ButtonStyle5}" Foreground="White" Click="Btn_CutterFixture2_Click"/>
                 <Button x:Name="Btn_CutterFixture3" Content="{lang:Tr 刀具设定}" HorizontalAlignment="Center" Height="35" Margin="82,217,82,0" VerticalAlignment="Top" Width="201" Click="Btn_CutterFixture3_Click" Style="{DynamicResource ButtonStyle6}" Foreground="White" />
                 <Button x:Name="Btn_CutterFixture4" Content="{lang:Tr 主轴转速设定}" HorizontalAlignment="Center" Height="35" Margin="82,273,82,0" VerticalAlignment="Top" Width="201" Style="{DynamicResource ButtonStyle7}" Foreground="White"  Click="Btn_CutterFixture4_Click"/>
                 <Button x:Name="Btn_CutterFixture5" Content="{lang:Tr '治具设定(Ctrl+c)'}" HorizontalAlignment="Center" Height="35" Margin="0,296,0,0" VerticalAlignment="Top" Width="201" Style="{DynamicResource ButtonStyle7}" Foreground="White" Visibility="Hidden" />
                 <Grid Height="31.071" Margin="0,1.929,0,0" VerticalAlignment="Top" Background="#4C206ED4">
                     <Button x:Name="Btn_Close" Content="" VerticalAlignment="Top" Height="17" HorizontalAlignment="Right" Width="17" FontSize="16" Foreground="Red" Click="Button_Click" Style="{DynamicResource ButtonStyle1}" Margin="0,5.499,8.782,0"/>
-                    <RadioButton x:Name="Rb_1Mill" Content="{lang:Tr 铣刀}" HorizontalAlignment="Left" Height="16"  Margin="84,5,0,0" VerticalAlignment="Top" Width="80" GroupName="Plat"  Foreground="White"  Checked="Rb_1Mill_Checked" Unchecked="Rb_1Mill_Unchecked"/>
-                    <RadioButton x:Name="Rb_2Saw" Content="{lang:Tr 锯片}" HorizontalAlignment="Left" Height="16" Margin="212,5,0,0" VerticalAlignment="Top" Width="80"  GroupName="Plat"  Foreground="White" Checked="Rb_2Saw_Checked" Unchecked="Rb_2Saw_Unchecked"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <RadioButton x:Name="Rb_1Mill" Content="{lang:Tr 铣刀}" Margin="0,0,32,0" GroupName="Plat" Foreground="White" Checked="Rb_1Mill_Checked" Unchecked="Rb_1Mill_Unchecked"/>
+                        <RadioButton x:Name="Rb_2Saw" Content="{lang:Tr 锯片}" GroupName="Plat" Foreground="White" Checked="Rb_2Saw_Checked" Unchecked="Rb_2Saw_Unchecked"/>
+                    </StackPanel>
                 </Grid>
                 <Button x:Name="Btn_CutterFixture1" Content="{lang:Tr 主轴筒夹1}" HorizontalAlignment="Center" Height="35" Margin="82,102,82,0" Style="{DynamicResource ButtonStyle3}" VerticalAlignment="Top" Width="201" Click="Btn_CutterFixture1_Click"/>
                 <Button x:Name="Btn_CutterFixture6" Content="{lang:Tr 锯片转速设定}" HorizontalAlignment="Center" Height="35" Margin="82,333,82,0" VerticalAlignment="Top" Width="201" Style="{DynamicResource ButtonStyle7}" Foreground="White"  Click="Btn_CutterFixture6_Click"/>

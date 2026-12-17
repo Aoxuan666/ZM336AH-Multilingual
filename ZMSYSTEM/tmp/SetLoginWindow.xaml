@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ZMSYSTEM.UI"
         mc:Ignorable="d"
-        Title="Account Set" Height="600" Width="1100" Background="Gray" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Topmost="True"
+        Title="{lang:Tr 账号设定}" Height="600" Width="1100" Background="Gray" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Topmost="True"
         xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
     <Window.Resources>
         <Style x:Key="contentLeftStyle" TargetType="{x:Type TextBlock}">
@@ -18,7 +18,7 @@
                         <Grid>
                             <Border Margin="0" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4">
                                 <Grid Margin="0">
-                                    <Image Width="40" VerticalAlignment="Top" Stretch="Fill" Source="/ZMQX;component/Image/Login1.png" Margin="6,4,0,0" Height="40" HorizontalAlignment="Left"/>
+                                    <Image Width="40" VerticalAlignment="Top" Stretch="Uniform" Source="/ZMQX;component/Image/Login1.png" Margin="6,4,0,0" Height="40" HorizontalAlignment="Left"/>
                                     <Viewbox StretchDirection="DownOnly" Margin="51,4,6,4"><TextBlock Text="{lang:Tr 账号}" FontSize="16" lang:AdaptiveUiManager.DisableAutoFit="True"/></Viewbox>
                                 </Grid>
                             </Border>
@@ -42,7 +42,7 @@
                         <Grid>
                             <Border Margin="0" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4">
                                 <Grid Margin="0">
-                                    <Image Width="40" VerticalAlignment="Top" Stretch="Fill" Source="/ZMQX;component/Image/Login2.png" Margin="6,4,0,0" Height="40" HorizontalAlignment="Left"/>
+                                    <Image Width="40" VerticalAlignment="Top" Stretch="Uniform" Source="/ZMQX;component/Image/Login2.png" Margin="6,4,0,0" Height="40" HorizontalAlignment="Left"/>
                                     <Viewbox StretchDirection="DownOnly" Margin="51,4,6,4"><TextBlock Text="{lang:Tr 权限}" FontSize="16" lang:AdaptiveUiManager.DisableAutoFit="True"/></Viewbox>
                                 </Grid>
                             </Border>
@@ -66,7 +66,7 @@
                         <Grid>
                             <Border Margin="0" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4">
                                 <Grid Margin="0">
-                                    <Image Width="40" VerticalAlignment="Top" Stretch="Fill" Source="/ZMQX;component/Image/Login6.png" Margin="6,4,0,0" Height="40" HorizontalAlignment="Left"/>
+                                    <Image Width="40" VerticalAlignment="Top" Stretch="Uniform" Source="/ZMQX;component/Image/Login6.png" Margin="6,4,0,0" Height="40" HorizontalAlignment="Left"/>
                                     <Viewbox StretchDirection="DownOnly" Margin="51,4,6,4"><TextBlock Text="{lang:Tr 权限表}" FontSize="16" lang:AdaptiveUiManager.DisableAutoFit="True"/></Viewbox>
                                 </Grid>
                             </Border>
@@ -90,7 +90,7 @@
                         <Grid>
                             <Border Margin="0" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4">
                                 <Grid Margin="0">
-                                    <Image Width="40" VerticalAlignment="Top" Stretch="Fill" Source="/ZMQX;component/Image/指纹扫描.png" Margin="6,4,0,0" Height="40" HorizontalAlignment="Left"/>
+                                    <Image Width="40" VerticalAlignment="Top" Stretch="Uniform" Source="/ZMQX;component/Image/指纹扫描.png" Margin="6,4,0,0" Height="40" HorizontalAlignment="Left"/>
                                     <Viewbox StretchDirection="DownOnly" Margin="51,4,6,4"><TextBlock Text="{lang:Tr 指纹}" FontSize="16" lang:AdaptiveUiManager.DisableAutoFit="True"/></Viewbox>
                                 </Grid>
                             </Border>
@@ -168,11 +168,13 @@
                 </Grid>
             </Border>
             <Border BorderBrush="White" BorderThickness="1,1,2,2" Margin="5,8,5,5" Grid.Row="1">
-                <Grid Margin="0">
-                    <TextBlock HorizontalAlignment="Left" Height="21" Margin="8,28.763,0,0" TextWrapping="Wrap" Text="{lang:Tr 账号}" VerticalAlignment="Top" Width="98" FontSize="16"/>
-                    <TextBlock x:Name="Tb_CurUserName" HorizontalAlignment="Left" Height="21" Margin="108,28.763,0,0" TextWrapping="Wrap" Text="Root" VerticalAlignment="Top" Width="126" FontSize="16"/>
-                    <TextBlock HorizontalAlignment="Left" Height="21" Margin="8,72,0,0" TextWrapping="Wrap" Text="{lang:Tr 权限等级：}" VerticalAlignment="Top" Width="118" FontSize="16"/>
-                    <TextBlock x:Name="Tb_CurGrade" HorizontalAlignment="Left" Height="21" Margin="151,72,0,0" TextWrapping="Wrap" Text="{lang:Tr 最高权限}" VerticalAlignment="Top" Width="191" FontSize="14"/>
+                <Grid Margin="10,24,10,10">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{lang:Tr 账号}" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="15"/>
+                    <TextBlock x:Name="Tb_CurUserName" Grid.Row="0" Grid.Column="1" Text="Root" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold"/>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{lang:Tr 权限等级：}" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="15"/>
+                    <TextBlock x:Name="Tb_CurGrade" Grid.Row="1" Grid.Column="1" Text="{lang:Tr 最高权限}" VerticalAlignment="Center" FontSize="14" TextTrimming="CharacterEllipsis"/>
                 </Grid>
             </Border>
             <TextBlock HorizontalAlignment="Left" Height="28" Margin="24,0,0,0" TextWrapping="Wrap" Text="{lang:Tr 目前登入者}" VerticalAlignment="Top" MaxWidth="256" FontSize="16" Background="Gray" Foreground="#FF06E86D" Grid.Row="1"/>

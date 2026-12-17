@@ -27,8 +27,8 @@
                                         <RowDefinition Height="1.5*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image x:Name="image" Margin="18,0,19,0.258" Stretch="Fill" Source="/ZMQX;component/Image/Login1.png"/>
-                                    <TextBlock x:Name="textBlock" VerticalAlignment="Center" TextAlignment="Center" Text="{lang:Tr 设定账号}" TextWrapping="Wrap" Grid.Row="1" Margin="2"  FontSize="14"/>
+                                    <Image x:Name="image" Width="40" Height="40" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,4,0,2" Stretch="Uniform" Source="/ZMQX;component/Image/Login1.png"/>
+                                    <Viewbox Grid.Row="1" StretchDirection="DownOnly" Margin="4,1"><TextBlock x:Name="textBlock" VerticalAlignment="Center" TextAlignment="Center" Text="{lang:Tr 设定账号}" FontSize="13"/></Viewbox>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -76,7 +76,7 @@
                         <ColumnDefinition Width="1*" />
                         <ColumnDefinition Width="1.5*" />
                     </Grid.ColumnDefinitions>
-                    <Image Margin="5,0,0,0" Source="/ZMQX;component/Image/Login5.png" Stretch="Fill" Width="62" Height="48"/>
+                    <Image Margin="5,0,0,0" Source="/ZMQX;component/Image/Login5.png" Stretch="Uniform" Width="56" Height="46" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     <Button ContentTemplate="{StaticResource LoginCaption}" x:Name="Btn_LoginIn" Content="{lang:Tr 登入}" Margin="5,0,5,0" FontSize="14" Grid.Column="1" Height="48" Click="Btn_LoginIn_Click"/>
                     <Button ContentTemplate="{StaticResource LoginCaption}" x:Name="Btn_LoginOut" Content="{lang:Tr 登出}" Margin="5,0,5,0" FontSize="14" Grid.Column="2" Height="48" Click="Btn_LoginOut_Click"/>
                     <Button ContentTemplate="{StaticResource LoginCaption}" x:Name="Btn_UpdatePassWord"  Content="{lang:Tr 更改密码}"  Margin="5,0,5,0" FontSize="14" Grid.Column="3" Height="48" Width="auto" Click="Btn_UpdatePassWord_Click"/>

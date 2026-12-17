@@ -2123,7 +2123,7 @@ namespace ZMSYSTEM.UI.Pages
             catch
             {
                 //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
-                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
             }
         }
 
@@ -5573,7 +5573,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             catch (Exception ex)
             {
-                Common.Common.WriteMessage(false, ThisFile, "DrawCircle", (int)SystemErr.Err_SYSTEM_DrawPath_FAIL, $"{Lang.T("操作:")}：{Lang.T("DrawCircel异常")}，异常信息：{ex.Message}");
+                Common.Common.WriteMessage(false, ThisFile, "DrawCircle", (int)SystemErr.Err_SYSTEM_DrawPath_FAIL, $"{Lang.T("操作:")}：{Lang.T("DrawCircel异常")}，{Lang.T("异常信息：")}{ex.Message}");
             }
         }
 
@@ -5747,7 +5747,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             catch (Exception ex)
             {
-                Common.Common.WriteMessage(false, ThisFile, "DrawPoint", (int)SystemErr.Err_SYSTEM_DrawPath_FAIL, $"{Lang.T("操作:")}：{Lang.T("DrawPoint异常")}，异常信息：{ex.Message}");
+                Common.Common.WriteMessage(false, ThisFile, "DrawPoint", (int)SystemErr.Err_SYSTEM_DrawPath_FAIL, $"{Lang.T("操作:")}：{Lang.T("DrawPoint异常")}，{Lang.T("异常信息：")}{ex.Message}");
             }
         }
 
@@ -11317,7 +11317,7 @@ namespace ZMSYSTEM.UI.Pages
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -11363,7 +11363,7 @@ namespace ZMSYSTEM.UI.Pages
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -11395,7 +11395,7 @@ namespace ZMSYSTEM.UI.Pages
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -11411,12 +11411,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -11451,12 +11451,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -11473,12 +11473,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -11528,13 +11528,13 @@ namespace ZMSYSTEM.UI.Pages
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -11566,7 +11566,7 @@ namespace ZMSYSTEM.UI.Pages
                     catch
                     {
                         //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                     }
 
                 }
@@ -11616,13 +11616,13 @@ namespace ZMSYSTEM.UI.Pages
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -11654,7 +11654,7 @@ namespace ZMSYSTEM.UI.Pages
                     catch
                     {
                         //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                     }
                 }
             }
@@ -11690,13 +11690,13 @@ namespace ZMSYSTEM.UI.Pages
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -11715,13 +11715,13 @@ namespace ZMSYSTEM.UI.Pages
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -11740,7 +11740,7 @@ namespace ZMSYSTEM.UI.Pages
                     catch
                     {
                         //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                     }
 
                 }
@@ -11777,13 +11777,13 @@ namespace ZMSYSTEM.UI.Pages
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -11802,13 +11802,13 @@ namespace ZMSYSTEM.UI.Pages
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -11826,7 +11826,7 @@ namespace ZMSYSTEM.UI.Pages
                     catch
                     {
                         //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                     }
 
                 }
@@ -13239,7 +13239,7 @@ namespace ZMSYSTEM.UI.Pages
 
                 if (ho_Image == null)
                 {
-                    Common.Common.WriteMessage(false, ThisFile, "TakePhoto", 0, "相机抓取图片失败");
+                    Common.Common.WriteMessage(false, ThisFile, "TakePhoto", 0, Lang.T("相机抓取图片失败"));
                 }
                 else
                 {
@@ -14759,7 +14759,7 @@ namespace ZMSYSTEM.UI.Pages
                 }
                 else
                 {
-                    System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
@@ -14786,7 +14786,7 @@ namespace ZMSYSTEM.UI.Pages
                 }
                 else
                 {
-                    System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
@@ -14818,7 +14818,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
         }
@@ -14850,7 +14850,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
         }
@@ -14908,7 +14908,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -14964,7 +14964,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -14986,7 +14986,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -15016,7 +15016,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

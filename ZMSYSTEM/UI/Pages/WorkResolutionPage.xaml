@@ -2169,7 +2169,7 @@
                                         <RowDefinition Height="20*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image x:Name="image" Stretch="Fill" Source="/ZMQX;component/Image/测高测量.png" Grid.Row="1" Margin="0" Grid.Column="1" RenderTransformOrigin="0.5,0.5">
+                                    <Image x:Name="image" Stretch="Uniform" Width="20" Height="20" Source="/ZMQX;component/Image/测高测量.png" Grid.Row="1" Margin="0" Grid.Column="1" RenderTransformOrigin="0.5,0.5">
                                         <Image.RenderTransform>
                                             <TransformGroup>
                                                 <ScaleTransform ScaleX="1"/>
@@ -2179,7 +2179,7 @@
                                             </TransformGroup>
                                         </Image.RenderTransform>
                                     </Image>
-                                    <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Width="auto" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1" Margin="0.001,0,-0.001,0"/>
+                                    <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Width="auto" HorizontalContentAlignment="Left" Grid.Column="2" ContentTemplate="{StaticResource CompactCaption}" Padding="4,0" Content="{TemplateBinding Content}" Grid.ColumnSpan="1" Margin="0.001,0,-0.001,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -2217,7 +2217,7 @@
                                         <RowDefinition Height="20*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image x:Name="image" Stretch="Fill" Source="/ZMQX;component/Image/学习标准值.png" Grid.Row="1" Margin="0" Grid.Column="1" RenderTransformOrigin="0.5,0.5">
+                                    <Image x:Name="image" Stretch="Uniform" Width="20" Height="20" Source="/ZMQX;component/Image/学习标准值.png" Grid.Row="1" Margin="0" Grid.Column="1" RenderTransformOrigin="0.5,0.5">
                                         <Image.RenderTransform>
                                             <TransformGroup>
                                                 <ScaleTransform ScaleX="1"/>
@@ -2227,7 +2227,7 @@
                                             </TransformGroup>
                                         </Image.RenderTransform>
                                     </Image>
-                                    <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1" Margin="0.001,0,-0.001,0"/>
+                                    <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" ContentTemplate="{StaticResource CompactCaption}" Padding="4,0" Content="{TemplateBinding Content}" Grid.ColumnSpan="1" Margin="0.001,0,-0.001,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -2265,7 +2265,7 @@
                                         <RowDefinition Height="20*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image x:Name="image" Stretch="Fill" Source="/ZMQX;component/Image/计算解析度.png" Grid.Row="1" Margin="0" Grid.Column="1" RenderTransformOrigin="0.5,0.5">
+                                    <Image x:Name="image" Stretch="Uniform" Width="20" Height="20" Source="/ZMQX;component/Image/计算解析度.png" Grid.Row="1" Margin="0" Grid.Column="1" RenderTransformOrigin="0.5,0.5">
                                         <Image.RenderTransform>
                                             <TransformGroup>
                                                 <ScaleTransform ScaleX="1"/>
@@ -2275,7 +2275,7 @@
                                             </TransformGroup>
                                         </Image.RenderTransform>
                                     </Image>
-                                    <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1" Margin="0.001,0,-0.001,0"/>
+                                    <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" ContentTemplate="{StaticResource CompactCaption}" Padding="4,0" Content="{TemplateBinding Content}" Grid.ColumnSpan="1" Margin="0.001,0,-0.001,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -2313,7 +2313,7 @@
                                         <RowDefinition Height="20*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image x:Name="image" Stretch="Fill" Source="/ZMQX;component/Image/坐标与CCD中心校正.png" Grid.Row="1" Margin="0" Grid.Column="1" RenderTransformOrigin="0.5,0.5">
+                                    <Image x:Name="image" Stretch="Uniform" Width="20" Height="20" Source="/ZMQX;component/Image/坐标与CCD中心校正.png" Grid.Row="1" Margin="0" Grid.Column="1" RenderTransformOrigin="0.5,0.5">
                                         <Image.RenderTransform>
                                             <TransformGroup>
                                                 <ScaleTransform ScaleX="1"/>
@@ -2323,7 +2323,7 @@
                                             </TransformGroup>
                                         </Image.RenderTransform>
                                     </Image>
-                                    <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1" Margin="0.001,0,-0.001,0"/>
+                                    <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" ContentTemplate="{StaticResource CompactCaption}" Padding="4,0" Content="{TemplateBinding Content}" Grid.ColumnSpan="1" Margin="0.001,0,-0.001,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -2359,7 +2359,7 @@
                         <ColumnDefinition Width="1.3*" />
                         <ColumnDefinition Width="1*" />
                     </Grid.ColumnDefinitions>
-                    <RadioButton x:Name="RbAltLaser" Content="Laser" HorizontalAlignment="Left" Height="19" Margin="1,7,0,0" VerticalAlignment="Top" Width="54.815" Foreground="White" FontSize="14" IsChecked="True" Checked="RbAltLaser_Checked"/>
+                    <RadioButton x:Name="RbAltLaser" Content="{lang:Tr 镭射}" HorizontalAlignment="Left" Height="19" Margin="1,7,0,0" VerticalAlignment="Top" Width="54.815" Foreground="White" FontSize="14" IsChecked="True" Checked="RbAltLaser_Checked"/>
                     <RadioButton x:Name="RbAltCcd" Content="CCD" HorizontalAlignment="Left" Height="19" Margin="0,7,0,0" VerticalAlignment="Top" Width="47.717" Foreground="White" FontSize="14" Grid.Column="1" Checked="RbAltCcd_Checked"/>
                 </Grid>
             </Border>
@@ -2368,11 +2368,13 @@
             <Button x:Name="BtnLearnStdValue" Content="{lang:Tr 学习标准值}" Margin="254.5,98,54.5,178" Style="{DynamicResource ButtonStyle56}" Background="#FF787878" Click="BtnLearnStdValue_Click"/>
             <Button x:Name="BtnCalResolution" Content="{lang:Tr 计算解析度}" Margin="254,134,54,142" Style="{DynamicResource ButtonStyle58}" Background="#FF787878" Click="BtnCalResolution_Click"/>
             <Button x:Name="BtnAltCcdCorrect" Content="{lang:Tr 坐标与CCD中心校正}" Margin="255,170,54,106" Style="{DynamicResource ButtonStyle59}" Background="#FF787878" Click="BtnAltCcdCorrect_Click"/>
-            <Button x:Name="BtnAltCcdCorrect_Copy" Content="激光与铣刀高度校正" Margin="255,206,54,71" Style="{DynamicResource ButtonStyle59}" Background="#FF787878" Click="BtnAltCcdCorrect_Click"/>
-            <Button x:Name="BtnAltCcdCorrect_Copy1" Content="激光与锯片高度校正" Margin="254,241,55,36" Style="{DynamicResource ButtonStyle59}" Background="#FF787878" Click="BtnAltCcdCorrect_Click"/>
+            <Button x:Name="BtnAltCcdCorrect_Copy" Content="{lang:Tr 激光与铣刀高度校正}" Margin="255,206,54,71" Style="{DynamicResource ButtonStyle59}" Background="#FF787878" Click="BtnAltCcdCorrect_Click"/>
+            <Button x:Name="BtnAltCcdCorrect_Copy1" Content="{lang:Tr 激光与锯片高度校正}" Margin="254,241,55,36" Style="{DynamicResource ButtonStyle59}" Background="#FF787878" Click="BtnAltCcdCorrect_Click"/>
         </Grid>
-        <RadioButton x:Name="Rb_1Plate" Content="{lang:Tr 1平台}" HorizontalAlignment="Left" Height="16"  Margin="20,10,0,0" VerticalAlignment="Top" Width="60" Checked="Cb_1Plate_Checked" GroupName="Plat"  Foreground="White"/>
-        <RadioButton x:Name="Rb_2Plate" Content="{lang:Tr 2平台}" HorizontalAlignment="Left" Height="16" Margin="100,10,0,0" VerticalAlignment="Top" Width="60" Checked="Cb_2Plate_Checked" GroupName="Plat"  Foreground="White"/>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+            <RadioButton x:Name="Rb_1Plate" Content="{lang:Tr 1平台}" Margin="0,0,24,0" Checked="Cb_1Plate_Checked" GroupName="Plat" Foreground="White"/>
+            <RadioButton x:Name="Rb_2Plate" Content="{lang:Tr 2平台}" Checked="Cb_2Plate_Checked" GroupName="Plat" Foreground="White"/>
+        </StackPanel>
 
     </Grid>
 

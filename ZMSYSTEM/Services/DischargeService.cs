@@ -170,7 +170,7 @@ namespace ZMSYSTEM.Services
                 global.palletize.DischargeTrackState == Seprays.Palletize.DischargeState.DOWN_PCB_OUT_HAVEPROD))
                 
             {
-                Common.Common.WriteMessage(true, ThisFile, "DischargeInPlatform", (int)SystemErr.Err_None, "内部治具对接外部设备-开始出料");
+                Common.Common.WriteMessage(true, ThisFile, "DischargeInPlatform", (int)SystemErr.Err_None, Lang.T("内部治具对接外部设备-开始出料"));
                 ret = global.palletize.DischargePlatOutTask(ref err);
                 if (!ret) { MyLog.ErrLog(" ERR:" + err); goto ERR; }
                 //出料完成通知
@@ -185,7 +185,7 @@ namespace ZMSYSTEM.Services
             //获取下游设备取料完成信号
             if (allow && global.palletize.DischargeTrackState ==  Seprays.Palletize.DischargeState.PCB_OUT_COMPLETE)
             {
-                Common.Common.WriteMessage(true, ThisFile, "DischargeInPlatform", (int)SystemErr.Err_None, "内部治具对接外部设备-出料完成返回待机位");
+                Common.Common.WriteMessage(true, ThisFile, "DischargeInPlatform", (int)SystemErr.Err_None, Lang.T("内部治具对接外部设备-出料完成返回待机位"));
                 ret = global.palletize.TransplantPush(true,ref err);
                 if (!ret) { MyLog.ErrLog(" ERR:" + err); goto ERR; }
                 ret = global.palletize.DischargePlatReturn(ref err);
@@ -307,7 +307,7 @@ namespace ZMSYSTEM.Services
                     else if (global.Machine.currMachineState == MachineState.STANDBY)
                     {
                         isIdle = false;
-                        Common.Common.WriteMessage(false, ThisFile, "机台状态", 0, "机台空闲状态" /*+ isIdle.ToString() + IdleTime.Enabled.ToString()*/);
+                        Common.Common.WriteMessage(false, ThisFile, "机台状态", 0, Lang.T("机台空闲状态") /*+ isIdle.ToString() + IdleTime.Enabled.ToString()*/);
                         global.motion.Stop(global.systemParameter.iAxisOX, ref err, 2);
 
                     }
@@ -404,7 +404,7 @@ namespace ZMSYSTEM.Services
                        isIdle = true;
                         //if (!IdleTime.Enabled && !isIdle)
                         //    {
-                        //    Common.Common.WriteMessage(false, ThisFile, "机台状态", 0, "机台空闲状态" + isIdle.ToString() + IdleTime.Enabled.ToString());
+                        //    Common.Common.WriteMessage(false, ThisFile, "机台状态", 0, Lang.T("机台空闲状态") + isIdle.ToString() + IdleTime.Enabled.ToString());
                         //    //Common.Common.WriteMessage(false, ThisFile, "机台状态", 0, "IDLE状态");
                         //    IdleTime.Start();
                         //        Thread.Sleep(50);
@@ -429,7 +429,7 @@ namespace ZMSYSTEM.Services
                     else if(global.Machine.currMachineState == MachineState.STANDBY)
                     {
                         isIdle = false;
-                        Common.Common.WriteMessage(false, ThisFile, "机台状态", 0, "机台空闲状态" /*+ isIdle.ToString() + IdleTime.Enabled.ToString()*/);
+                        Common.Common.WriteMessage(false, ThisFile, "机台状态", 0, Lang.T("机台空闲状态") /*+ isIdle.ToString() + IdleTime.Enabled.ToString()*/);
                         global.motion.Stop(global.systemParameter.iAxisOX, ref err, 2);
 
                     }

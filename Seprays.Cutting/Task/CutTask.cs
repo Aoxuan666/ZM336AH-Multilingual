@@ -6229,7 +6229,7 @@ namespace Seprays.Cutting.Task
                 {
                     string msg = GetErrDescription(err);
                     RecvEvent(msg, (int)EventType.OPEN_BUZZER);
-                    MessageResult r = MessageWindow.ShowDialog("换刀后断刀检测NG，" + msg + "点击YES将继续到下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo, MessageLevel.Error);
+                    MessageResult r = MessageWindow.ShowDialog(Lang.F("换刀后断刀检测NG，{0}点击YES将继续到下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo, MessageLevel.Error);
                     RecvEvent(msg, (int)EventType.CLOSE_BUZZER);
                     if (r.Type == ResultType.Yes)
                     {
@@ -6277,7 +6277,7 @@ namespace Seprays.Cutting.Task
                     {
                         string msg = GetErrDescription(err);
                         RecvEvent(msg, (int)EventType.OPEN_BUZZER);
-                        MessageResult r = MessageWindow.ShowDialog("换刀后直径检测NG，" + msg + "点击YES将继续到下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo, MessageLevel.Error);
+                        MessageResult r = MessageWindow.ShowDialog(Lang.F("换刀后直径检测NG，{0}点击YES将继续到下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo, MessageLevel.Error);
                         RecvEvent(msg, (int)EventType.CLOSE_BUZZER);
                         if (r.Type == ResultType.Yes)
                         {
@@ -6296,7 +6296,7 @@ namespace Seprays.Cutting.Task
                     {
                         string msg = GetErrDescription(err);
                         RecvEvent(msg, (int)EventType.OPEN_BUZZER);
-                        MessageResult r = MessageWindow.ShowDialog("换刀后直径检测NG，" + msg + "点击YES将继续到下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo, MessageLevel.Error);
+                        MessageResult r = MessageWindow.ShowDialog(Lang.F("换刀后直径检测NG，{0}点击YES将继续到下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo, MessageLevel.Error);
                         RecvEvent(msg, (int)EventType.CLOSE_BUZZER);
                         if (r.Type == ResultType.Yes)
                         {
@@ -6495,7 +6495,7 @@ namespace Seprays.Cutting.Task
 
             if (Math.Abs(dstCompare - _systemParam.CutterDiameter) < 0.12)
             {
-                string msg = Lang.T("换刀完成\\r\\n测量直径：") + dstCompare.ToString("f3") + Lang.T("\\r\\n设置直径：") + _systemParam.CutterDiameter.ToString("f3");
+                string msg = Lang.T("换刀完成\r\n测量直径：") + dstCompare.ToString("f3") + Lang.T("\r\n设置直径：") + _systemParam.CutterDiameter.ToString("f3");
 
                 RecvEvent(msg, (int)EventType.DIAMETER_SUCCESS);
                 return true;
@@ -6505,14 +6505,14 @@ namespace Seprays.Cutting.Task
                 if (IsLeft)
                 {
                     err = (int)SystemErr.L_Err_Cutte_Failed;
-                    string msg = Lang.T("铣刀直径不对\\r\\n测量直径：") + dstCompare.ToString("f3") + Lang.T("\\r\\n设置直径：") + _systemParam.CutterDiameter.ToString("f3");
+                    string msg = Lang.T("铣刀直径不对\r\n测量直径：") + dstCompare.ToString("f3") + Lang.T("\r\n设置直径：") + _systemParam.CutterDiameter.ToString("f3");
 
                     RecvEvent(msg, (int)EventType.L_DIAMETER_FAIL);
                 }
                 else
                 {
                     err = (int)SystemErr.R_Err_Cutte_Failed;
-                    string msg = Lang.T("铣刀直径不对\\r\\n测量直径：") + dstCompare.ToString("f3") + Lang.T("\\r\\n设置直径：") + _systemParam.CutterDiameter.ToString("f3");
+                    string msg = Lang.T("铣刀直径不对\r\n测量直径：") + dstCompare.ToString("f3") + Lang.T("\r\n设置直径：") + _systemParam.CutterDiameter.ToString("f3");
                     RecvEvent(msg, (int)EventType.R_DIAMETER_FAIL);
                 }
                 MyLog.ErrLog(" ERR:" + err);

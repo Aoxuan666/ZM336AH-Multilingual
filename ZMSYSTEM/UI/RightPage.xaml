@@ -15,9 +15,10 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border Margin="0" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4">
-                                <Grid Margin="0">
-                                    <Image Width="44.477" VerticalAlignment="Top" Stretch="Fill" Source="/ZMQX;component/Image/save.png" Margin="19.461,4,0,0" Height="40" HorizontalAlignment="Left"/>
-                                    <TextBlock Width="124.166" VerticalAlignment="Top" Text="{lang:Tr 权限设定存档}" TextWrapping="Wrap" Margin="67.586,13,0,0" Height="24" HorizontalAlignment="Left" FontSize="18"/>
+                                <Grid Margin="8,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Image Width="34" Height="34" VerticalAlignment="Center" Stretch="Uniform" Source="/ZMQX;component/Image/save.png" Margin="4,0,8,0"/>
+                                    <Viewbox Grid.Column="1" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="{lang:Tr 权限设定存档}" FontSize="16"/></Viewbox>
                                 </Grid>
                             </Border>
                         </Grid>

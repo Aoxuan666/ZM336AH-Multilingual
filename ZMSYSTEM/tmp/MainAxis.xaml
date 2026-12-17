@@ -1,6 +1,7 @@
 ﻿<Window x:Class="ZMSYSTEM.UI.MainAxis"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lang="clr-namespace:ZMSYSTEM.Localization"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ZMSYSTEM.UI"
@@ -112,7 +113,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Bd" Background="{TemplateBinding Background}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="3,1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Viewbox>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -176,7 +177,8 @@
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Height" Value="26"/>
-            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="Padding" Value="4,0"/>
+            <Setter Property="ContentTemplate" Value="{StaticResource CompactCaption}"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="BorderBrush" Value="#C5C9CE"/>
             <Setter Property="BorderThickness" Value="0,0,1,1"/>
@@ -279,14 +281,14 @@
                                 </RadialGradientBrush>
                             </Ellipse.Fill>
                         </Ellipse>
-                        <TextBlock Text="Run In" FontSize="12.5" FontWeight="SemiBold" Foreground="#222222" VerticalAlignment="Center"/>
+                        <TextBlock Text="{lang:Tr 主轴跑合}" FontSize="12.5" FontWeight="SemiBold" Foreground="#222222" VerticalAlignment="Center"/>
                     </StackPanel>
 
                     <Button HorizontalAlignment="Right"
                             Content="✕"
                             Style="{StaticResource TitleCloseButtonStyle}"
                             Click="Exit_Click"
-                            ToolTip="关闭窗口（运行中需先停止）"/>
+                            ToolTip="{lang:Tr 关闭窗口（运行中需先停止）}"/>
                 </Grid>
             </Border>
 
@@ -413,26 +415,26 @@
                                                     ElementStyle="{StaticResource CenterCellTextStyle}"/>
 
                                 <!-- 循环时间（自动计算 = 运转时间 + 停止时间） -->
-                                <DataGridTextColumn Header="循环时间"
+                                <DataGridTextColumn lang:Loc.Header="循环时间"
                                                     Width="78"
                                                     IsReadOnly="True"
                                                     Binding="{Binding CycleTimeText}"
                                                     ElementStyle="{StaticResource CenterCellTextStyle}"/>
 
                                 <!-- 运转时间 -->
-                                <DataGridTextColumn Header="运转时间"
+                                <DataGridTextColumn lang:Loc.Header="运转时间"
                                                     Width="78"
                                                     Binding="{Binding RunTimeText, UpdateSourceTrigger=LostFocus}"
                                                     ElementStyle="{StaticResource CenterCellTextStyle}"/>
 
                                 <!-- 停止时间 -->
-                                <DataGridTextColumn Header="停止时间"
+                                <DataGridTextColumn lang:Loc.Header="停止时间"
                                                     Width="78"
                                                     Binding="{Binding StopTimeText, UpdateSourceTrigger=LostFocus}"
                                                     ElementStyle="{StaticResource CenterCellTextStyle}"/>
 
                                 <!-- 状态与进度 -->
-                                <DataGridTextColumn Header="状态"
+                                <DataGridTextColumn lang:Loc.Header="状态"
                                                     Width="*"
                                                     MinWidth="120"
                                                     IsReadOnly="True"
@@ -493,13 +495,13 @@
                                     Width="112"
                                     Style="{StaticResource IndustrialActionButtonStyle}"
                                     Click="ControllerReset_Click"
-                                    ToolTip="关闭主轴、清除报警灯并复位流程">
+                                    ToolTip="{lang:Tr 关闭主轴、清除报警灯并复位流程}">
                                 <StackPanel HorizontalAlignment="Center">
                                     <Grid Width="26" Height="22" Margin="0,0,0,3">
                                         <Polygon Points="5,15 15,5 23,11 13,21" Fill="#3B82F6" Stroke="#1D4ED8" StrokeThickness="1"/>
                                         <Polygon Points="2,12 10,4 15,8 7,16" Fill="#F8FAFC" Stroke="#64748B" StrokeThickness="1"/>
                                     </Grid>
-                                    <TextBlock Text="Controller Reset" FontSize="11.5" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{lang:Tr 控制器复位}" FontSize="11.5" HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
 
@@ -515,27 +517,27 @@
 
                             <!-- 保留原工程全部完成、重置、退出操作 -->
                             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                <Button Content="全部完成"
+                                <Button Content="{lang:Tr 全部完成}"
                                         Width="66"
                                         Height="46"
                                         Margin="0,0,4,0"
                                         Style="{StaticResource IndustrialActionButtonStyle}"
                                         Click="FinishAll_Click"
-                                        ToolTip="直接将所有步骤标记为已完成并停止主轴"/>
-                                <Button Content="重置"
+                                        ToolTip="{lang:Tr 直接将所有步骤标记为已完成并停止主轴}"/>
+                                <Button Content="{lang:Tr 重置}"
                                         Width="50"
                                         Height="46"
                                         Margin="0,0,4,0"
                                         Style="{StaticResource IndustrialActionButtonStyle}"
                                         Click="Reset_Click"
-                                        ToolTip="重置所有步骤进度"/>
-                                <Button Content="退出"
+                                        ToolTip="{lang:Tr 重置所有步骤进度}"/>
+                                <Button Content="{lang:Tr 退出}"
                                         Width="50"
                                         Height="46"
                                         Style="{StaticResource IndustrialActionButtonStyle}"
                                         IsEnabled="{Binding CanExit}"
                                         Click="Exit_Click"
-                                        ToolTip="停止状态下关闭窗口"/>
+                                        ToolTip="{lang:Tr 停止状态下关闭窗口}"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -558,7 +560,7 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0" Background="{StaticResource TimeHeaderBrush}">
-                                    <TextBlock Text="跑合流程总时间" Style="{StaticResource MetricHeaderTextStyle}"/>
+                                    <TextBlock Text="{lang:Tr 跑合流程总时间}" Style="{StaticResource MetricHeaderTextStyle}"/>
                                 </Border>
                                 <Border Grid.Row="1" Background="{StaticResource DigitalBgBrush}">
                                     <TextBlock Text="{Binding TotalTimeText}" Style="{StaticResource DigitalValueTextStyle}"/>
@@ -574,7 +576,7 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0" Background="{StaticResource TimeHeaderBrush}">
-                                    <TextBlock Text="已执行时间" Style="{StaticResource MetricHeaderTextStyle}"/>
+                                    <TextBlock Text="{lang:Tr 已执行时间}" Style="{StaticResource MetricHeaderTextStyle}"/>
                                 </Border>
                                 <Border Grid.Row="1" Background="{StaticResource DigitalBgBrush}">
                                     <TextBlock Text="{Binding ElapsedTimeText}" Style="{StaticResource DigitalValueTextStyle}"/>
@@ -590,7 +592,7 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0" Background="{StaticResource TimeHeaderBrush}">
-                                    <TextBlock Text="剩余时间" Style="{StaticResource MetricHeaderTextStyle}"/>
+                                    <TextBlock Text="{lang:Tr 剩余时间}" Style="{StaticResource MetricHeaderTextStyle}"/>
                                 </Border>
                                 <Border Grid.Row="1" Background="{StaticResource DigitalBgBrush}">
                                     <TextBlock Text="{Binding RemainingTimeText}" Style="{StaticResource DigitalValueTextStyle}"/>
@@ -606,7 +608,7 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0" Background="{StaticResource MetricHeaderBrush}">
-                                    <TextBlock Text="Speed (RPM)" Style="{StaticResource MetricHeaderTextStyle}"/>
+                                    <TextBlock Text="{lang:Tr '转速 (RPM)'}" Style="{StaticResource MetricHeaderTextStyle}"/>
                                 </Border>
                                 <Border Grid.Row="1" Background="{StaticResource DigitalBgBrush}">
                                     <TextBlock Text="{Binding SpeedRpmText}" Style="{StaticResource DigitalValueTextStyle}"/>
@@ -622,7 +624,7 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0" Background="{StaticResource MetricHeaderBrush}">
-                                    <TextBlock Text="Power (W)" Style="{StaticResource MetricHeaderTextStyle}"/>
+                                    <TextBlock Text="{lang:Tr '功率 (W)'}" Style="{StaticResource MetricHeaderTextStyle}"/>
                                 </Border>
                                 <Border Grid.Row="1" Background="{StaticResource DigitalBgBrush}">
                                     <TextBlock Text="{Binding PowerWattsText}" Style="{StaticResource DigitalValueTextStyle}"/>
@@ -638,7 +640,7 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0" Background="{StaticResource MetricHeaderBrush}">
-                                    <TextBlock Text="Bus Voltage (V)" Style="{StaticResource MetricHeaderTextStyle}"/>
+                                    <TextBlock Text="{lang:Tr '母线电压 (V)'}" Style="{StaticResource MetricHeaderTextStyle}"/>
                                 </Border>
                                 <Border Grid.Row="1" Background="{StaticResource DigitalBgBrush}">
                                     <TextBlock Text="{Binding BusVoltageText}" Style="{StaticResource DigitalValueTextStyle}"/>
@@ -654,7 +656,7 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0" Background="{StaticResource MetricHeaderBrush}">
-                                    <TextBlock Text="Current (A)" Style="{StaticResource MetricHeaderTextStyle}"/>
+                                    <TextBlock Text="{lang:Tr '电流 (A)'}" Style="{StaticResource MetricHeaderTextStyle}"/>
                                 </Border>
                                 <Border Grid.Row="1" Background="{StaticResource DigitalBgBrush}">
                                     <TextBlock Text="{Binding CurrentAmpsText}" Style="{StaticResource DigitalValueTextStyle}"/>
@@ -670,7 +672,7 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0" Background="{StaticResource MetricHeaderBrush}">
-                                    <TextBlock Text="Motor Temp (°C)" Style="{StaticResource MetricHeaderTextStyle}"/>
+                                    <TextBlock Text="{lang:Tr '电机温度 (°C)'}" Style="{StaticResource MetricHeaderTextStyle}"/>
                                 </Border>
                                 <Border Grid.Row="1" Background="{StaticResource DigitalBgBrush}">
                                     <TextBlock Text="{Binding MotorTempText}" Style="{StaticResource DigitalValueTextStyle}"/>
@@ -686,7 +688,7 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0" Background="{StaticResource MetricHeaderBrush}">
-                                    <TextBlock Text="Inverter Temp (°C)" Style="{StaticResource MetricHeaderTextStyle}"/>
+                                    <TextBlock Text="{lang:Tr '变频器温度 (°C)'}" Style="{StaticResource MetricHeaderTextStyle}"/>
                                 </Border>
                                 <Border Grid.Row="1" Background="{StaticResource DigitalBgBrush}">
                                     <TextBlock Text="{Binding InverterTempText}" Style="{StaticResource DigitalValueTextStyle}"/>
@@ -707,7 +709,7 @@
                                     Style="{StaticResource IndustrialActionButtonStyle}"
                                     IsEnabled="{Binding CanRun}"
                                     Click="Run_Click"
-                                    ToolTip="从未完成步骤起连续执行全部跑合步骤">
+                                    ToolTip="{lang:Tr 从未完成步骤起连续执行全部跑合步骤}">
                                 <StackPanel HorizontalAlignment="Center">
                                     <Canvas Width="26" Height="22" Margin="0,0,0,2">
                                         <Rectangle Canvas.Left="2" Canvas.Top="2" Width="8" Height="8" Fill="#22C55E" Stroke="#15803D" StrokeThickness="1"/>
@@ -717,7 +719,7 @@
                                         <Polyline Points="4,16 6,18 9,14" Stroke="White" StrokeThickness="1.5"/>
                                         <Line X1="13" Y1="16" X2="24" Y2="16" Stroke="#475569" StrokeThickness="2"/>
                                     </Canvas>
-                                    <TextBlock Text="Run" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{lang:Tr 运行}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
 
@@ -726,13 +728,13 @@
                                     Style="{StaticResource IndustrialActionButtonStyle}"
                                     IsEnabled="{Binding CanStepRun}"
                                     Click="StepRun_Click"
-                                    ToolTip="仅执行当前选中的单步，跑完该步运转与停止时间后自动停下并选中下一步">
+                                    ToolTip="{lang:Tr 仅执行当前选中的单步，跑完该步运转与停止时间后自动停下并选中下一步}">
                                 <StackPanel HorizontalAlignment="Center">
                                     <Canvas Width="26" Height="22" Margin="0,0,0,2">
                                         <Polygon Points="4,3 17,11 4,19" Fill="#0284C7" Stroke="#0369A1" StrokeThickness="1"/>
                                         <Rectangle Canvas.Left="19" Canvas.Top="4" Width="4" Height="14" Fill="#0284C7" Stroke="#0369A1" StrokeThickness="1"/>
                                     </Canvas>
-                                    <TextBlock Text="按步运行" FontSize="11.5" FontWeight="SemiBold" Foreground="#0369A1" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{lang:Tr 按步运行}" FontSize="11.5" FontWeight="SemiBold" Foreground="#0369A1" HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
 
@@ -741,10 +743,10 @@
                                     Style="{StaticResource IndustrialActionButtonStyle}"
                                     IsEnabled="{Binding CanStop}"
                                     Click="Stop_Click"
-                                    ToolTip="立即关闭主轴并停止跑合">
+                                    ToolTip="{lang:Tr 立即关闭主轴并停止跑合}">
                                 <StackPanel HorizontalAlignment="Center">
                                     <Rectangle Width="18" Height="18" Margin="0,2,0,4" Fill="#DC2626" Stroke="#991B1B" StrokeThickness="1" RadiusX="1" RadiusY="1"/>
-                                    <TextBlock Text="Stop" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{lang:Tr 停止}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
 
@@ -753,7 +755,7 @@
                                     Style="{StaticResource IndustrialActionButtonStyle}"
                                     IsEnabled="{Binding CanPause}"
                                     Click="Pause_Click"
-                                    ToolTip="暂停或继续当前跑合">
+                                    ToolTip="{lang:Tr 暂停或继续当前跑合}">
                                 <StackPanel HorizontalAlignment="Center">
                                     <Canvas Width="22" Height="20" Margin="0,1,0,3">
                                         <Rectangle Canvas.Left="4" Canvas.Top="2" Width="5" Height="16" Fill="#D97706" Stroke="#92400E" StrokeThickness="1"/>

@@ -179,6 +179,7 @@ namespace ZMSYSTEM.Localization
             if (FindAncestor<DataGridCell>(tb) != null) return;
             if (FindAncestor<TextBoxBase>(tb) != null) return;
             if (FindAncestor<ComboBoxItem>(tb) != null) return;
+            if (FindAncestor<Viewbox>(tb) != null) return;
 
             FrameworkElement host = FindHostControl(tb);
             FrameworkElement owner = host ?? tb;

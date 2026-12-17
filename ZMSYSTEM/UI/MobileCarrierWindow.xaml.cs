@@ -648,7 +648,7 @@ namespace ZMSYSTEM.UI
                     }
                     catch
                     {
-                        Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                        Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
                     }
                     global.motion.WaitAxis(global.systemParameter.iAxisMZ, ref err);//臨時注釋
                 }
@@ -1787,7 +1787,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
             }
         }
 
@@ -1906,7 +1906,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
             }
         }
         /// <summary>
@@ -1957,7 +1957,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("X轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("X轴异常！\r\n请检查参数。"));
             }
         }
         /// <summary>
@@ -2008,7 +2008,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("X轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("X轴异常！\r\n请检查参数。"));
             }
         }
         /// <summary>
@@ -2053,7 +2053,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("MZ轴异常！\\r\\n异常信息:"));
+                Common.Common.ShowMessageBox(Lang.T("MZ轴异常！\r\n异常信息:"));
             }
         }
         /// <summary>
@@ -2098,7 +2098,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
             }
         }
         /// <summary>
@@ -5581,7 +5581,7 @@ namespace ZMSYSTEM.UI
                         if (!ret)
                         {
                             MyLog.ErrLog(" ERR:" + err);
-                            Common.Common.ShowMessageBox("入料传送失败, ERR码: " + err);
+                            Common.Common.ShowMessageBox(Lang.F("入料传送失败, ERR码: {0}", err));
                             return;
                         }
                         FeedTurnStatus = 1;
@@ -5649,7 +5649,7 @@ namespace ZMSYSTEM.UI
                 }
                 catch
                 {
-                    Common.Common.ShowMessageBox(Lang.T("Z轴异常！\\r\\n请检查参数。"));
+                    Common.Common.ShowMessageBox(Lang.T("Z轴异常！\r\n请检查参数。"));
                 }
                 _taskState = TaskState.IDEL;
             });
@@ -5693,7 +5693,7 @@ namespace ZMSYSTEM.UI
                 }
                 catch
                 {
-                    Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                    Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
                 }
                 _taskState = TaskState.IDEL;
             });
@@ -6600,7 +6600,7 @@ namespace ZMSYSTEM.UI
                 }
                 catch
                 {
-                    Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                    Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
                 }
                 _taskState = TaskState.IDEL;
             });
@@ -6621,7 +6621,7 @@ namespace ZMSYSTEM.UI
             if (IOindex == -1)
             {
                 button.Background = new SolidColorBrush(Colors.Red);
-                Common.Common.ShowMessageBox("未配置IO信号，请检查");
+                Common.Common.ShowMessageBox(Lang.T("未配置IO信号，请检查"));
                 return false;
             }
             global.motion.GetOutput(IOindex,ref value,ref err);
@@ -6658,7 +6658,7 @@ namespace ZMSYSTEM.UI
             if (IOindex == -1)
             {
                 button.Background = new SolidColorBrush(Colors.Red);
-                Common.Common.ShowMessageBox("未配置IO信号，请检查");
+                Common.Common.ShowMessageBox(Lang.T("未配置IO信号，请检查"));
                 return false;
             }
             global.motion.GetInput(IOindex, ref value, ref err);
@@ -8054,7 +8054,7 @@ namespace ZMSYSTEM.UI
                     if(!ret)
                     {
                         MyLog.ErrLog(" ERR:" + err);
-                        Common.Common.ShowMessageBox( "获取顶升气缸输出状态失败,IO " + global.systemIO.Output.PCB_IN_cylinder.index
+                        Common.Common.ShowMessageBox(Lang.T("获取顶升气缸输出状态失败,IO ") + global.systemIO.Output.PCB_IN_cylinder.index
                             + "  ERR码: " + err);
                         return;
                     }
@@ -8064,7 +8064,7 @@ namespace ZMSYSTEM.UI
                         if (!ret)
                         {
                             MyLog.ErrLog(" ERR:" + err);
-                            Common.Common.ShowMessageBox("顶升气缸上升失败,IO " + global.systemIO.Output.PCB_IN_cylinder.index
+                            Common.Common.ShowMessageBox(Lang.T("顶升气缸上升失败,IO ") + global.systemIO.Output.PCB_IN_cylinder.index
                                 + "  ERR码: " + err);
                             return;
                         }
@@ -8079,7 +8079,7 @@ namespace ZMSYSTEM.UI
                         if (!ret)
                         {
                             MyLog.ErrLog(" ERR:" + err);
-                            Common.Common.ShowMessageBox("顶升气缸下降失败,IO " + global.systemIO.Output.PCB_IN_cylinder.index
+                            Common.Common.ShowMessageBox(Lang.T("顶升气缸下降失败,IO ") + global.systemIO.Output.PCB_IN_cylinder.index
                                 + "  ERR码: " + err);
                             return;
                         }
@@ -8092,7 +8092,7 @@ namespace ZMSYSTEM.UI
                 }
                 catch
                 {
-                    Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                    Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
                 }
                 _taskState = TaskState.IDEL;
             });
@@ -9620,12 +9620,12 @@ namespace ZMSYSTEM.UI
             index = CheckDataGrid.Items.Count;
             if (index < 0)
             {
-                Common.Common.ShowMessageBox("请先添加第一点位置");
+                Common.Common.ShowMessageBox(Lang.T("请先添加第一点位置"));
 
             }
             else
             {
-                MessageBoxResult result =System.Windows.MessageBox.Show("阵列将清除除第一个基准点数据外的其他位置数据", "提示", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+                MessageBoxResult result =System.Windows.MessageBox.Show(Lang.T("阵列将清除除第一个基准点数据外的其他位置数据"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
 
                 if (result == MessageBoxResult.No)
                 {

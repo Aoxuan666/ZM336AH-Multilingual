@@ -340,12 +340,12 @@ namespace ZMSYSTEM.Services
                             if (!global.systemParameter.EnableRightPlatform && global.palletize.PlatformTwo == Seprays.Palletize.PlatState.PCB_TASK_PLAT_OUT_COMPLETE
                                 && global.palletize.FeedTrackState == Seprays.Palletize.FeedState.PCB_FEED_COMPLETE)
                             {
-                                Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, "左平台出料避让入料取料");
+                                Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, Lang.T("左平台出料避让入料取料"));
 
                                 return true;
                             }
 
-                            Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, "左平台出料");
+                            Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, Lang.T("左平台出料"));
                             ret = global.palletize.PcbaOutTask(global.LPlat.PlatName, 0, turn, ref err);
                             if (!ret) { MyLog.ErrLog(" ERR:" + err); goto ERR; }
                             if (global.systemParameter.DischargeType != Seprays.Model.Enum.TrayTran.DischargeTypeEnum.Single_Cylinder_Fixture
@@ -359,7 +359,7 @@ namespace ZMSYSTEM.Services
                             global.curOutputPlat = 0;
                             MES.MesHelper.PCBOutCheck(global.curOutputPlat, ref err);
 
-                            Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, "移动到入料口等待");
+                            Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, Lang.T("移动到入料口等待"));
                             global.palletize.MoveToPcbaIn(ref err);
                         }
                         else if (global.palletize.PlatformTwo == Seprays.Palletize.PlatState.PCB_TASK_MATERIAL_PLACEMENT_COMPLETE
@@ -369,11 +369,11 @@ namespace ZMSYSTEM.Services
                             if (!global.systemParameter.EnableLeftPlatform && global.palletize.PlatformOne == Seprays.Palletize.PlatState.PCB_TASK_PLAT_OUT_COMPLETE
                                 && global.palletize.FeedTrackState == Seprays.Palletize.FeedState.PCB_FEED_COMPLETE)
                             {
-                                Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, "右平台出料避让入料取料");
+                                Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, Lang.T("右平台出料避让入料取料"));
 
                                 return true;
                             }
-                            Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, "右平台出料");
+                            Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, Lang.T("右平台出料"));
                             ret = global.palletize.PcbaOutTask(global.RPlat.PlatName, 0, turn, ref err);
                             if (!ret) { MyLog.ErrLog(" ERR:" + err); goto ERR; }
                             if (global.systemParameter.DischargeType != Seprays.Model.Enum.TrayTran.DischargeTypeEnum.Single_Cylinder_Fixture
@@ -386,7 +386,7 @@ namespace ZMSYSTEM.Services
 
                             global.curOutputPlat = 1;
                             MES.MesHelper.PCBOutCheck(global.curOutputPlat, ref err);
-                            Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, "移动到入料口等待");
+                            Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, Lang.T("移动到入料口等待"));
                             global.palletize.MoveToPcbaIn(ref err);
                         }
 
@@ -404,7 +404,7 @@ namespace ZMSYSTEM.Services
                     _DischargeWait = false;
                     if (_left)
                     {
-                        Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, "左平台提前出料取料-出料");
+                        Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, Lang.T("左平台提前出料取料-出料"));
                         ret = global.palletize.PcbaOutTask(global.LPlat.PlatName, 0, true, ref err);
                         if (!ret) { MyLog.ErrLog(" ERR:" + err); goto ERR; }
                         if (global.systemParameter.DischargeType != Seprays.Model.Enum.TrayTran.DischargeTypeEnum.Single_Cylinder_Fixture
@@ -417,13 +417,13 @@ namespace ZMSYSTEM.Services
                         global.curOutputPlat = 0;
                         MES.MesHelper.PCBOutCheck(global.curOutputPlat, ref err);
                         //移动到入口等待
-                        Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, "移动到入料口等待");
+                        Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, Lang.T("移动到入料口等待"));
                         global.palletize.MoveToPcbaIn(ref err);
                         _left = false;
                     }
                     else if (_right)
                     {
-                        Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, "右平台提前出料取料-出料");
+                        Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, Lang.T("右平台提前出料取料-出料"));
                         ret = global.palletize.PcbaOutTask(global.RPlat.PlatName, 0, true, ref err);
                         if (!ret) { MyLog.ErrLog(" ERR:" + err); goto ERR; }
                         if (global.systemParameter.DischargeType != Seprays.Model.Enum.TrayTran.DischargeTypeEnum.Single_Cylinder_Fixture
@@ -436,7 +436,7 @@ namespace ZMSYSTEM.Services
                         global.curOutputPlat = 1;
                         MES.MesHelper.PCBOutCheck(global.curOutputPlat, ref err);
                         //移动到入口等待
-                        Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, "移动到入料口等待");
+                        Common.Common.WriteMessage(true, ThisFile, "DischargeBySingleSuction", 0, Lang.T("移动到入料口等待"));
                         global.palletize.MoveToPcbaIn(ref err);
                         _right = false;
                     }
@@ -496,7 +496,7 @@ namespace ZMSYSTEM.Services
                        global.palletize.FeedTaskState == Seprays.Palletize.PalletizeFeedState.PCB_TASK_MATERIAL_PLACEMENT_COMPLETE))
                 {
                     Thread.Sleep(10);
-                    Common.Common.WriteMessage(true, ThisFile, "DischargeByDoubleSuction", 0, "左平台-入料完成防呆跳过");
+                    Common.Common.WriteMessage(true, ThisFile, "DischargeByDoubleSuction", 0, Lang.T("左平台-入料完成防呆跳过"));
                     return true;
                 }
 
@@ -513,7 +513,7 @@ namespace ZMSYSTEM.Services
                          global.palletize.PlatformTwo == Seprays.Palletize.PlatState.PCB_TASK_PLAT_OUT_COMPLETE))
                     {
                         Thread.Sleep(10);
-                        Common.Common.WriteMessage(true, ThisFile, "DischargeByDoubleSuction", 0, "左平台-入料置料防呆跳过");
+                        Common.Common.WriteMessage(true, ThisFile, "DischargeByDoubleSuction", 0, Lang.T("左平台-入料置料防呆跳过"));
                         return true;
                     }
                     //移载左平台出料取料
@@ -572,7 +572,7 @@ namespace ZMSYSTEM.Services
                        global.palletize.FeedTaskState == Seprays.Palletize.PalletizeFeedState.PCB_TASK_MATERIAL_PLACEMENT_COMPLETE))
                 {
                     Thread.Sleep(10);
-                    Common.Common.WriteMessage(true, ThisFile, "DischargeByDoubleSuction", 0, "右平台-入料完成防呆跳过");
+                    Common.Common.WriteMessage(true, ThisFile, "DischargeByDoubleSuction", 0, Lang.T("右平台-入料完成防呆跳过"));
                     return true;
                 }
 
@@ -588,7 +588,7 @@ namespace ZMSYSTEM.Services
                          global.palletize.PlatformOne == Seprays.Palletize.PlatState.PCB_TASK_PLAT_OUT_COMPLETE))
                     {
                         Thread.Sleep(10);
-                        Common.Common.WriteMessage(true, ThisFile, "DischargeByDoubleSuction", 0, "右平台-入料置料防呆跳过");
+                        Common.Common.WriteMessage(true, ThisFile, "DischargeByDoubleSuction", 0, Lang.T("右平台-入料置料防呆跳过"));
                         return true;
                     }
 

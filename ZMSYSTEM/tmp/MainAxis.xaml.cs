@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Seprays.Model.Localization;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -999,7 +1000,7 @@ namespace ZMSYSTEM.UI
         /// <summary>模态弹框（保留原 DialogWindow 调用）</summary>
         private void ShowTip(string message)
         {
-            var dialog = new DialogWindow("流程提示", message) { Owner = this };
+            var dialog = new DialogWindow(Lang.T("流程提示"), message) { Owner = this };
             dialog.ShowDialog();
         }
 

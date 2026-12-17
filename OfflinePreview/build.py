@@ -26,6 +26,9 @@ for src in sorted(f for d in ('UI','Control','tmp') for f in (root/d).rglob('*.x
             size=old.get(dim,old.get('{http://schemas.microsoft.com/expression/blend/2008}Design'+dim,''))
             if re.fullmatch(r'\d+(\.\d+)?',size) and float(size)>0:
                 view.set(dim,size)
+        if old.get('SizeToContent'):
+            view.set('HorizontalAlignment','Center')
+            view.set('VerticalAlignment','Center')
     enum_keys=[o.get(x+'Key') for o in view.iter(w+'ObjectDataProvider')]
     for el in list(view.iter()):
         if not isinstance(el.tag,str):continue

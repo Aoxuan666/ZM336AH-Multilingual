@@ -1,8 +1,9 @@
-<Window x:Class="ZMSYSTEM.UI.DialogWindow"
+﻿<Window x:Class="ZMSYSTEM.UI.DialogWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lang="clr-namespace:ZMSYSTEM.Localization"
         xmlns:local="clr-namespace:ZMSYSTEM.UI"
-        Title="流程提示"
+        Title="{lang:Tr 流程提示}"
         Width="420"
         SizeToContent="Height"
         WindowStyle="None"
@@ -69,7 +70,7 @@
                                VerticalAlignment="Center"/>
                 </Border>
                 <TextBlock x:Name="TitleText"
-                           Text="流程提示"
+                           Text="{lang:Tr 流程提示}"
                            FontSize="15"
                            FontWeight="SemiBold"
                            Foreground="#111827"
@@ -87,7 +88,7 @@
 
             <!-- 按钮 -->
             <Button Grid.Row="2"
-                    Content="确定"
+                    Content="{lang:Tr 确定}"
                     Style="{StaticResource DialogButton}"
                     HorizontalAlignment="Right"
                     IsDefault="True"

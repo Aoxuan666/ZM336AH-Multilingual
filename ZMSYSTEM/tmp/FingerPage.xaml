@@ -15,9 +15,10 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border Margin="0" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4">
-                                <Grid Margin="0">
-                                    <Image Width="44.477" VerticalAlignment="Top" Stretch="Fill" Source="/ZMQX;component/Image/save.png" Margin="19.461,4,0,0" Height="40" HorizontalAlignment="Left"/>
-                                    <TextBlock Width="124.166" VerticalAlignment="Top" Text="{lang:Tr 指纹设定存档}" TextWrapping="Wrap" Margin="67.586,13,0,0" Height="24" HorizontalAlignment="Left" FontSize="18"/>
+                                <Grid Margin="8,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Image Width="34" Height="34" VerticalAlignment="Center" Stretch="Uniform" Source="/ZMQX;component/Image/save.png" Margin="4,0,8,0"/>
+                                    <Viewbox Grid.Column="1" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="{lang:Tr 指纹设定存档}" FontSize="16"/></Viewbox>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -44,20 +45,20 @@
             <Grid Margin="0">
                 <Border x:Name="border1" BorderBrush="#FFCE04FB" BorderThickness="2" HorizontalAlignment="Left" Height="161" Margin="102.033,106.228,0,0" VerticalAlignment="Top" Width="131">
                     <Grid Margin="0">
-                        <Image x:Name="img1" Margin="0" Stretch="Fill"/>
+                        <Image x:Name="img1" Margin="0" Stretch="Uniform"/>
                     </Grid>
                 </Border>
                 <Border x:Name="border2" BorderBrush="#FF04FB8B" BorderThickness="2" HorizontalAlignment="Left" Height="161" Margin="289.365,106.228,0,0" VerticalAlignment="Top" Width="131">
                     <Grid Margin="0">
-                        <Image x:Name="img2" Margin="0" Stretch="Fill"/>
+                        <Image x:Name="img2" Margin="0" Stretch="Uniform"/>
                     </Grid>
                 </Border>
                 <Border x:Name="border3" BorderBrush="#FF04FB8B" BorderThickness="2" HorizontalAlignment="Left" Height="161" Margin="472.408,106.228,0,0" VerticalAlignment="Top" Width="131">
                     <Grid Margin="0">
-                        <Image x:Name="img3" Margin="0" Stretch="Fill"/>
+                        <Image x:Name="img3" Margin="0" Stretch="Uniform"/>
                     </Grid>
                 </Border>
-                <TextBlock HorizontalAlignment="Left" Height="23" Margin="102.033,37,0,0" TextWrapping="Wrap" Text="{lang:Tr 请录入3次指纹}" VerticalAlignment="Top" Width="151.967" FontSize="16"/>
+                <TextBlock HorizontalAlignment="Left" Height="23" Margin="102.033,37,0,0" TextWrapping="Wrap" Text="{lang:Tr 请录入3次指纹}" VerticalAlignment="Top" Width="Auto" FontSize="16"/>
             </Grid>
         </Border>
     </Grid>

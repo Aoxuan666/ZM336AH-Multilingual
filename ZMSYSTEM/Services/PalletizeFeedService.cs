@@ -228,14 +228,14 @@ namespace ZMSYSTEM.Services
                     {
                         if (global.palletize.PlatformTwo == Seprays.Palletize.PlatState.PCB_TASK_MATERIAL_PLACEMENT_COMPLETE && !global.IsChangeing)
                         {
-                            Common.Common.WriteMessage(true, ThisFile, "FeedManageBySingleSuction", 0, "移动到右平台出料等待");
+                            Common.Common.WriteMessage(true, ThisFile, "FeedManageBySingleSuction", 0, Lang.T("移动到右平台出料等待"));
                             global.palletize.MoveToRightPlatformOut(0, ref err, true);
                             if (!ret) { MyLog.ErrLog(" ERR:" + err); goto ERR; }
                         }
                         else if ((global.palletize.PlatformTwo == Seprays.Palletize.PlatState.IDEL ||
                             global.palletize.PlatformTwo == Seprays.Palletize.PlatState.PCB_TASK_PLAT_OUT_COMPLETE) && !global.IsChangeing)
                         {
-                            Common.Common.WriteMessage(true, ThisFile, "FeedManageBySingleSuction", 0, "移动到入料处等待");
+                            Common.Common.WriteMessage(true, ThisFile, "FeedManageBySingleSuction", 0, Lang.T("移动到入料处等待"));
                             global.palletize.MoveToPcbaIn(ref err);
                             if (!ret) { MyLog.ErrLog(" ERR:" + err); goto ERR; }
                         }
@@ -252,14 +252,14 @@ namespace ZMSYSTEM.Services
                     {
                         if (global.palletize.PlatformOne == Seprays.Palletize.PlatState.PCB_TASK_MATERIAL_PLACEMENT_COMPLETE)
                         {
-                            Common.Common.WriteMessage(true, ThisFile, "FeedManageBySingleSuction", 0, "移动到左平台出料等待");
+                            Common.Common.WriteMessage(true, ThisFile, "FeedManageBySingleSuction", 0, Lang.T("移动到左平台出料等待"));
                             global.palletize.MoveToLeftPlatformOut(0, ref err, true);
                             if (!ret) { MyLog.ErrLog(" ERR:" + err); goto ERR; }
                         }
                         else if (global.palletize.PlatformOne == Seprays.Palletize.PlatState.IDEL ||
                             global.palletize.PlatformOne == Seprays.Palletize.PlatState.PCB_TASK_PLAT_OUT_COMPLETE)
                         {
-                            Common.Common.WriteMessage(true, ThisFile, "FeedManageBySingleSuction", 0, "移动到入料处等待");
+                            Common.Common.WriteMessage(true, ThisFile, "FeedManageBySingleSuction", 0, Lang.T("移动到入料处等待"));
                             global.palletize.MoveToPcbaIn(ref err);
                             if (!ret) { MyLog.ErrLog(" ERR:" + err); goto ERR; }
                         }

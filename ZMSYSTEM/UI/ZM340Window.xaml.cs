@@ -502,7 +502,7 @@ namespace ZMSYSTEM.UI
                     }
                     catch
                     {
-                        Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                        Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
                     }
                     global.motion.WaitAxis(global.systemParameter.iAxisMZ, ref err);//臨時注釋
                 }
@@ -1463,7 +1463,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
             }
         }
 
@@ -1595,7 +1595,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
             }
         }
 
@@ -1651,7 +1651,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("X轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("X轴异常！\r\n请检查参数。"));
             }
         }
 
@@ -1707,7 +1707,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("X轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("X轴异常！\r\n请检查参数。"));
             }
         }
 
@@ -1755,7 +1755,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("MZ轴异常！\\r\\n异常信息:"));
+                Common.Common.ShowMessageBox(Lang.T("MZ轴异常！\r\n异常信息:"));
             }
         }
 
@@ -1803,7 +1803,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
             }
         }
 
@@ -4083,7 +4083,7 @@ namespace ZMSYSTEM.UI
                 }
                 catch
                 {
-                    Common.Common.ShowMessageBox(Lang.T("Z轴异常！\\r\\n请检查参数。"));
+                    Common.Common.ShowMessageBox(Lang.T("Z轴异常！\r\n请检查参数。"));
                 }
                 _taskState = TaskState.IDEL;
             });
@@ -4118,7 +4118,7 @@ namespace ZMSYSTEM.UI
                 }
                 catch
                 {
-                    Common.Common.ShowMessageBox(Lang.T("Z轴异常！\\r\\n请检查参数。"));
+                    Common.Common.ShowMessageBox(Lang.T("Z轴异常！\r\n请检查参数。"));
                 }
                 _taskState = TaskState.IDEL;
             });
@@ -4168,7 +4168,7 @@ namespace ZMSYSTEM.UI
                 }
                 catch
                 {
-                    Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                    Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
                 }
                 _taskState = TaskState.IDEL;
             });
@@ -4868,7 +4868,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
             }
         }
 
@@ -6123,7 +6123,7 @@ namespace ZMSYSTEM.UI
                 }
                 catch
                 {
-                    Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\\r\\n请检查参数。"));
+                    Common.Common.ShowMessageBox(Lang.T("Y1轴异常！\r\n请检查参数。"));
                 }
                 _taskState = TaskState.IDEL;
             });

@@ -539,7 +539,7 @@ namespace ZMSYSTEM.UI.Pages
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -578,7 +578,7 @@ namespace ZMSYSTEM.UI.Pages
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -620,7 +620,7 @@ namespace ZMSYSTEM.UI.Pages
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -646,12 +646,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -695,12 +695,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -727,12 +727,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -774,12 +774,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -821,12 +821,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -870,12 +870,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -903,12 +903,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -952,12 +952,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -985,12 +985,12 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }

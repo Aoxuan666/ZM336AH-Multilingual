@@ -473,7 +473,7 @@
                                 </Border.Background>
                                 <StackPanel>
                                     <TextBlock x:Name="textBlock" VerticalAlignment="Top" Text="{lang:Tr 开始}" TextWrapping="Wrap" Margin="20,6,20,0" Height="18" Foreground="Magenta" FontSize="14"/>
-                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+a)" TextWrapping="Wrap" Margin="10,0" Height="18" Foreground="Magenta"/>
+                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+a)" TextWrapping="Wrap" Margin="4,0" HorizontalAlignment="Center" TextAlignment="Center" Height="18" Foreground="Magenta"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -543,7 +543,7 @@
                                 </Border.Background>
                                 <StackPanel>
                                     <TextBlock x:Name="textBlock" VerticalAlignment="Top" Text="{lang:Tr 暂停}" TextWrapping="Wrap" Margin="20,6,20,0" Height="18" Foreground="Magenta" FontSize="14"/>
-                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+b)" TextWrapping="Wrap" Margin="10,0" Height="18" Foreground="Magenta"/>
+                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+b)" TextWrapping="Wrap" Margin="4,0" HorizontalAlignment="Center" TextAlignment="Center" Height="18" Foreground="Magenta"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -609,7 +609,7 @@
                                 </Border.Background>
                                 <StackPanel>
                                     <TextBlock x:Name="textBlock" VerticalAlignment="Top" Text="{lang:Tr 停止}" TextWrapping="Wrap" Margin="20,6,20,0" Height="18" Foreground="Magenta" FontSize="14"/>
-                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+c)" TextWrapping="Wrap" Margin="10,0" Height="18" Foreground="Magenta"/>
+                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+c)" TextWrapping="Wrap" Margin="4,0" HorizontalAlignment="Center" TextAlignment="Center" Height="18" Foreground="Magenta"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -645,7 +645,7 @@
                                 <RowDefinition Height="1*"/>
                                 <RowDefinition Height="0.15*"/>
                             </Grid.RowDefinitions>
-                            <Label Name="label1" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin="0,-3" Grid.Row="1" Content="{lang:Tr 检视}" Foreground="White" FontSize="14"></Label>
+                            <Label Name="label1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin=" 0,0" Grid.Row="1" Content="{lang:Tr 检视}" Foreground="White" FontSize="14"></Label>
                             <Label Name="label2" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" Grid.Row="2" Content="(Ctrl+e)" Foreground="White" Margin="0,-3,0,0"/>
                         </Grid>
                         <ControlTemplate.Triggers>
@@ -683,7 +683,7 @@
                                 <RowDefinition Height="1*"/>
                                 <RowDefinition Height="0.15*"/>
                             </Grid.RowDefinitions>
-                            <Label Name="label1" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin="0,-3" Grid.Row="1" Content="{lang:Tr 检视}" Foreground="Magenta" FontSize="14"></Label>
+                            <Label Name="label1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin=" 0,0" Grid.Row="1" Content="{lang:Tr 检视}" Foreground="Magenta" FontSize="14"></Label>
                             <Label Name="label2" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" Grid.Row="2" Content="(Ctrl+e)" Foreground="Magenta" Margin="0,-3,0,0"/>
                         </Grid>
                         <ControlTemplate.Triggers>
@@ -721,7 +721,7 @@
                                 <RowDefinition Height="1*"/>
                                 <RowDefinition Height="0.15*"/>
                             </Grid.RowDefinitions>
-                            <Label Name="label1" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin="0,-3" Grid.Row="1" Content="{lang:Tr 修正}" Foreground="White" FontSize="14"></Label>
+                            <Label Name="label1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin=" 0,0" Grid.Row="1" Content="{lang:Tr 修正}" Foreground="White" FontSize="14"></Label>
                             <Label Name="label2" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" Grid.Row="2" Content="(Ctrl+f)" Foreground="White" Margin="0,-3,0,0"/>
                         </Grid>
                         <ControlTemplate.Triggers>
@@ -759,7 +759,7 @@
                                 <RowDefinition Height="1*"/>
                                 <RowDefinition Height="0.15*"/>
                             </Grid.RowDefinitions>
-                            <Label Name="label1" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin="0,-3" Grid.Row="1" Content="{lang:Tr 修正}" Foreground="Magenta" FontSize="14"></Label>
+                            <Label Name="label1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin=" 0,0" Grid.Row="1" Content="{lang:Tr 修正}" Foreground="Magenta" FontSize="14"></Label>
                             <Label Name="label2" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" Grid.Row="2" Content="(Ctrl+f)" Foreground="Magenta" Margin="0,-3,0,0"/>
                         </Grid>
                         <ControlTemplate.Triggers>
@@ -797,7 +797,7 @@
                                 <RowDefinition Height="1*"/>
                                 <RowDefinition Height="0.15*"/>
                             </Grid.RowDefinitions>
-                            <Label Name="label1" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin="0,-3" Grid.Row="1" Content="{lang:Tr 偏移}" Foreground="White" FontSize="14"></Label>
+                            <Label Name="label1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin=" 0,0" Grid.Row="1" Content="{lang:Tr 偏移}" Foreground="White" FontSize="14"></Label>
                             <Label Name="label2" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" Grid.Row="2" Content="(Ctrl+g)" Foreground="White" Margin="0,-3,0,0"/>
                         </Grid>
                         <ControlTemplate.Triggers>
@@ -835,7 +835,7 @@
                                 <RowDefinition Height="1*"/>
                                 <RowDefinition Height="0.15*"/>
                             </Grid.RowDefinitions>
-                            <Label Name="label1" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin="0,-3" Grid.Row="1" Content="{lang:Tr 偏移}" Foreground="Magenta" FontSize="14"></Label>
+                            <Label Name="label1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Bottom" Margin=" 0,0" Grid.Row="1" Content="{lang:Tr 偏移}" Foreground="Magenta" FontSize="14"></Label>
                             <Label Name="label2" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" Grid.Row="2" Content="(Ctrl+g)" Foreground="Magenta" Margin="0,-3,0,0"/>
                         </Grid>
                         <ControlTemplate.Triggers>
@@ -866,7 +866,7 @@
                         <Grid>
                             <Border x:Name="border" Margin="0" BorderThickness="1" BorderBrush="#FFC8C8C8" Background="White">
                                 <Grid Margin="0">
-                                    <Image Margin="2,-0.5,28.5,0.5" Source="/ZMQX;component/Image/save.png" Stretch="UniformToFill" Width="38" Height="36"/>
+                                    <Image Margin="2,-0.5,28.5,0.5" Source="/ZMQX;component/Image/save.png" Stretch="Uniform" Width="38" Height="36"/>
                                     <TextBlock x:Name="textBlock" Width="30.857" VerticalAlignment="Top" Text="{lang:Tr 存档}" TextWrapping="Wrap" Margin="98.143,10,0,0" Height="20" HorizontalAlignment="Left"/>
                                 </Grid>
                             </Border>
@@ -1042,13 +1042,13 @@
                                 <Border.Background>
                                     <ImageBrush ImageSource="/ZMQX;component/Image/程序按钮框.png"/>
                                 </Border.Background>
-                                <Grid Margin="0">
+                                <Grid Margin="8,2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1*"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Image Margin="5,5,5,5" Source="/ZMQX;component/Image/存档图标.png" Stretch="Fill" Width="Auto" Height="Auto" Grid.ColumnSpan="1"/>
-                                    <Label x:Name="label" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Foreground="White" Grid.ColumnSpan="1" Grid.Column="1" Margin="0,0,5,0" Content="{lang:Tr 存档}"/>
+                                    <Image Width="24" Height="24" Margin="4,0,6,0" VerticalAlignment="Center" Source="/ZMQX;component/Image/存档图标.png" Stretch="Uniform"/>
+                                    <Label x:Name="label" Grid.Column="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Foreground="White" Margin="0" Content="{lang:Tr 存档}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1093,7 +1093,7 @@
                         <Border x:Name="Border"
                         CornerRadius="2" BorderThickness="1"
                         Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
-                            <ContentPresenter x:Name="contentPresenter" Margin="2" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="4,1"><ContentPresenter x:Name="contentPresenter" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/></Viewbox>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsEnabled" Value="false">
@@ -2686,8 +2686,7 @@
         </Style>
     </Page.Resources>
     <Grid>
-        <Viewbox Stretch="Fill" StretchDirection="Both">
-            <Border x:Name="border" Grid.Column="1" BorderBrush="#FF505050" BorderThickness="1" Background="#FF01102F" Margin="10,10,10,10">
+            <Border x:Name="border" BorderBrush="#FF505050" BorderThickness="1" Background="#FF01102F" Margin="4">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition/>
@@ -2701,13 +2700,15 @@
                         <RowDefinition Height="5*"></RowDefinition>
                     </Grid.RowDefinitions>
                     <Grid Grid.Row="0">
-                        <RadioButton x:Name="Rb_1Plate" Content="{lang:Tr 1平台}" HorizontalAlignment="Center" Height="16"  Margin="-60,10,0,0" VerticalAlignment="Top" Width="60" Checked="Cb_1Plate_Checked" GroupName="Plat"  Foreground="White"/>
-                        <RadioButton x:Name="Rb_2Plate" Content="{lang:Tr 2平台}" HorizontalAlignment="Center" Height="16" Margin="60,10,0,0" VerticalAlignment="Top" Width="60" Checked="Cb_2Plate_Checked" GroupName="Plat"  Foreground="White" RenderTransformOrigin="1.067,0.5"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <RadioButton x:Name="Rb_1Plate" Content="{lang:Tr 1平台}" Margin="0,0,24,0" Checked="Cb_1Plate_Checked" GroupName="Plat" Foreground="White" FontSize="13"/>
+                            <RadioButton x:Name="Rb_2Plate" Content="{lang:Tr 2平台}" Checked="Cb_2Plate_Checked" GroupName="Plat" Foreground="White" FontSize="13"/>
+                        </StackPanel>
                         <Button Content="" VerticalAlignment="Top" Height="28" HorizontalAlignment="Right" Width="28" FontSize="16" Foreground="Red" Click="Button_Click" Margin="0,4.664,5,0" Style="{DynamicResource ButtonStyle20}"/>
                     </Grid>
-                    <Grid Grid.Row="1" Margin="60,0,60,0">
-                        <GroupBox Header="{lang:Tr 速度}" BorderBrush="#FF216FD4" BorderThickness="0.5"  Foreground="White">
-                            <Grid Margin="30,0,30,0">
+                    <Grid Grid.Row="1" Margin="18,0">
+                        <GroupBox Header="{lang:Tr 速度}" BorderBrush="#FF216FD4" BorderThickness="0.5" Foreground="White">
+                            <Grid Margin="10,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="1*"></ColumnDefinition>
                                     <ColumnDefinition Width="1*"></ColumnDefinition>
@@ -2719,7 +2720,7 @@
                             </Grid>
                         </GroupBox>
                     </Grid>
-                    <Grid Grid.Row="2" Margin="60,10,60,0">
+                    <Grid Grid.Row="2" Margin="18,6,18,0">
                         <GroupBox Header="{lang:Tr '操作:'}" Foreground="White" BorderBrush="#FF216FD4" BorderThickness="0.5">
                             <Grid Margin="30,0,30,0">
                                 <Grid.ColumnDefinitions>
@@ -2727,24 +2728,29 @@
                                     <ColumnDefinition Width="1*"></ColumnDefinition>
                                     <ColumnDefinition Width="1*"></ColumnDefinition>
                                 </Grid.ColumnDefinitions>
-                                <Button x:Name="Btn_Start" Content="{lang:Tr 开始}" Grid.Column="0"  HorizontalAlignment="Center" Height="auto" MinHeight="50" Margin="0,5,0,5" Style="{DynamicResource ButtonStyle14}" VerticalAlignment="Center" Width="auto" Click="Btn_Start_Click"/>
-                                <Button x:Name="Btn_Pause" Content="{lang:Tr 暂停}" Grid.Column="1" HorizontalAlignment="Center" Height="auto" MinHeight="50" Margin="0,5,0,5" Style="{DynamicResource ButtonStyle16}" VerticalAlignment="Center" Width="auto" Click="Btn_Pause_Click" RenderTransformOrigin="0.614,0.622"/>
-                                <Button x:Name="Btn_Stop" Content="{lang:Tr 停止}" Grid.Column="2" HorizontalAlignment="Center" Height="auto"  MinHeight="50" Margin="0,5,0,5" Style="{DynamicResource ButtonStyle18}" VerticalAlignment="Center" Width="auto" Click="Btn_Stop_Click"/>
+                                <Button x:Name="Btn_Start" Content="{lang:Tr 开始}" Grid.Column="0" HorizontalAlignment="Stretch" Height="48" Margin="6,4" Style="{DynamicResource ButtonStyle14}" VerticalAlignment="Center" Click="Btn_Start_Click"/>
+                                <Button x:Name="Btn_Pause" Content="{lang:Tr 暂停}" Grid.Column="1" HorizontalAlignment="Stretch" Height="48" Margin="6,4" Style="{DynamicResource ButtonStyle16}" VerticalAlignment="Center" Click="Btn_Pause_Click"/>
+                                <Button x:Name="Btn_Stop" Content="{lang:Tr 停止}" Grid.Column="2" HorizontalAlignment="Stretch" Height="48" Margin="6,4" Style="{DynamicResource ButtonStyle18}" VerticalAlignment="Center" Click="Btn_Stop_Click"/>
                             </Grid>
                         </GroupBox>
                     </Grid>
-                    <Grid Grid.Row="3" Margin="60,10,60,0">
+                    <Grid Grid.Row="3" Margin="18,6,18,0">
                         <GroupBox Header="{lang:Tr 运行}" Foreground="White" BorderBrush="#FF216FD4" BorderThickness="0.5">
-                            <Grid Margin="30,0,30,0" VerticalAlignment="Center">
-                                <TextBlock HorizontalAlignment="Left" Height="auto" Width="213" MinHeight="20" MinWidth="90" Margin="10,7,0,-2" TextWrapping="Wrap" Text="{lang:Tr 模拟停顿时间}" VerticalAlignment="Top"   Foreground="White" FontSize="14"/>
-                                <TextBox x:Name="Tb_StopTime" CaretBrush="White" HorizontalAlignment="Left" Height="22" Margin="233,3,0,0" TextWrapping="Wrap" Text="0.5" VerticalAlignment="Top" Width="39" PreviewTextInput="Tb_StopTime_PreviewTextInput" TextChanged="Tb_StopTime_TextChanged" Background="{x:Null}" Foreground="White" FontSize="14"/>
-                                <TextBlock HorizontalAlignment="Left" Height="20" Margin="288,5,0,0" TextWrapping="Wrap" Text="sec" VerticalAlignment="Top" Width="30" Foreground="White" FontSize="14"/>
+                            <Grid Margin="12,2" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="{lang:Tr 模拟停顿时间}" Foreground="White" FontSize="14"/></Viewbox>
+                                <TextBox x:Name="Tb_StopTime" Grid.Column="1" CaretBrush="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="24" Width="54" Margin="0,0,6,0" Text="0.5" PreviewTextInput="Tb_StopTime_PreviewTextInput" TextChanged="Tb_StopTime_TextChanged" Background="#22FFFFFF" BorderBrush="#FF28C8EA" Foreground="White" FontSize="14"/>
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="sec" Foreground="White" FontSize="14"/>
                             </Grid>
                         </GroupBox>
                     </Grid>
-                    <Grid Grid.Row="4" Margin="60,10,60,0">
-                        <GroupBox Header="{lang:Tr 单步移动}" Foreground="White"  BorderBrush="#FF216FD4" BorderThickness="0.5">
-                            <Grid Margin="30,0,30,0">
+                    <Grid Grid.Row="4" Margin="18,6,18,0">
+                        <GroupBox Header="{lang:Tr 单步移动}" Foreground="White" BorderBrush="#FF216FD4" BorderThickness="0.5">
+                            <Grid Margin="10,4">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="1*"></ColumnDefinition>
                                     <ColumnDefinition Width="1*"></ColumnDefinition>
@@ -2753,7 +2759,7 @@
                                     <RowDefinition Height="1*"></RowDefinition>
                                     <RowDefinition Height="1*"></RowDefinition>
                                 </Grid.RowDefinitions>
-                                <Button x:Name="Btn_BackPoint" Grid.Column="0" Grid.Row="0" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr &lt;--上一点}" HorizontalAlignment="Center" Height="auto" MinHeight="25"  VerticalAlignment="Center" Width="auto" MinWidth="120" Click="Btn_BackPoint_Click" BorderBrush="#FF28C8EA" Foreground="#FF4AB144" FontSize="14">
+                                <Button x:Name="Btn_BackPoint" Grid.Column="0" Grid.Row="0" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr &lt;--上一点}" HorizontalAlignment="Stretch" Height="30" Margin="6,4" VerticalAlignment="Center" Click="Btn_BackPoint_Click" BorderBrush="#FF28C8EA" Foreground="#FF4AB144" FontSize="14">
                                     <Button.Background>
                                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                             <GradientStop Color="#FF033E6A" Offset="0"/>
@@ -2762,7 +2768,7 @@
                                     </Button.Background>
                                 </Button>
 
-                                <Button x:Name="Btn_NextPoint" Grid.Column="1" Grid.Row="0" Style="{DynamicResource ButtonBaseStyle}"  Content="{lang:Tr 下一点}" HorizontalAlignment="Center" Height="auto" MinHeight="25"  VerticalAlignment="Center" Width="auto" MinWidth="120" Click="Btn_NextPoint_Click" BorderBrush="#FF28C8EA" Foreground="#FF4AB144" FontSize="14">
+                                <Button x:Name="Btn_NextPoint" Grid.Column="1" Grid.Row="0" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr 下一点}" HorizontalAlignment="Stretch" Height="30" Margin="6,4" VerticalAlignment="Center" Click="Btn_NextPoint_Click" BorderBrush="#FF28C8EA" Foreground="#FF4AB144" FontSize="14">
                                     <Button.Background>
                                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                             <GradientStop Color="#FF033E6A" Offset="0"/>
@@ -2770,7 +2776,7 @@
                                         </LinearGradientBrush>
                                     </Button.Background>
                                 </Button>
-                                <Button x:Name="Btn_CutDown" Grid.Column="0" Grid.Row="1" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr 下刀}" HorizontalAlignment="Center"  Height="20" MinHeight="25"  VerticalAlignment="Center" Width="120" Foreground="#FF00D1FF" PreviewMouseDown="Btn_CutDown_PreviewMouseDown" PreviewMouseUp="Btn_CutDown_PreviewMouseUp" BorderBrush="#FF28C8EA" FontSize="14" Click="Btn_CutDown_Click" Margin="36,10,37,0">
+                                <Button x:Name="Btn_CutDown" Grid.Column="0" Grid.Row="1" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr 下刀}" HorizontalAlignment="Stretch" Height="30" Margin="6,4" VerticalAlignment="Center" Foreground="#FF00D1FF" PreviewMouseDown="Btn_CutDown_PreviewMouseDown" PreviewMouseUp="Btn_CutDown_PreviewMouseUp" BorderBrush="#FF28C8EA" FontSize="14" Click="Btn_CutDown_Click">
                                     <Button.Background>
                                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                             <GradientStop Color="#FF033E6A" Offset="0"/>
@@ -2785,9 +2791,9 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="auto"></RowDefinition>
                         </Grid.RowDefinitions>
-                        <Grid Grid.Row="0" Margin="60,10,60,0">
+                        <Grid Grid.Row="0" Margin="18,6,18,8">
                             <GroupBox Header="{lang:Tr 程式}" Foreground="White" BorderBrush="#FF216FD4" BorderThickness="0.5">
-                                <Grid Margin="30,0,30,0">
+                                <Grid Margin="10,4">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="1*"/>
                                         <ColumnDefinition Width="1*"/>
@@ -2808,7 +2814,7 @@
                                             <ComboBoxItem Content="2"/>
                                         </ComboBox>
                                     </Grid>
-                                    <Button x:Name="Bt_Save"  Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Content="{lang:Tr 存档}" Margin="0,5,0,0" Style="{DynamicResource ButtonStyle30}" Click="Bt_Save_Click" MinHeight="50" Height="50" VerticalAlignment="Top" HorizontalAlignment="Center" MinWidth="150" Width="auto" FontSize="14" />
+                                    <Button x:Name="Bt_Save" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Content="{lang:Tr 存档}" Margin="0,8,0,6" Style="{DynamicResource ButtonStyle30}" Click="Bt_Save_Click" Height="42" VerticalAlignment="Center" HorizontalAlignment="Center" Width="156" FontSize="14"/>
                                     <Popup x:Name="ShiftingPopup" Margin="0,0,78.125,-322.336">
                                         <Grid x:Name="ShiftingPopupGrid" Height="280" Width="300" Background="#FFD197F1">
                                             <Border BorderBrush="#FF787878" BorderThickness="1" Margin="0">
@@ -2832,7 +2838,7 @@
                                                             <TextBlock HorizontalAlignment="Left" Height="17" Margin="31.5,35,0,0" TextWrapping="Wrap" Text="{lang:Tr 'Y轴偏移量:'}" VerticalAlignment="Top" Width="65"/>
                                                             <TextBox x:Name="Tb_ShiftingY" HorizontalAlignment="Left" Height="19" Margin="101.5,33,0,0" TextWrapping="Wrap" Text="0" VerticalAlignment="Top" Width="52" PreviewTextInput="Tb_Start_PreviewTextInput1" KeyDown="Tb_ShiftingY_KeyDown"/>
                                                             <TextBlock HorizontalAlignment="Left" Height="17" Margin="160.5,35,0,0" TextWrapping="Wrap" Text="mm" VerticalAlignment="Top" Width="30"/>
-                                                            <Image HorizontalAlignment="Left" Height="75" Margin="212,1.5,0,0" VerticalAlignment="Top" Width="75" Source="/ZMQX;component/Image/偏移方向.png" Stretch="Fill"/>
+                                                            <Image HorizontalAlignment="Left" Height="75" Margin="212,1.5,0,0" VerticalAlignment="Top" Width="75" Source="/ZMQX;component/Image/偏移方向.png" Stretch="Uniform"/>
                                                         </Grid>
                                                     </Border>
                                                     <TextBlock HorizontalAlignment="Left" Height="19" TextWrapping="Wrap" Text="{lang:Tr 切割坐标偏移}" VerticalAlignment="Top" Width="84" Margin="10,1,0,0" Background="#FFD197F1"/>
@@ -2887,7 +2893,6 @@
 
                 </Grid>
             </Border>
-        </Viewbox>
         <Popup   x:Name="CopyInfoPopup">
             <Grid x:Name="CopyInfoPopupGrid" Background="#FFF7EC09" Height="100" Width="400">
                 <TextBlock x:Name="Tb_CopyInfo" HorizontalAlignment="Left" Height="70" Margin="38,10,0,0" TextWrapping="Wrap" Text="{lang:Tr 数量须大于1，请重新输入！}" VerticalAlignment="Top" Width="352" FontSize="24"/>

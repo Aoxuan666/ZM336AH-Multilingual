@@ -12457,7 +12457,7 @@ namespace Seprays.Palletize
 
                         //添加消息提示机制
                         //MessageResult r = MessageWindow.ShowDialog("出料取料失败,请确认是否手动出料?", MessageButton.Yes);
-                        RecvEvent?.Invoke(Lang.T("出料真空异常,请打开安全门检查是否掉料,\\n请在台板上或机台内取出掉落基板与废料再执行确认!"), (int)PalletizeEventType.MATERIALTAKE_VACUUM_FAIL);
+                        RecvEvent?.Invoke(Lang.T("出料真空异常,请打开安全门检查是否掉料,\n请在台板上或机台内取出掉落基板与废料再执行确认!"), (int)PalletizeEventType.MATERIALTAKE_VACUUM_FAIL);
                     }
                 }
                 float decPos = coords[i].MZ.pos > _systemParam.PcbDownDecPos_MZ ? coords[i].MZ.pos - _systemParam.PcbDownDecPos_MZ : coords[i].MZ.pos;
@@ -14363,7 +14363,7 @@ namespace Seprays.Palletize
                 bool ret = motion.GetInput(_systemIO.Input.NGTrayCheck.index, ref io, ref err);
                 if (io == 0 || !ret)
                 {
-                    MessageWindow.ShowDialog("NG 料盒没有，请放置" as string, MessageButton.Yes);
+                    MessageWindow.ShowDialog(Lang.T("NG 料盒没有，请放置"), MessageButton.Yes);
                     MyLog.TLog(ThisFile, "CheckNgTray", err, "NG 料盒没有，请放置" as string);
                     return false;
                 }

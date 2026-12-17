@@ -7,90 +7,63 @@
       mc:Ignorable="d" 
       d:DesignHeight="488" d:DesignWidth="716"
       Title="AccountPage" Loaded="Page_Loaded"
-        xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
+      xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
     <Page.Resources>
         <Style x:Key="ButtonStyle1" TargetType="{x:Type Button}">
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
-                        <Grid>
-                            <Border Margin="0" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4">
-                                <Grid Margin="0">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="50*"/>
-                                        <RowDefinition Height="20*"/>
-                                    </Grid.RowDefinitions>
-                                    <Image Width="45" Stretch="Fill" Source="/ZMQX;component/Image/Login7.png" Margin="16,1,17,2.57" Height="45"/>
-                                    <TextBlock x:Name="textBlock" Width="30" VerticalAlignment="Top" Text="{lang:Tr 新增}" TextWrapping="Wrap" Grid.Row="1" Margin="28,1.43,0,0" Height="16" HorizontalAlignment="Left"/>
-                                </Grid>
-                            </Border>
-                        </Grid>
+                        <Border x:Name="bd" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4" CornerRadius="4">
+                            <Grid Background="#FFF1F5F9" Margin="4,4,4,2">
+                                <Grid.RowDefinitions><RowDefinition Height="1.7*"/><RowDefinition Height="1*"/></Grid.RowDefinitions>
+                                <Image Width="36" Height="36" Stretch="Uniform" Source="/ZMQX;component/Image/Login7.png" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Viewbox Grid.Row="1" StretchDirection="DownOnly" Margin="2,0"><TextBlock x:Name="textBlock" Text="{lang:Tr 新增}" FontSize="13"/></Viewbox>
+                            </Grid>
+                        </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsFocused" Value="True"/>
-                            <Trigger Property="IsDefaulted" Value="True"/>
-                            <Trigger Property="IsMouseOver" Value="True"/>
-                            <Trigger Property="IsPressed" Value="True"/>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Foreground" TargetName="textBlock" Value="#FFB4B4B4"/>
-                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="White"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="textBlock" Property="Foreground" Value="#FFB4B4B4"/></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
         <Style x:Key="ButtonStyle2" TargetType="{x:Type Button}">
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
-                        <Grid>
-                            <Border Margin="0" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4">
-                                <Grid Margin="0">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="50*"/>
-                                        <RowDefinition Height="20*"/>
-                                    </Grid.RowDefinitions>
-                                    <Image Width="45" Stretch="Fill" Source="/ZMQX;component/Image/Login3.png" Margin="16,1,17,2.57" Height="45"/>
-                                    <TextBlock x:Name="textBlock" Width="30" VerticalAlignment="Top" Text="{lang:Tr 编辑}" TextWrapping="Wrap" Grid.Row="1" Margin="28,1.43,0,0" Height="16" HorizontalAlignment="Left"/>
-                                </Grid>
-                            </Border>
-                        </Grid>
+                        <Border x:Name="bd" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4" CornerRadius="4">
+                            <Grid Margin="4,4,4,2">
+                                <Grid.RowDefinitions><RowDefinition Height="1.7*"/><RowDefinition Height="1*"/></Grid.RowDefinitions>
+                                <Image Width="36" Height="36" Stretch="Uniform" Source="/ZMQX;component/Image/Login3.png" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Viewbox Grid.Row="1" StretchDirection="DownOnly" Margin="2,0"><TextBlock x:Name="textBlock" Text="{lang:Tr 编辑}" FontSize="13"/></Viewbox>
+                            </Grid>
+                        </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsFocused" Value="True"/>
-                            <Trigger Property="IsDefaulted" Value="True"/>
-                            <Trigger Property="IsMouseOver" Value="True"/>
-                            <Trigger Property="IsPressed" Value="True"/>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Foreground" TargetName="textBlock" Value="#FFB4B4B4"/>
-                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="White"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="textBlock" Property="Foreground" Value="#FFB4B4B4"/></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
         <Style x:Key="ButtonStyle3" TargetType="{x:Type Button}">
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
-                        <Grid>
-                            <Border Margin="0" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4">
-                                <Grid Margin="0">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="50*"/>
-                                        <RowDefinition Height="20*"/>
-                                    </Grid.RowDefinitions>
-                                    <Image Width="45" Stretch="Fill" Source="/ZMQX;component/Image/Login4.png" Margin="16,1,17,2.57" Height="45"/>
-                                    <TextBlock x:Name="textBlock" Width="30" VerticalAlignment="Top" Text="{lang:Tr 删除}" TextWrapping="Wrap" Grid.Row="1" Margin="28,1.43,0,0" Height="16" HorizontalAlignment="Left"/>
-                                </Grid>
-                            </Border>
-                        </Grid>
+                        <Border x:Name="bd" Background="#FFF0F0F0" BorderThickness="1,1,2,2" BorderBrush="#FFB4B4B4" CornerRadius="4">
+                            <Grid Margin="4,4,4,2">
+                                <Grid.RowDefinitions><RowDefinition Height="1.7*"/><RowDefinition Height="1*"/></Grid.RowDefinitions>
+                                <Image Width="36" Height="36" Stretch="Uniform" Source="/ZMQX;component/Image/Login4.png" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Viewbox Grid.Row="1" StretchDirection="DownOnly" Margin="2,0"><TextBlock x:Name="textBlock" Text="{lang:Tr 删除}" FontSize="13"/></Viewbox>
+                            </Grid>
+                        </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsFocused" Value="True"/>
-                            <Trigger Property="IsDefaulted" Value="True"/>
-                            <Trigger Property="IsMouseOver" Value="True"/>
-                            <Trigger Property="IsPressed" Value="True"/>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Foreground" TargetName="textBlock" Value="#FFB4B4B4"/>
-                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="White"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="textBlock" Property="Foreground" Value="#FFB4B4B4"/></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -98,49 +71,86 @@
         </Style>
     </Page.Resources>
 
-    <Grid>
+    <Grid Margin="6">
         <Grid.RowDefinitions>
-            <RowDefinition Height="1*"/>
-            <RowDefinition Height="1*"/>
-            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1.15*"/>
+            <RowDefinition Height="1.15*"/>
+            <RowDefinition Height="0.85*"/>
         </Grid.RowDefinitions>
-        <Border BorderBrush="White" BorderThickness="1" Margin="10">
-            <Grid Margin="0">
-                <TextBlock HorizontalAlignment="Left" Height="16" Margin="33,24,0,0" TextWrapping="Wrap" Text="{lang:Tr 账号}" VerticalAlignment="Top" Width="32"/>
-                <TextBox x:Name="Tb_Account" HorizontalAlignment="Left" Height="20" Margin="33,45,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="90"/>
-                <TextBlock HorizontalAlignment="Left" Height="16" Margin="158,24,0,0" TextWrapping="Wrap" Text="{lang:Tr 密码}" VerticalAlignment="Top" Width="32"/>
-                <TextBlock HorizontalAlignment="Left" Height="16" Margin="286,24,0,0" TextWrapping="Wrap" Text="{lang:Tr 别名}" VerticalAlignment="Top" Width="32"/>
-                <TextBox x:Name="Tb_Byname" HorizontalAlignment="Left" Height="20" Margin="286,45,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="90"/>
-                <TextBlock HorizontalAlignment="Left" Height="16" Margin="417,24,0,0" TextWrapping="Wrap" Text="{lang:Tr 等级}" VerticalAlignment="Top" Width="32"/>
-                <TextBlock HorizontalAlignment="Left" Height="16" Margin="158,77,0,0" TextWrapping="Wrap" Text="{lang:Tr 再一次确认}" VerticalAlignment="Top" Width="77"/>
-                <ComboBox x:Name="Cb_Grade" HorizontalAlignment="Left" Height="20" Margin="417,45,0,0" VerticalAlignment="Top" Width="90" SelectedIndex="0"/>
-                <Button x:Name="Btn_Add" Content="" HorizontalAlignment="Left" Height="70" Margin="584,37,0,0" Style="{DynamicResource ButtonStyle1}" VerticalAlignment="Top" Width="80" Click="Btn_Add_Click"/>
-                <PasswordBox x:Name="Pb_Password1" HorizontalAlignment="Left" Height="20" Margin="158,45,0,0" VerticalAlignment="Top" Width="90"/>
-                <PasswordBox x:Name="Pb_Password2" HorizontalAlignment="Left" Height="20" Margin="158,99,0,0" VerticalAlignment="Top" Width="90"/>
+
+        <!-- Row 0: Add Account -->
+        <GroupBox Grid.Row="0" Header="{lang:Tr 账号新增}" Foreground="#FF1E293B" BorderBrush="#FFCBD5E1" Margin="4" FontSize="14">
+            <Grid Margin="10,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="18"/>
+                    <ColumnDefinition Width="90"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{lang:Tr 账号}" FontSize="13" Foreground="#FF1E293B" Margin="0,2"/>
+                <TextBox x:Name="Tb_Account" Grid.Row="1" Grid.Column="0" Height="24" VerticalContentAlignment="Center"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="{lang:Tr 密码}" FontSize="13" Foreground="#FF1E293B" Margin="0,2"/>
+                <PasswordBox x:Name="Pb_Password1" Grid.Row="1" Grid.Column="2" Height="24" VerticalContentAlignment="Center"/>
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="{lang:Tr 再一次确认}" FontSize="12.5" Foreground="#FF1E293B" Margin="0,6,0,2" TextTrimming="CharacterEllipsis"/>
+                <PasswordBox x:Name="Pb_Password2" Grid.Row="3" Grid.Column="2" Height="24" VerticalContentAlignment="Center"/>
+                <TextBlock Grid.Row="0" Grid.Column="4" Text="{lang:Tr 别名}" FontSize="13" Foreground="#FF1E293B" Margin="0,2"/>
+                <TextBox x:Name="Tb_Byname" Grid.Row="1" Grid.Column="4" Height="24" VerticalContentAlignment="Center"/>
+                <TextBlock Grid.Row="0" Grid.Column="6" Text="{lang:Tr 等级}" FontSize="13" Foreground="#FF1E293B" Margin="0,2"/>
+                <ComboBox x:Name="Cb_Grade" Grid.Row="1" Grid.Column="6" Height="24" SelectedIndex="0"/>
+                <Button x:Name="Btn_Add" Grid.Row="0" Grid.RowSpan="4" Grid.Column="8" Height="74" Width="86" Style="{DynamicResource ButtonStyle1}" VerticalAlignment="Center" Click="Btn_Add_Click"/>
             </Grid>
-        </Border>
-        <TextBlock HorizontalAlignment="Left" Height="19" Margin="31,2,0,0" TextWrapping="Wrap" Text="{lang:Tr 账号新增}" VerticalAlignment="Top" Width="60" FontSize="14" Background="Gray"/>
-        <Border BorderBrush="White" BorderThickness="1" Margin="10" Grid.Row="1">
-            <Grid Margin="0">
-                <TextBlock HorizontalAlignment="Left" Height="16" Margin="33,24,0,0" TextWrapping="Wrap" Text="{lang:Tr 账号}" VerticalAlignment="Top" Width="32"/>
-                <TextBox x:Name="Tb_EditAccount" HorizontalAlignment="Left" Height="20" Margin="33,45,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="90"/>
-                <TextBlock HorizontalAlignment="Left" Height="16" Margin="158,24,0,0" TextWrapping="Wrap" Text="{lang:Tr 密码}" VerticalAlignment="Top" Width="32"/>
-                <TextBlock HorizontalAlignment="Left" Height="16" Margin="286,24,0,0" TextWrapping="Wrap" Text="{lang:Tr 别名}" VerticalAlignment="Top" Width="32"/>
-                <TextBox x:Name="Tb_EditByname" HorizontalAlignment="Left" Height="20" Margin="286,45,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="90"/>
-                <TextBlock HorizontalAlignment="Left" Height="16" Margin="417,24,0,0" TextWrapping="Wrap" Text="{lang:Tr 等级}" VerticalAlignment="Top" Width="32"/>
-                <TextBlock HorizontalAlignment="Left" Height="16" Margin="158,77,0,0" TextWrapping="Wrap" Text="{lang:Tr 再一次确认}" VerticalAlignment="Top" Width="77"/>
-                <ComboBox x:Name="Cb_EditGrade" HorizontalAlignment="Left" Height="20" Margin="417,45,0,0" VerticalAlignment="Top" Width="90"/>
-                <Button x:Name="Btn_Edit" Content="{lang:Tr 新增}" HorizontalAlignment="Left" Height="70" Margin="584,37,0,0" Style="{DynamicResource ButtonStyle2}" VerticalAlignment="Top" Width="80" Click="Btn_Edit_Click"/>
-                <PasswordBox x:Name="Pb_EditPassword1" HorizontalAlignment="Left" Height="20" Margin="158,45,0,0" VerticalAlignment="Top" Width="90"/>
-                <PasswordBox x:Name="Pb_EditPassword2" HorizontalAlignment="Left" Height="20" Margin="158,99,0,0" VerticalAlignment="Top" Width="90"/>
+        </GroupBox>
+
+        <!-- Row 1: Edit Account -->
+        <GroupBox Grid.Row="1" Header="{lang:Tr 账号修改}" Foreground="#FF1E293B" BorderBrush="#FFCBD5E1" Margin="4" FontSize="14">
+            <Grid Margin="10,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="18"/>
+                    <ColumnDefinition Width="90"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{lang:Tr 账号}" FontSize="13" Foreground="#FF1E293B" Margin="0,2"/>
+                <TextBox x:Name="Tb_EditAccount" Grid.Row="1" Grid.Column="0" Height="24" VerticalContentAlignment="Center"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="{lang:Tr 密码}" FontSize="13" Foreground="#FF1E293B" Margin="0,2"/>
+                <PasswordBox x:Name="Pb_EditPassword1" Grid.Row="1" Grid.Column="2" Height="24" VerticalContentAlignment="Center"/>
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="{lang:Tr 再一次确认}" FontSize="12.5" Foreground="#FF1E293B" Margin="0,6,0,2" TextTrimming="CharacterEllipsis"/>
+                <PasswordBox x:Name="Pb_EditPassword2" Grid.Row="3" Grid.Column="2" Height="24" VerticalContentAlignment="Center"/>
+                <TextBlock Grid.Row="0" Grid.Column="4" Text="{lang:Tr 别名}" FontSize="13" Foreground="#FF1E293B" Margin="0,2"/>
+                <TextBox x:Name="Tb_EditByname" Grid.Row="1" Grid.Column="4" Height="24" VerticalContentAlignment="Center"/>
+                <TextBlock Grid.Row="0" Grid.Column="6" Text="{lang:Tr 等级}" FontSize="13" Foreground="#FF1E293B" Margin="0,2"/>
+                <ComboBox x:Name="Cb_EditGrade" Grid.Row="1" Grid.Column="6" Height="24"/>
+                <Button x:Name="Btn_Edit" Grid.Row="0" Grid.RowSpan="4" Grid.Column="8" Content="{lang:Tr 编辑}" Height="74" Width="86" Style="{DynamicResource ButtonStyle2}" VerticalAlignment="Center" Click="Btn_Edit_Click"/>
             </Grid>
-        </Border>
-        <TextBlock HorizontalAlignment="Left" Height="19" Margin="31,2.333,0,0" TextWrapping="Wrap" Text="{lang:Tr 账号修改}" VerticalAlignment="Top" Width="60" FontSize="14" Background="Gray" Grid.Row="1"/>
-        <Border BorderBrush="White" BorderThickness="1" Margin="10" Grid.Row="2">
-            <Grid Margin="0">
-                <Button x:Name="Btn_Delete" Content="{lang:Tr 删除}" HorizontalAlignment="Left" Height="70" Margin="584,37,0,0" Style="{DynamicResource ButtonStyle3}" VerticalAlignment="Top" Width="80" Click="Btn_Delete_Click"/>
+        </GroupBox>
+
+        <!-- Row 2: Other / Delete -->
+        <GroupBox Grid.Row="2" Header="{lang:Tr 其他}" Foreground="#FF1E293B" BorderBrush="#FFCBD5E1" Margin="4" FontSize="14">
+            <Grid Margin="10,4">
+                <Button x:Name="Btn_Delete" Content="{lang:Tr 删除}" HorizontalAlignment="Right" Height="74" Width="86" Margin="0,0,2,0" Style="{DynamicResource ButtonStyle3}" VerticalAlignment="Center" Click="Btn_Delete_Click"/>
             </Grid>
-        </Border>
-        <TextBlock HorizontalAlignment="Left" Height="19" Margin="31,2.667,0,0" TextWrapping="Wrap" Text="{lang:Tr 其他}" VerticalAlignment="Top" Width="30" FontSize="14" Background="Gray" Grid.Row="2"/>
+        </GroupBox>
     </Grid>
 </Page>

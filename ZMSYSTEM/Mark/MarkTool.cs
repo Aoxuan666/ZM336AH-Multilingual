@@ -608,7 +608,7 @@ namespace ZMSYSTEM.Mark
                         }
                         else
                         {
-                            msg = Lang.T("Mark点偏差值大于设定上限！\\r\\n设定值：") + global.systemParameter.MarkDeviationUpperLimit.ToString("f3") + Lang.T("mm 偏差值：") + dst.ToString("f3") + "mm";
+                            msg = Lang.T("Mark点偏差值大于设定上限！\r\n设定值：") + global.systemParameter.MarkDeviationUpperLimit.ToString("f3") + Lang.T("mm 偏差值：") + dst.ToString("f3") + "mm";
 
                             return false;
                         }
@@ -852,7 +852,7 @@ namespace ZMSYSTEM.Mark
                 }
                 else
                 {
-                    Common.Common.WriteMessage(true, "MarkTool", "FindCutterMark", 0, "铣刀Mark点查找失败");
+                    Common.Common.WriteMessage(true, "MarkTool", "FindCutterMark", 0, Lang.T("铣刀Mark点查找失败"));
                     if (ho_Image != null)
                     {
                         ho_Image.Dispose();

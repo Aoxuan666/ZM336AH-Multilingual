@@ -411,7 +411,7 @@ namespace ZMSYSTEM.UI
                 Tb_SegmentNuber.Text = "2";
                 Tb_SegmentNuber2.IsEnabled = true;
                 Tb_SegmentNuber2.Text = "2";
-                Common.Common.WriteMessage(true, ThisFile, "Cb_CutterDeepen_Checked", (int)SystemErr.Err_None, "铣刀多段-打开");
+                Common.Common.WriteMessage(true, ThisFile, "Cb_CutterDeepen_Checked", (int)SystemErr.Err_None, Lang.T("铣刀多段-打开"));
             }
         }
 
@@ -423,7 +423,7 @@ namespace ZMSYSTEM.UI
                 Tb_SegmentNuber.Text = "1";
                 Tb_SegmentNuber2.IsEnabled = false;
                 Tb_SegmentNuber2.Text = "1";
-                Common.Common.WriteMessage(true, ThisFile, "Cb_CutterDeepen_Unchecked", (int)SystemErr.Err_None, "铣刀多段-关闭");
+                Common.Common.WriteMessage(true, ThisFile, "Cb_CutterDeepen_Unchecked", (int)SystemErr.Err_None, Lang.T("铣刀多段-关闭"));
             }
         }
 
@@ -654,7 +654,7 @@ namespace ZMSYSTEM.UI
             if (Rb_CutDst.IsFocused)
             {
                 CutterLifeControl(true);
-                Common.Common.WriteMessage(true, ThisFile, "Rb_CutNum_Checked", (int)SystemErr.Err_None, "切割距离管控-打开");
+                Common.Common.WriteMessage(true, ThisFile, "Rb_CutNum_Checked", (int)SystemErr.Err_None, Lang.T("切割距离管控-打开"));
             }
         }
 
@@ -668,7 +668,7 @@ namespace ZMSYSTEM.UI
             if (Rb_CutNum.IsFocused)
             {
                 CutterLifeControl(false);
-                Common.Common.WriteMessage(true, ThisFile, "Rb_CutNum_Checked", (int)SystemErr.Err_None, "切割数量管控-打开");
+                Common.Common.WriteMessage(true, ThisFile, "Rb_CutNum_Checked", (int)SystemErr.Err_None, Lang.T("切割数量管控-打开"));
             }
         }
 

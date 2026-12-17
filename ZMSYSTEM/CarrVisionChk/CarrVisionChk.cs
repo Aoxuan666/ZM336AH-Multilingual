@@ -1,4 +1,5 @@
-﻿using EdgeAlignInspect;
+﻿using Seprays.Model.Localization;
+using EdgeAlignInspect;
 using Seprays.Apparatus.Enum;
 using Seprays.Apparatus.Model;
 using Seprays.Core;
@@ -248,7 +249,7 @@ namespace ZMSYSTEM.UI
 
                 //          result.ResultImage.Save(strFileName, System.Drawing.Imaging.ImageFormat.Bmp);
                 //          global.leftParameter.CarrVisionChkPosList[index].bResult = false;
-                //          Common.Common.WriteMessage(true, ThisFile, "VisionCutCheck", 0, "保存NG图片:" + strFileName);
+                //          Common.Common.WriteMessage(true, ThisFile, "VisionCutCheck", 0, Lang.F("保存NG图片:{0}", strFileName));
 
 
                 //      }
@@ -276,7 +277,7 @@ namespace ZMSYSTEM.UI
                         string strFileName = path + "\\" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + "_" + index.ToString() + ".bmp";
                         result.ResultImage?.Save(strFileName, System.Drawing.Imaging.ImageFormat.Bmp);
                         global.leftParameter.CarrVisionChkPosList[index].bResult = false;
-                        Common.Common.WriteMessage(true, ThisFile, "VisionCutCheck", 0, "保存NG图片:" + strFileName);
+                        Common.Common.WriteMessage(true, ThisFile, "VisionCutCheck", 0, Lang.F("保存NG图片:{0}", strFileName));
                     }
                     else
                     {

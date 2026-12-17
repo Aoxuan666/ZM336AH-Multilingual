@@ -7,11 +7,23 @@
         mc:Ignorable="d"
         Title="ScanCodeBind" Height="250" Width="500" Loaded="Window_Loaded" 
         xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
-    <Grid>
-        <Label Content="{lang:Tr '条码:'}" HorizontalAlignment="Left" Margin="86,30,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.005,0.456" Height="25" Width="47"/>
-        <TextBox HorizontalAlignment="Left" x:Name="txtBarcode" Margin="140,31,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="252" Height="25"/>
-        <Button Content="{lang:Tr 确认}" x:Name="Btn_CommitCode" HorizontalAlignment="Left" Margin="140,93,0,0" VerticalAlignment="Top" Height="24" Width="86" Click="Btn_CommitCode_Click"/>
-        <Button Content="{lang:Tr 打开}" x:Name="Btn_OpenFile" HorizontalAlignment="Left" Margin="306,93,0,0" VerticalAlignment="Top" Height="24" Width="86" Click="Btn_OpenFile_Click" />
-
+    <Grid Margin="28,28,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="24"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Label Content="{lang:Tr '条码:'}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox Grid.Column="1" x:Name="txtBarcode" Height="28" VerticalContentAlignment="Center" Text=""/>
+        </Grid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="{lang:Tr 确认}" x:Name="Btn_CommitCode" Height="30" MinWidth="100" Margin="0,0,24,0" Click="Btn_CommitCode_Click"/>
+            <Button Content="{lang:Tr 打开}" x:Name="Btn_OpenFile" Height="30" MinWidth="100" Click="Btn_OpenFile_Click"/>
+        </StackPanel>
     </Grid>
 </Window>

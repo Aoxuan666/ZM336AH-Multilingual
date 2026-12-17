@@ -312,7 +312,7 @@
                         <Grid>
                             <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
                                 <Grid>
-                                    <Label x:Name="label" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontSize="14" Content="{lang:Tr '靶标/定点设定(Ctrl+a)'}" Foreground="White"/>
+                                    <Label x:Name="label" ContentTemplate="{StaticResource CompactCaption}" Padding="4,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontSize="14" Content="{lang:Tr '靶标/定点设定(Ctrl+a)'}" Foreground="White"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -733,7 +733,7 @@
                         <Border x:Name="Border"
                         CornerRadius="2" BorderThickness="1"
                         Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
-                            <ContentPresenter x:Name="contentPresenter" Margin="2" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="4,1"><ContentPresenter x:Name="contentPresenter" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/></Viewbox>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsEnabled" Value="false">
@@ -1740,8 +1740,10 @@
                     <ColumnDefinition Width="1*" />
                 </Grid.ColumnDefinitions>
                 <Grid Grid.Column="0">
-                    <RadioButton x:Name="Rb_1Plate" Content="{lang:Tr 1平台}" HorizontalAlignment="Left" Height="16"  Margin="20,15,0,0" VerticalAlignment="Top" Width="60" Checked="Cb_1Plate_Checked" GroupName="Plat"  Foreground="White"/>
-                    <RadioButton x:Name="Rb_2Plate" Content="{lang:Tr 2平台}" HorizontalAlignment="Left" Height="16" Margin="100,15,0,0" VerticalAlignment="Top" Width="60" Checked="Cb_2Plate_Checked" GroupName="Plat"  Foreground="White"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="14,12,0,0">
+                        <RadioButton x:Name="Rb_1Plate" Content="{lang:Tr 1平台}" Margin="0,0,18,0" Checked="Cb_1Plate_Checked" GroupName="Plat" Foreground="White"/>
+                        <RadioButton x:Name="Rb_2Plate" Content="{lang:Tr 2平台}" Checked="Cb_2Plate_Checked" GroupName="Plat" Foreground="White"/>
+                    </StackPanel>
                     <Border BorderThickness="1" Height="30" Margin="3,38.002,0,0" VerticalAlignment="Top">
                         <Grid Background="#FF0B2651">
                             <RadioButton Content="Mark" Margin="11.004,4,69.329,4" Height="20" IsEnabled="False" IsChecked="True" Foreground="#FF4CFD0A" FontSize="14"/>
@@ -1756,20 +1758,20 @@
                             </LinearGradientBrush>
                         </Button.Background>
                     </Button>
-                    <Grid Margin="5,318,5,0" Height="63" VerticalAlignment="Top">
-                        <Grid.Background>
-                            <ImageBrush ImageSource="/ZMQX;component/Image/视觉相似度.png"/>
-                        </Grid.Background>
-                        <TextBlock HorizontalAlignment="Left" Height="22.006" Margin="0,6.67,0,0" TextWrapping="Wrap" Text="{lang:Tr 视觉相似度%【40~90】}" VerticalAlignment="Top" Width="180" Foreground="#FF4CFD0A"/>
-                        <TextBox x:Name="Tb_Similarity" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"  CaretBrush="White" HorizontalAlignment="Left" Height="24" Margin="10,29,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="70" PreviewTextInput="Tb_Similarity_PreviewTextInput" PreviewMouseDown="Tb_Similarity_PreviewMouseDown" TextChanged="Tb_Similarity_TextChanged" Background="{x:Null}" Foreground="White" BorderBrush="#FF28C8EA" FontSize="14" LostFocus="Tb_Similarity_LostFocus"/>
-                    </Grid>
-                    <Grid Margin="5,420.017,5,0" Height="30" VerticalAlignment="Top">
-                        <Grid.Background>
-                            <ImageBrush ImageSource="/ZMQX;component/Image/视觉相似度.png"/>
-                        </Grid.Background>
-                        <TextBlock HorizontalAlignment="Left" Height="22" Margin="0,6.67,0,0" TextWrapping="Wrap" Text="{lang:Tr 焦距高度}" VerticalAlignment="Top" Width="156" Foreground="#FF4CFD0A" FontSize="14"/>
-                        <TextBlock x:Name="Tb_FocalLengthHeight" HorizontalAlignment="Left" Margin="100,6.67,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="69.333" PreviewTextInput="Tb_Similarity_PreviewTextInput" PreviewMouseDown="Tb_Similarity_PreviewMouseDown" Background="{x:Null}" Foreground="White" FontSize="14"/>
-                    </Grid>
+                    <Border Margin="5,318,5,0" Height="63" VerticalAlignment="Top" CornerRadius="4" Background="#CC062852" BorderBrush="#FF28C8EA" BorderThickness="1">
+                        <Grid Margin="8,4">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="{lang:Tr 视觉相似度%【40~90】}" Foreground="#FF4CFD0A" FontSize="13"/></Viewbox>
+                            <TextBox x:Name="Tb_Similarity" Grid.Row="1" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CaretBrush="White" HorizontalAlignment="Left" Height="24" Margin="0,4,0,0" VerticalAlignment="Center" Width="80" PreviewTextInput="Tb_Similarity_PreviewTextInput" PreviewMouseDown="Tb_Similarity_PreviewMouseDown" TextChanged="Tb_Similarity_TextChanged" Background="#33000000" Foreground="White" BorderBrush="#FF28C8EA" FontSize="14" LostFocus="Tb_Similarity_LostFocus"/>
+                        </Grid>
+                    </Border>
+                    <Border Margin="5,420,5,0" Height="32" VerticalAlignment="Top" CornerRadius="4" Background="#CC062852" BorderBrush="#FF28C8EA" BorderThickness="1">
+                        <Grid Margin="8,2">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,6,0"><TextBlock Text="{lang:Tr 焦距高度}" Foreground="#FF4CFD0A" FontSize="14"/></Viewbox>
+                            <TextBlock x:Name="Tb_FocalLengthHeight" Grid.Column="1" VerticalAlignment="Center" MinWidth="56" TextAlignment="Right" PreviewTextInput="Tb_Similarity_PreviewTextInput" PreviewMouseDown="Tb_Similarity_PreviewMouseDown" Background="{x:Null}" Foreground="White" FontSize="14"/>
+                        </Grid>
+                    </Border>
                     <Button x:Name="Btn_Fixtaking" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr 定点修正}" Height="30" Margin="5,110,5,0" VerticalAlignment="Top" Click="Btn_Fixtaking_Click" BorderBrush="#FF28C8EA" Foreground="White" FontSize="14">
                         <Button.Background>
                             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -1796,26 +1798,26 @@
                         </Button.Background>
                     </Button>
 
-                    <TextBlock HorizontalAlignment="Left" Height="20" Margin="10,225,0,0" TextWrapping="Wrap" Text="{lang:Tr '工件:'}" VerticalAlignment="Top" Width="85" Foreground="#FF4CFD0A"/>
-                    <TextBlock x:Name="Tb_Workpiece" HorizontalAlignment="Left" Height="20" Margin="100,225,0,0" TextWrapping="Wrap" Text="1" VerticalAlignment="Top" Width="11" Foreground="White" FontSize="14" RenderTransformOrigin="3.636,0.7"/>
-                    <TextBlock HorizontalAlignment="Left" Height="20" Margin="123,227,0,0" TextWrapping="Wrap" Text="{lang:Tr 个}" VerticalAlignment="Top" Width="20" Foreground="#FF4CFD0A" RenderTransformOrigin="2.051,0.7"/>
-                    <Button x:Name="Btn_Alter" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr 变更}" HorizontalAlignment="Left" Height="30" Margin="179,219,0,0" VerticalAlignment="Top" Width="90" Click="Btn_Alter_Click" Foreground="White" BorderBrush="#FF28C8EA" RenderTransformOrigin="0.5,0.5">
-                        <Button.RenderTransform>
-                            <TransformGroup>
-                                <ScaleTransform/>
-                                <SkewTransform/>
-                                <RotateTransform Angle="-0.906"/>
-                                <TranslateTransform/>
-                            </TransformGroup>
-                        </Button.RenderTransform>
-                        <Button.Background>
-                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                <GradientStop Color="#FF033E6A" Offset="0"/>
-                                <GradientStop Color="#FF0E5073" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Button.Background>
-                    </Button>
-                    <CheckBox x:Name="Cb_MuchMark" Content="{lang:Tr 多机种多Mark点}" HorizontalAlignment="Left" Height="19" Margin="9,262,0,0" VerticalAlignment="Top" Width="134" Checked="Cb_MuchMark_Checked" Unchecked="Cb_MuchMark_Unchecked" Foreground="#FF4CFD0A"/>
+                    <Grid Margin="6,218,6,0" Height="30" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="80"/>
+                        </Grid.ColumnDefinitions>
+                        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2,0,4,0"><TextBlock Text="{lang:Tr '工件:'}" Foreground="#FF4CFD0A" FontSize="13"/></Viewbox>
+                        <TextBlock x:Name="Tb_Workpiece" Grid.Column="1" VerticalAlignment="Center" Margin="2,0,4,0" Text="1" Foreground="White" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="2" VerticalAlignment="Center" Margin="0,0,8,0" Text="{lang:Tr 个}" Foreground="#FF4CFD0A" FontSize="13"/>
+                        <Button x:Name="Btn_Alter" Grid.Column="3" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr 变更}" Height="28" VerticalAlignment="Center" Click="Btn_Alter_Click" Foreground="White" BorderBrush="#FF28C8EA" FontSize="13">
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="#FF033E6A" Offset="0"/>
+                                    <GradientStop Color="#FF0E5073" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+                    </Grid>
+                    <CheckBox x:Name="Cb_MuchMark" Content="{lang:Tr 多机种多Mark点}" ContentTemplate="{StaticResource CompactCaption}" HorizontalAlignment="Stretch" Height="22" Margin="8,256,6,0" VerticalAlignment="Top" VerticalContentAlignment="Center" Checked="Cb_MuchMark_Checked" Unchecked="Cb_MuchMark_Unchecked" Foreground="#FF4CFD0A"/>
                     <Button x:Name="Btn_MuchMarkMake" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr 多Mark点制作}" Height="30" Margin="5,283,5,0" VerticalAlignment="Top" Click="Btn_MuchMarkMake_Click" BorderBrush="#FF28C8EA" Foreground="White" FontSize="14">
                         <Button.Background>
                             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -1843,11 +1845,17 @@
                         <RowDefinition Height="1*"></RowDefinition>
                     </Grid.RowDefinitions>
                     <Button Content="" VerticalAlignment="Top" Grid.Row="0" Height="28" HorizontalAlignment="Right" Width="28" FontSize="16" Foreground="Red" Click="Button_Click" Grid.Column="1" Margin="0,7.67,6.336,0" Style="{DynamicResource ButtonStyle14}"/>
-                    <TextBlock x:Name="Tb_MarkGroupSelect"  Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" Height="20" Margin="2,5,0,0" TextWrapping="Wrap" Text="{lang:Tr 多Mark组选择}" VerticalAlignment="Top" Width="100" FontSize="11" Foreground="White"/>
-                    <ComboBox x:Name="Cb_MarkGroupSelect"   Grid.Row="1" Height="auto" HorizontalAlignment="Left" Margin="120,5,0,0" Style="{StaticResource ComboBoxStyle}" VerticalAlignment="Top" SelectedIndex="0" SelectionChanged="Cb_MarkGroupSelect_SelectionChanged" BorderBrush="#FF26C9EC" Background="{x:Null}" FontSize="14" Width="85">
-                        <ComboBoxItem Content="1"/>
-                        <ComboBoxItem Content="2"/>
-                    </ComboBox>
+                    <Grid Grid.Row="1" Margin="8,2,8,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="78"/>
+                        </Grid.ColumnDefinitions>
+                        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,6,0"><TextBlock x:Name="Tb_MarkGroupSelect" Text="{lang:Tr 多Mark组选择}" FontSize="13" Foreground="White"/></Viewbox>
+                        <ComboBox x:Name="Cb_MarkGroupSelect" Grid.Column="1" Height="24" Style="{StaticResource ComboBoxStyle}" VerticalAlignment="Center" SelectedIndex="0" SelectionChanged="Cb_MarkGroupSelect_SelectionChanged" BorderBrush="#FF26C9EC" Background="{x:Null}" FontSize="14">
+                            <ComboBoxItem Content="1"/>
+                            <ComboBoxItem Content="2"/>
+                        </ComboBox>
+                    </Grid>
                     <Border BorderThickness="1" Margin="0,5,0,0" Grid.Row="2">
                         <Border.Background>
                             <ImageBrush ImageSource="/ZMQX;component/Image/右侧大方框.png"/>
@@ -2158,30 +2166,37 @@
                             </TabControl>
                         </Grid>
                     </Border>
-                    <Button x:Name="Btn_FoolProof_Move" Style="{DynamicResource ButtonBaseStyle}" Grid.Row="3" HorizontalAlignment="Right" Content="{lang:Tr 移动到防呆点}" Height="30" Width="137"  Margin="0,5,22,4" Click="Btn_FoolProof_Move_Click" BorderBrush="#FF28C8EA" Foreground="White" FontSize="11">
-                        <Button.Background>
-                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                <GradientStop Color="#FF033E6A" Offset="0"/>
-                                <GradientStop Color="#FF0E5073" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Button.Background>
-                    </Button>
-                    <Button x:Name="Btn_FoolProof_Test" Style="{DynamicResource ButtonBaseStyle}" HorizontalAlignment="Left" Grid.Row="3" Content="{lang:Tr 防呆点测试}" Margin="10,5,0,4" Height="30" Width="143"   Click="Btn_FoolProof_Test_Click" BorderBrush="#FF28C8EA" Foreground="White" FontSize="11">
-                        <Button.Background>
-                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                <GradientStop Color="#FF033E6A" Offset="0"/>
-                                <GradientStop Color="#FF0E5073" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Button.Background>
-                    </Button>
-                    <Grid x:Name="FoolSocre" Margin="10,2,10,0" Height="63" Grid.Row="4"  Grid.Column="1">
-                        <Grid.Background>
-                            <ImageBrush ImageSource="/ZMQX;component/Image/视觉相似度.png"/>
-                        </Grid.Background>
-                        <TextBlock HorizontalAlignment="Left" Height="22" Margin="0,7,0,0" TextWrapping="Wrap" Text="{lang:Tr 视觉相似度%【40~90】}" VerticalAlignment="Top" Width="166" Foreground="#FF4CFD0A"/>
-                        <TextBox x:Name="Tb_Similarity1" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"  CaretBrush="White" HorizontalAlignment="Left" Height="24" Margin="10,29,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="87" PreviewTextInput="Tb_Similarity_PreviewTextInput" PreviewMouseDown="Tb_Similarity1_PreviewMouseDown" TextChanged="Tb_Similarity1_TextChanged" Background="{x:Null}" Foreground="White" BorderBrush="#FF28C8EA" FontSize="14" LostFocus="Tb_Similarity1_LostFocus"/>
+                    <Grid Grid.Row="3" Margin="8,4,8,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="Btn_FoolProof_Test" Grid.Column="0" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr 防呆点测试}" Height="30" Click="Btn_FoolProof_Test_Click" BorderBrush="#FF28C8EA" Foreground="White" FontSize="13">
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="#FF033E6A" Offset="0"/>
+                                    <GradientStop Color="#FF0E5073" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+                        <Button x:Name="Btn_FoolProof_Move" Grid.Column="2" Style="{DynamicResource ButtonBaseStyle}" Content="{lang:Tr 移动到防呆点}" Height="30" Click="Btn_FoolProof_Move_Click" BorderBrush="#FF28C8EA" Foreground="White" FontSize="13">
+                            <Button.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="#FF033E6A" Offset="0"/>
+                                    <GradientStop Color="#FF0E5073" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
                     </Grid>
-                    <Button x:Name="Btn_VisualParameters" Style="{DynamicResource ButtonBaseStyle}" Grid.Row="5" Content="{lang:Tr 视觉参数}" HorizontalAlignment="Left" Height="30" Margin="10,5,10,0" VerticalAlignment="Top" Width="158" Click="Btn_VisualParameters_Click" Foreground="White" BorderBrush="#FF28C8EA" FontSize="14" Grid.Column="1">
+                    <Border Grid.Row="4" Margin="8,2,8,2" Height="63" VerticalAlignment="Center" CornerRadius="4" Background="#CC062852" BorderBrush="#FF28C8EA" BorderThickness="1">
+                        <Grid x:Name="FoolSocre" Margin="8,4">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="{lang:Tr 视觉相似度%【40~90】}" Foreground="#FF4CFD0A" FontSize="13"/></Viewbox>
+                            <TextBox x:Name="Tb_Similarity1" Grid.Row="1" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CaretBrush="White" HorizontalAlignment="Left" Height="24" Margin="0,4,0,0" VerticalAlignment="Center" Width="87" PreviewTextInput="Tb_Similarity_PreviewTextInput" PreviewMouseDown="Tb_Similarity1_PreviewMouseDown" TextChanged="Tb_Similarity1_TextChanged" Background="#33000000" Foreground="White" BorderBrush="#FF28C8EA" FontSize="14" LostFocus="Tb_Similarity1_LostFocus"/>
+                        </Grid>
+                    </Border>
+                    <Button x:Name="Btn_VisualParameters" Style="{DynamicResource ButtonBaseStyle}" Grid.Row="5" Content="{lang:Tr 视觉参数}" HorizontalAlignment="Stretch" Height="32" Margin="8,6,8,0" VerticalAlignment="Top" Click="Btn_VisualParameters_Click" Foreground="White" BorderBrush="#FF28C8EA" FontSize="14">
                         <Button.Background>
                             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                                 <GradientStop Color="#FF033E6A" Offset="0"/>

@@ -573,7 +573,7 @@ namespace Seprays.Cutting.Cutter
             if (!ret) 
             {
                 //这里待处理
-                string msg = Lang.T("换刀没有换好，请检查！\\r\\n测量值：") + dst1.ToString("f3") + Lang.T("\\r\\n设置值：") + dst2.ToString("f3");
+                string msg = Lang.T("换刀没有换好，请检查！\r\n测量值：") + dst1.ToString("f3") + Lang.T("\r\n设置值：") + dst2.ToString("f3");
                 RecvEvent(msg, -1);
 
                 goto ReGrab;
@@ -696,13 +696,13 @@ namespace Seprays.Cutting.Cutter
 
             if (Math.Abs(dstCompare - _sysParam.CutterDiameter) < 0.12)
             {
-               string msg = Lang.T("换刀完成\\r\\n测量直径：")  + dstCompare.ToString("f3") + Lang.T("\\r\\n设置直径：") + _sysParam.CutterDiameter.ToString("f3"); 
+               string msg = Lang.T("换刀完成\r\n测量直径：")  + dstCompare.ToString("f3") + Lang.T("\r\n设置直径：") + _sysParam.CutterDiameter.ToString("f3"); 
 
                 RecvEvent(msg, -1);
             }
             else
             {
-                string msg = Lang.T("铣刀直径不对\\r\\n测量直径：") + dstCompare.ToString("f3") + Lang.T("\\r\\n设置直径：") + _sysParam.CutterDiameter.ToString("f3");
+                string msg = Lang.T("铣刀直径不对\r\n测量直径：") + dstCompare.ToString("f3") + Lang.T("\r\n设置直径：") + _sysParam.CutterDiameter.ToString("f3");
                 RecvEvent(msg, -1);
                 goto ReGrab;
             }

@@ -295,8 +295,11 @@ namespace ZMSYSTEM.MES
                 }
                 if (!result.Result)
                 {
-                    string msg = $"MES数采接口上传失败! 原因:{result.Desc} 返回的数据为:" +
-                        $"{(result.Data == null ? "无数据返回！" : String.Join(",", result.Data))}";
+                    string noData = Lang.T("无数据返回！");
+                    string msg = Lang.F("MES数采接口上传失败! 原因:{0} 返回的数据为:{1}",
+                        result.Desc ?? string.Empty,
+                        result.Data == null ? noData : string.Join(",", result.Data));
+                    MesLogger.Info(msg);
                     //Common.Common.WriteMessage(false, "MesHelpFunc", "ScheduledUploadMachineData",
                     //    (int)SystemErr.Err_MES_Failed, msg);
                     return false;
@@ -443,6 +446,38 @@ namespace ZMSYSTEM.MES
         private static readonly object _csvWriteLock = new object();
 
         /// <summary>
+        /// 获取本地每日 MES 切割数据 CSV 的标准列头（中文基准键）
+        /// </summary>
+        public static readonly string[] DefaultDailyCsvHeaderKeys = new[]
+        {
+            "PCB板条码",
+            "扫码时间",
+            "分板开始时间",
+            "分板结束时间",
+            "单片工时(s)",
+            "档案名称",
+            "当日累计产量",
+            "主轴1转速",
+            "主轴2转速",
+            "左切割速度",
+            "右切割速度",
+            "铣刀1直径",
+            "铣刀2直径",
+            "铣刀1寿命",
+            "铣刀2寿命",
+            "锯片寿命",
+            "断刀检测情况"
+        };
+
+        /// <summary>
+        /// 获取按当前语言本地化后的本地 MES 切割数据 CSV 列头
+        /// </summary>
+        public static string[] GetLocalizedDailyCsvHeaders()
+        {
+            return DefaultDailyCsvHeaderKeys.Select(k => Lang.T(k)).ToArray();
+        }
+
+        /// <summary>
         /// 每次切割完成后将当前小板数据追加写入本地 CSV
         /// </summary>
         /// <param name="model">当前小板数据</param>
@@ -456,7 +491,7 @@ namespace ZMSYSTEM.MES
         {
             try
             {
-                // 调用方未传入列配置时使用默认配置
+                // 调用方未传入列配置时使用默认配置（表头通过 Lang.T 动态适配当前语言）
                 if (columns == null)
                 {
                     columns = new List<(string, Func<GeneralSeparatorDataModel, object>)>
@@ -497,7 +532,7 @@ namespace ZMSYSTEM.MES
                     long existingLength = File.Exists(fullPath) ? new FileInfo(fullPath).Length : 0;
                     bool needHeader = existingLength == 0;
 
-                    // 表头行
+                    // 表头行（按当前语言自动本地化）
                     string headerLine = null;
                     if (needHeader)
                     {
@@ -505,7 +540,7 @@ namespace ZMSYSTEM.MES
                         for (int i = 0; i < columns.Count; i++)
                         {
                             if (i > 0) hs.Append(',');
-                            hs.Append(EscapeCsv(columns[i].Header));
+                            hs.Append(EscapeCsv(Lang.T(columns[i].Header)));
                         }
                         headerLine = hs.ToString();
                     }
@@ -552,7 +587,7 @@ namespace ZMSYSTEM.MES
                     }
                 }
 
-                MesLogger.Info($"{platform} 数据已追加到CSV：{fileName}");
+                MesLogger.Info(Lang.F("{0} 数据已追加到CSV：{1}", platform, fileName));
 
                 // 写入文件完成后重置断刀检测状态
                 global.currentSeparatorMesData.CutLengthCheck_Current = true;
@@ -560,7 +595,7 @@ namespace ZMSYSTEM.MES
             }
             catch (Exception ex)
             {
-                MesLogger.Info($"写入CSV失败：{ex.ToString()}");
+                MesLogger.Info(Lang.F("写入CSV失败：{0}", ex.ToString()));
                 return false;
             }
         }

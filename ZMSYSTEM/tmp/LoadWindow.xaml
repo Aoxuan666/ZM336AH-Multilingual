@@ -25,7 +25,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock HorizontalAlignment="Left" Height="23.59" Margin="29.435,30.855,0,0" TextWrapping="Wrap" Text="{lang:Tr 正在加载...}" VerticalAlignment="Top" Width="108.872" FontSize="16"/>
+                    <TextBlock HorizontalAlignment="Left" Height="23.59" Margin="29.435,30.855,0,0" TextWrapping="Wrap" Text="{lang:Tr 正在加载...}" VerticalAlignment="Top" Width="Auto" FontSize="16"/>
                     <TextBlock x:Name="Tb_Text" HorizontalAlignment="Right" Height="23.59" Margin="0,66.705,511.367,0" TextWrapping="Wrap" Text="0%" VerticalAlignment="Top" Width="45.363" FontSize="16" Foreground="#FF418CF0"/>
                     <ProgressBar x:Name="Pb_Text" HorizontalAlignment="Left" Height="8" Margin="109.267,72.595,0,0" VerticalAlignment="Top" Width="494" Foreground="#FF418CF0"/>
                 </Grid>
@@ -36,6 +36,6 @@
                 <ListBox x:Name="Lb_Text" Margin="20" BorderBrush="{x:Null}"/>
             </Grid>
         </Border>
-        <Image x:Name="imgLoad" HorizontalAlignment="Left" Height="78" Margin="56,25,0,0" VerticalAlignment="Top" Width="749" Source="/ZMQX;component/Image/load.png" Grid.ColumnSpan="2"/>
+        <Image x:Name="imgLoad" HorizontalAlignment="Left" Height="78" Margin="56,25,0,0" VerticalAlignment="Top" Width="749" Stretch="Uniform" Source="/ZMQX;component/Image/load.png" Grid.ColumnSpan="2"/>
     </Grid>
 </Window>

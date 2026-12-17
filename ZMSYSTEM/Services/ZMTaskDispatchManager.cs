@@ -278,7 +278,7 @@ namespace ZMSYSTEM.Services
                                             }));
                                             if (string.IsNullOrWhiteSpace(barcode))
                                             {
-                                                MessageBox.Show("左条码为空，请先扫码");
+                                                MessageBox.Show(Lang.T("左条码为空，请先扫码"));
                                                 return;
                                             }
                                         }
@@ -357,7 +357,7 @@ namespace ZMSYSTEM.Services
                                             }));
                                             if (string.IsNullOrWhiteSpace(barcode))
                                             {
-                                                MessageBox.Show("右条码为空，请先扫码");
+                                                MessageBox.Show(Lang.T("右条码为空，请先扫码"));
                                                 return;
                                             }
                                         }
@@ -944,7 +944,7 @@ namespace ZMSYSTEM.Services
                         ret = global.motion.GetInput(global.systemIO.Input.LeftplatBottomLeftDetector.index, ref ioValue1, ref err);
                         if (!ret)
                         {
-                            Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, "左台板治具平台左下位放平感应器异常" + Common.Common.GetErrDescription(err) + ",请手动拿出产品");
+                            Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, Lang.F("左台板治具平台左下位放平感应器异常{0},请手动拿出产品", Common.Common.GetErrDescription(err)));
                             if (msgErr == "")
                             {
                                 msgErr = "左台板:" + "治具平台左下位放平感应器异常" + Common.Common.GetErrDescription(err) + ",请手动拿出产品";
@@ -961,7 +961,7 @@ namespace ZMSYSTEM.Services
                             ret = global.motion.GetInput(global.systemIO.Input.LeftplatTopRightDetector.index, ref ioValue2, ref err);
                             if (!ret)
                             {
-                                Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, "左台板治具平台右上位放平感应器异常" + Common.Common.GetErrDescription(err) + "," + ",请手动拿出产品");
+                                Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, Lang.F("左台板治具平台右上位放平感应器异常{0},请手动拿出产品", Common.Common.GetErrDescription(err)));
                                 if (msgErr == "")
                                 {
                                     msgErr = "左台板:" + "治具平台右上位放平感应器异常" + Common.Common.GetErrDescription(err) + "," + ",请手动拿出产品";
@@ -977,7 +977,7 @@ namespace ZMSYSTEM.Services
                             {
                                 if (ioValue1 == 0 || ioValue2 == 0)
                                 {
-                                    Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, "左台板治具平台感应器检测到治具未放到位" + Common.Common.GetErrDescription(err) + ",请手动拿出产品");
+                                    Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, Lang.F("左台板治具平台感应器检测到治具未放到位{0},请手动拿出产品", Common.Common.GetErrDescription(err)));
                                     if (msgErr == "")
                                     {
                                         msgErr = "左台板:" + "治具平台感应器检测到治具未放到位" + Common.Common.GetErrDescription(err) + ",请手动拿出产品";
@@ -1021,7 +1021,7 @@ namespace ZMSYSTEM.Services
                         ret = global.motion.GetInput(global.systemIO.Input.RightplatBottomLeftDetector.index, ref ioValue1, ref err);
                         if (!ret)
                         {
-                            Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, "右台板治具平台左下位放平感应器异常" + Common.Common.GetErrDescription(err) + ",请手动拿出产品");
+                            Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, Lang.F("右台板治具平台左下位放平感应器异常{0},请手动拿出产品", Common.Common.GetErrDescription(err)));
                             if (msgErr == "")
                             {
                                 msgErr = "右台板:" + "治具平台左下位放平感应器异常" + Common.Common.GetErrDescription(err) + ",请手动拿出产品";
@@ -1038,7 +1038,7 @@ namespace ZMSYSTEM.Services
                             ret = global.motion.GetInput(global.systemIO.Input.RightplatTopRightDetector.index, ref ioValue2, ref err);
                             if (!ret)
                             {
-                                Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, "右台板治具平台右上位放平感应器异常" + Common.Common.GetErrDescription(err) + ",请手动拿出产品");
+                                Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, Lang.F("右台板治具平台右上位放平感应器异常{0},请手动拿出产品", Common.Common.GetErrDescription(err)));
                                 if (msgErr == "")
                                 {
                                     msgErr = "右台板:" + "治具平台右上位放平感应器异常" + Common.Common.GetErrDescription(err) + ",请手动拿出产品";
@@ -1054,7 +1054,7 @@ namespace ZMSYSTEM.Services
                             {
                                 if (ioValue1 == 0 || ioValue2 == 0)
                                 {
-                                    Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, "右台板治具平台感应器检测到治具未放到位" + Common.Common.GetErrDescription(err) + ",请手动拿出产品");
+                                    Common.Common.WriteMessage(false, ThisFile, "Palletize_RecvEvent", err, Lang.F("右台板治具平台感应器检测到治具未放到位{0},请手动拿出产品", Common.Common.GetErrDescription(err)));
                                     if (msgErr == "")
                                     {
                                         msgErr = "右台板:" + "治具平台感应器检测到治具未放到位" + Common.Common.GetErrDescription(err) + ",请手动拿出产品";
@@ -2010,7 +2010,7 @@ namespace ZMSYSTEM.Services
                             global.LCut.CutState = CutTaskState.BEFORERUN;
                             float pos = -1;
                             global.motion.GetPosition(global.LCut.AxisZ, ref pos, ref err);
-                            Common.Common.WriteMessage(true, ThisFile, "RightRunThread", err, "左平台启动切割时Z轴的坐标:" + pos.ToString());
+                            Common.Common.WriteMessage(true, ThisFile, "RightRunThread", err, Lang.F("左平台启动切割时Z轴的坐标:{0}", pos.ToString()));
                             if (global.systemParameter.AutoPrecipitron && global.dustStandby)
                             {
                                 global.dustStandby = false;

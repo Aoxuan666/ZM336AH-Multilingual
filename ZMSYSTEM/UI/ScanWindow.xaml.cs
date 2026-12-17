@@ -2713,7 +2713,7 @@ namespace ZMSYSTEM.UI
                 else
                 {
                     //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                 }
             });
         }
@@ -2816,7 +2816,7 @@ namespace ZMSYSTEM.UI
                 else
                 {
                     //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                 }
             });
         }
@@ -2857,7 +2857,7 @@ namespace ZMSYSTEM.UI
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3092,7 +3092,7 @@ namespace ZMSYSTEM.UI
             else
             {
                 //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
             }
 
         }
@@ -3115,7 +3115,7 @@ namespace ZMSYSTEM.UI
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
         }
@@ -3133,7 +3133,7 @@ namespace ZMSYSTEM.UI
             else
             {
                 //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
             }
         }
 
@@ -3150,7 +3150,7 @@ namespace ZMSYSTEM.UI
             else
             {
                 //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
             }
         }
 
@@ -3168,7 +3168,7 @@ namespace ZMSYSTEM.UI
             else
             {
                 //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
             }
         }
 
@@ -3197,7 +3197,7 @@ namespace ZMSYSTEM.UI
             else
             {
                 //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
             }
         }
 
@@ -10848,7 +10848,7 @@ namespace ZMSYSTEM.UI
                                 canvas.IsEnabled = false;
                             }));
                             Common.Common.WriteMessage(false, ThisFile, "CheckMark", (int)SystemErr.Err_CutTask_FIND_MARK_FAIL, Lang.T("->运行:-->MARK点查找失败,手动查找MARK"));
-                            Common.Common.WriteMessage(false, ThisFile, "CheckMark", (int)0, $"已手动修正左平台MARK点{markIndex}");
+                            Common.Common.WriteMessage(false, ThisFile, "CheckMark", (int)0, Lang.F("已手动修正左平台MARK点{0}", markIndex));
                         }
                         else
                         {
@@ -10895,7 +10895,7 @@ namespace ZMSYSTEM.UI
                             }));
 
                             Common.Common.WriteMessage(false, ThisFile, "CheckMark", (int)SystemErr.Err_CutTask_FIND_MARK_FAIL, Lang.T("->运行:-->MARK点查找失败,手动查找MARK"));
-                            Common.Common.WriteMessage(false, ThisFile, "CheckMark", (int)0, $"已手动修正右平台MARK点{markIndex}");
+                            Common.Common.WriteMessage(false, ThisFile, "CheckMark", (int)0, Lang.F("已手动修正右平台MARK点{0}", markIndex));
                         }
                     }
                     else
@@ -12172,7 +12172,7 @@ namespace ZMSYSTEM.UI
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -12217,7 +12217,7 @@ namespace ZMSYSTEM.UI
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -12249,7 +12249,7 @@ namespace ZMSYSTEM.UI
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -12267,13 +12267,13 @@ namespace ZMSYSTEM.UI
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -12310,13 +12310,13 @@ namespace ZMSYSTEM.UI
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -12336,13 +12336,13 @@ namespace ZMSYSTEM.UI
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -12390,13 +12390,13 @@ namespace ZMSYSTEM.UI
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -12428,7 +12428,7 @@ namespace ZMSYSTEM.UI
                     catch
                     {
                         //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                     }
 
                 }
@@ -12476,13 +12476,13 @@ namespace ZMSYSTEM.UI
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -12514,7 +12514,7 @@ namespace ZMSYSTEM.UI
                     catch
                     {
                         //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                     }
                 }
             }
@@ -12550,13 +12550,13 @@ namespace ZMSYSTEM.UI
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -12575,13 +12575,13 @@ namespace ZMSYSTEM.UI
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -12600,7 +12600,7 @@ namespace ZMSYSTEM.UI
                     catch
                     {
                         //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                     }
 
                 }
@@ -12636,13 +12636,13 @@ namespace ZMSYSTEM.UI
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                     else if (global.CurrPlat.PlatName == 2)
@@ -12661,13 +12661,13 @@ namespace ZMSYSTEM.UI
                             else
                             {
                                 //MessageBox.Show(System.Windows.Application.Current.Resources["PLC_CNTR_ERR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\\r\\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("未连接控制器！\r\n请重新连接。"), MessageButton.Yes, MessageLevel.Error);
                             }
                         }
                         catch
                         {
                             //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                            Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                         }
                     }
                 }
@@ -12685,7 +12685,7 @@ namespace ZMSYSTEM.UI
                     catch
                     {
                         //MessageBox.Show(System.Windows.Application.Current.Resources["Z_AXIS_ERROR"] as string, Application.Current.Resources["CONFIRM"] as string, MessageBoxButton.OK, MessageBoxImage.Error);
-                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\\r\\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
+                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("Z轴异常！\r\n请检查参数。"), MessageButton.Yes, MessageLevel.Error);
                     }
 
                 }
@@ -15161,7 +15161,7 @@ namespace ZMSYSTEM.UI
                                     {
                                         Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                         //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                     }));
                                     return false;
                                 }
@@ -15171,7 +15171,7 @@ namespace ZMSYSTEM.UI
                                     {
                                         Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                         //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                     }));
                                     return false;
                                 }
@@ -15184,7 +15184,7 @@ namespace ZMSYSTEM.UI
                                     {
                                         Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                         //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                     }));
                                     return false;
                                 }
@@ -15194,7 +15194,7 @@ namespace ZMSYSTEM.UI
                                     {
                                         Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                         //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                     }));
                                     return false;
                                 }
@@ -15208,7 +15208,7 @@ namespace ZMSYSTEM.UI
                                     {
                                         Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                         //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                     }));
                                     return false;
                                 }
@@ -15218,7 +15218,7 @@ namespace ZMSYSTEM.UI
                                     {
                                         Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                         //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                        Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                     }));
                                     return false;
                                 }
@@ -15231,7 +15231,7 @@ namespace ZMSYSTEM.UI
                                 {
                                     Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                     //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                 }));
                                 return false;
                             }
@@ -15248,7 +15248,7 @@ namespace ZMSYSTEM.UI
                                 {
                                     Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                     //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                 }));
                                 return false;
                             }
@@ -15268,7 +15268,7 @@ namespace ZMSYSTEM.UI
                                 {
                                     Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                     //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                 }));
                                 return false;
                             }
@@ -15310,7 +15310,7 @@ namespace ZMSYSTEM.UI
                                 App.Current.Dispatcher.Invoke(new Action(() =>
                                 {
                                     Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                    System.Windows.MessageBox.Show(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), Lang.T("信息"));
+                                    System.Windows.MessageBox.Show(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), Lang.T("信息"));
                                 }));
                                 return false;
                             }
@@ -15320,7 +15320,7 @@ namespace ZMSYSTEM.UI
                                 {
                                     Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                     //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                 }));
                                 return false;
                             }
@@ -15333,7 +15333,7 @@ namespace ZMSYSTEM.UI
                                 {
                                     Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                     //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                 }));
                                 return false;
                             }
@@ -15343,7 +15343,7 @@ namespace ZMSYSTEM.UI
                                 {
                                     Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                     //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                 }));
                                 return false;
                             }
@@ -15357,7 +15357,7 @@ namespace ZMSYSTEM.UI
                                 {
                                     Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                     //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                 }));
                                 return false;
                             }
@@ -15367,7 +15367,7 @@ namespace ZMSYSTEM.UI
                                 {
                                     Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                     //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                    Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                                 }));
                                 return false;
                             }
@@ -15380,7 +15380,7 @@ namespace ZMSYSTEM.UI
                             {
                                 Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                 //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                             }));
                             return false;
                         }
@@ -15397,7 +15397,7 @@ namespace ZMSYSTEM.UI
                             {
                                 Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                 //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                             }));
                             return false;
                         }
@@ -15417,7 +15417,7 @@ namespace ZMSYSTEM.UI
                             {
                                 Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
                                 //System.Windows.MessageBox.Show(System.Windows.Application.Current.Resources["CUT_DATA_EDIT"] as string, System.Windows.Application.Current.Resources["INFO"] as string);
-                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\\r\\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
+                                Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), MessageButton.Yes, MessageLevel.None);
                             }));
                             return false;
                         }

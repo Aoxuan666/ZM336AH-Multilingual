@@ -5,63 +5,81 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ZMSYSTEM.UI"
         mc:Ignorable="d"
-        Title="CutterSetWindow" Height="500" Width="500" WindowStyle="None" ResizeMode="NoResize" Background="#FF0C2652" Topmost="True" Loaded="Window_Loaded"
+        Title="CutterSetWindow" Height="560" Width="620" WindowStyle="None" ResizeMode="NoResize" Background="#FF0C2652" Topmost="True" Loaded="Window_Loaded"
         xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
     <Window.Resources>
-        <Style x:Key="FocusVisual">
-            <Setter Property="Control.Template">
-                <Setter.Value>
-                    <ControlTemplate>
-                        <Rectangle Margin="2" SnapsToDevicePixels="true" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" StrokeThickness="1" StrokeDashArray="1 2"/>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <SolidColorBrush x:Key="Button.Static.Background" Color="#FFDDDDDD"/>
-        <SolidColorBrush x:Key="Button.Static.Border" Color="#FF707070"/>
-        <SolidColorBrush x:Key="Button.Pressed.Background" Color="#FFC4E5F6"/>
-        <SolidColorBrush x:Key="Button.Pressed.Border" Color="#FF2C628B"/>
-        <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
-        <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5"/>
-        <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383"/>
         <Style x:Key="ButtonStyle1" TargetType="{x:Type Button}">
-            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
-            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Border x:Name="border" SnapsToDevicePixels="true">
                             <Border.Background>
-                                <ImageBrush ImageSource="/ZMQX;component/Image/刀具关闭1.png"/>
+                                <ImageBrush ImageSource="/ZMQX;component/Image/刀具关闭1.png" Stretch="Uniform"/>
                             </Border.Background>
-                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsDefaulted" Value="true">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
-                            </Trigger>
                             <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{x:Null}"/>
                                 <Setter Property="Background" TargetName="border">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/刀具关闭2.png"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/刀具关闭2.png" Stretch="Uniform"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
-                            <Trigger Property="IsPressed" Value="true">
-                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CutterInput" TargetType="TextBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Width" Value="92"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="#33020D24"/>
+            <Setter Property="BorderBrush" Value="#FF25C8E9"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#FFE0F2FE"/>
+            <Setter Property="CaretBrush" Value="White"/>
+        </Style>
+        <Style x:Key="CutterLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#FFF1F5F9"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+        <Style x:Key="CutterActionBtn" TargetType="Button">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Margin" Value="5,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="#FF86EFAC"/>
+            <Setter Property="BorderBrush" Value="#FF26C8E9"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="5" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="8,2">
+                            <Border.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="#FF0B4970" Offset="0"/>
+                                    <GradientStop Color="#FF0E73B2" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Viewbox>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#FF7DD3FC"/>
+                                <Setter TargetName="bd" Property="Opacity" Value="0.92"/>
                             </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Disabled.Background}"/>
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
-                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -69,160 +87,125 @@
             </Setter>
         </Style>
     </Window.Resources>
-    <Grid>
-        <Border BorderBrush="#FF787878" BorderThickness="1">
-            <Grid>
-                <Border BorderThickness="0" HorizontalAlignment="Stretch"  Margin="0" VerticalAlignment="Stretch" >
-                    <Border.Background>
-                        <ImageBrush ImageSource="/ZMQX;component/Image/边框.png"/>
-                    </Border.Background>
-                    <Grid Margin="2,0,2,5" Background="#330A67F9">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="1*"></RowDefinition>
-                            <RowDefinition Height="10*"></RowDefinition>
-                            <RowDefinition Height="2.5*"></RowDefinition>
-                            <RowDefinition Height="0.5*"></RowDefinition>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                        </Grid.ColumnDefinitions>
-                        <Grid Grid.Row="0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="3.5*"></ColumnDefinition>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock HorizontalAlignment="Center" FontSize="16" Height="auto" Grid.Column="1" Margin="27,15,10,0" Grid.Row="0" TextWrapping="Wrap" Text="{lang:Tr 左}" VerticalAlignment="Top" Width="39" Foreground="White"/>
-                            <TextBlock HorizontalAlignment="Center" FontSize="16" Height="auto" Grid.Column="2" Margin="48,15,37,0" Grid.Row="0" TextWrapping="Wrap" Text="{lang:Tr 右}" VerticalAlignment="Top" Width="67" Foreground="White" Grid.ColumnSpan="2"/>
-                            <Button x:Name="Btn_Close" Content=""  Grid.Column="3" VerticalAlignment="Top" Height="23" HorizontalAlignment="Right" Width="23" FontSize="16" Grid.Row="0" Foreground="Red" Click="Button_Click" Style="{DynamicResource ButtonStyle1}" Margin="0,10,9,0"/>
-                        </Grid>
-                        <Grid Grid.Row="1" Margin="30,0,30,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="2.5*"></ColumnDefinition>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                            </Grid.RowDefinitions>
-                            <TextBlock HorizontalAlignment="Center" FontSize="16"  Grid.Row="0" Grid.Column="0" Height="auto"  TextWrapping="Wrap" Text="{lang:Tr '切割板厚(0.1~4mm)'}" VerticalAlignment="Top" Width="auto" Foreground="White"/>
-                            <TextBox x:Name="Tb_LeftPcbThickness" FontSize="16"  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Height="auto" Margin="1,3,0,0" TextWrapping="Wrap" Text="1.60" VerticalAlignment="Top" Width="80" PreviewTextInput="Tb_PreviewTextInput" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" TextChanged="Tb_LeftPcbThickness_TextChanged" CaretBrush="White"/>
-                            <TextBox x:Name="Tb_RightPcbThickness" FontSize="16" Grid.Column="2" HorizontalAlignment="Left" Height="auto" Margin="1,2,0,0" TextWrapping="Wrap" Text="1.60" VerticalAlignment="Top" Width="80" PreviewTextInput="Tb_PreviewTextInput" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White" TextChanged="Tb_RightPcbThickness_TextChanged"/>
-                            <TextBlock x:Name="lb_CutterPam"  Grid.Row="1" FontSize="16" Grid.Column="0" HorizontalAlignment="Center" Height="auto"  TextWrapping="Wrap" Text="{lang:Tr '档案铣刀直径(0.5~3mm)'}"  Width="auto" Foreground="White"/>
-                            <TextBox x:Name="Tb_CutterDiameter" Grid.Row="1" FontSize="16" Grid.Column="1" HorizontalAlignment="Left" Height="25" Margin="1,1,0,0" TextWrapping="Wrap" Text="1.60"  Width="80" PreviewTextInput="Tb_PreviewTextInput" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White" TextChanged="Tb_CutterDiameter_TextChanged"/>
-                            <TextBox x:Name="Tb_CutterDiameterR" Grid.Row="1" FontSize="16" Grid.Column="2" HorizontalAlignment="Left" Height="25" Margin="1,1,0,0" TextWrapping="Wrap" Text="1.60"  Width="80" PreviewTextInput="Tb_PreviewTextInput" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White" TextChanged="Tb_CutterDiameterR_TextChanged"/>
-                            <TextBlock x:Name="lb_CutterPam2"  Grid.Row="2" FontSize="16" Grid.Column="0" HorizontalAlignment="Center" Height="auto"  TextWrapping="Wrap" Text="{lang:Tr '运行时铣刀直径(0.5~3mm)'}"  Width="auto" Foreground="White"/>
-                            <TextBox x:Name="Tb_CutterDiameterRun" Grid.Row="2" FontSize="16" Grid.Column="1" HorizontalAlignment="Left" Height="25" Margin="1,1,0,0" TextWrapping="Wrap" Text="1.60"  Width="80" PreviewTextInput="Tb_PreviewTextInput" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White" TextChanged="Tb_CutterDiameterRun_TextChanged"/>
-                            <TextBlock x:Name="Lb_SegmentNuber" Grid.Row="3" FontSize="16" Grid.Column="0" HorizontalAlignment="Center" Height="auto"  TextWrapping="Wrap" Text="{lang:Tr '段数(1~3)'}" VerticalAlignment="Top" Width="auto" Foreground="White"/>
-                            <TextBox x:Name="Tb_SegmentNuber" Grid.Row="3" FontSize="16" Grid.Column="1" PreviewTextInput="Tb_PreviewTextInput1"  HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="1" VerticalAlignment="Top" Width="80"  TextChanged="Tb_SegmentNuber_TextChanged" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White"/>
-                            <TextBox x:Name="Tb_SegmentNuber2" Grid.Row="3" FontSize="16" Grid.Column="2" PreviewTextInput="Tb_PreviewTextInput1"  HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="1" VerticalAlignment="Top" Width="80"  TextChanged="Tb_SegmentNuber2_TextChanged" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White"/>
-                            <TextBlock x:Name="lb_SawLifetime" Grid.Row="4" FontSize="16" Grid.Column="0" HorizontalAlignment="Center" Height="auto"  TextWrapping="Wrap" Text="{lang:Tr '锯片寿命(0.1~3000m)'}" VerticalAlignment="Top" Width="auto" Foreground="White"/>
-                            <TextBox x:Name="Tb_SawLifetime" Grid.Row="4" FontSize="16" Grid.Column="1" HorizontalAlignment="Left" Height="auto" Margin="1,0,0,0" TextWrapping="Wrap" Text="300" VerticalAlignment="Top" Width="80" PreviewTextInput="Tb_PreviewTextInput" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="#FF9BFFFF" TextChanged="Tb_SawLifetime_TextChanged" Grid.RowSpan="2"/>
-                            <TextBlock x:Name="lb_SawLifetime_Count" Grid.Row="5" FontSize="16" Grid.Column="0" HorizontalAlignment="Center" Height="auto" TextWrapping="Wrap" Text="{lang:Tr '锯片寿命(number)'}" VerticalAlignment="Top" Width="auto" Foreground="White"/>
-                            <TextBox x:Name="Tb_SawLifetime_Count" Grid.Row="5" FontSize="16" Grid.Column="1" PreviewTextInput="Tb_PreviewTextInput1" HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="3000" VerticalAlignment="Top" Width="80"  Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="#FF9BFFFF"  TextChanged="Tb_SawLifetime_Count_TextChanged" />
-                            <TextBlock x:Name="lb_SawThickness" Grid.Row="6" FontSize="16" Grid.Column="0" HorizontalAlignment="Center" Height="auto"  TextWrapping="Wrap" Text="{lang:Tr 锯片厚度}" VerticalAlignment="Top" Width="auto" Foreground="White"/>
-                            <TextBox x:Name="Tb_SawThickness" Grid.Row="6" FontSize="16" Grid.Column="1" HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="0.5" VerticalAlignment="Top" Width="80" PreviewTextInput="Tb_PreviewTextInput" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="#FF9BFFFF" />
-                            <TextBlock x:Name="lb_Lifetime" Grid.Row="7" FontSize="16" Grid.Column="0" HorizontalAlignment="Center" Height="auto"  TextWrapping="Wrap" Text="{lang:Tr '铣刀寿命(0.1~300m)'}" VerticalAlignment="Top" Width="auto" Foreground="White"/>
-                            <TextBox x:Name="Tb_Lifetime" Grid.Row="7" FontSize="16" Grid.Column="1" PreviewTextInput="Tb_PreviewTextInput" HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="1.60" VerticalAlignment="Top" Width="80"  Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="#FF9BFFFF" TextChanged="Tb_Lifetime_TextChanged"/>
-                            <TextBox x:Name="Tb_RightLifetime" Grid.Row="7" FontSize="16" Grid.Column="2" PreviewTextInput="Tb_PreviewTextInput" HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="1.60" VerticalAlignment="Top" Width="80"  Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="#FF9BFFFF" TextChanged="Tb_RightLifetime_TextChanged" />
-                            <TextBlock x:Name="lb_Lifetime_Count" Grid.Row="8" FontSize="16" Grid.Column="0" HorizontalAlignment="Center" Height="auto"  TextWrapping="Wrap" Text="{lang:Tr '铣刀寿命(number)'}" VerticalAlignment="Top" Width="auto" Foreground="White"/>
-                            <TextBox x:Name="Tb_Lifetime_Count" Grid.Row="8" FontSize="16" Grid.Column="1" PreviewTextInput="Tb_PreviewTextInput1" HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="1000" VerticalAlignment="Top" Width="80"  Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="#FF9BFFFF" TextChanged ="Tb_Lifetime_Count_TextChanged" />
-                            <TextBox x:Name="Tb_Righttime_Count" Grid.Row="8" FontSize="16" Grid.Column="2" PreviewTextInput="Tb_PreviewTextInput1" HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="1000" VerticalAlignment="Top" Width="80"  Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="#FF9BFFFF" TextChanged ="Tb_Righttime_Count_TextChanged" />
-                            <TextBlock HorizontalAlignment="Center" Grid.Row="9" FontSize="16" Grid.Column="0" Height="auto"  TextWrapping="Wrap" Text="{lang:Tr '提刀(1~45mm)'}" VerticalAlignment="Top" Width="120" Foreground="White" Margin="57,0,64,0"/>
-                            <TextBox x:Name="Tb_LeftUpCutter" Grid.Row="9" FontSize="16" Grid.Column="1" PreviewTextInput="Tb_PreviewTextInput1" HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="20" VerticalAlignment="Top" Width="80" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White" TextChanged="Tb_LeftUpCutter_TextChanged"/>
-                            <TextBox x:Name="Tb_RightUpCutter" Grid.Row="9" FontSize="16" Grid.Column="2" PreviewTextInput="Tb_PreviewTextInput1" HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="20" VerticalAlignment="Top" Width="80" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White" TextChanged="Tb_RightUpCutter_TextChanged"/>
-                            <TextBlock x:Name="Tb_Speed" FontSize="16"  Grid.Row="10" Grid.Column="0" HorizontalAlignment="Center" Height="auto"  TextWrapping="Wrap" VerticalAlignment="Top" Width="auto" Foreground="White"  Text="{lang:Tr '速度(1~100mm/s)'}"/>
-                            <TextBox x:Name="Tb_LeftSpeed" FontSize="16" Grid.Row="10" Grid.Column="1" PreviewTextInput="Tb_PreviewTextInput1" HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="20" VerticalAlignment="Top" Width="80" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White" TextChanged="Tb_LeftSpeed_TextChanged" RenderTransformOrigin="0.453,1.123"/>
-                            <TextBox x:Name="Tb_RightSpeed" FontSize="16" Grid.Row="10" Grid.Column="2" PreviewTextInput="Tb_PreviewTextInput1" HorizontalAlignment="Left" Height="auto" Margin="1,1,0,0" TextWrapping="Wrap" Text="20" VerticalAlignment="Top" Width="80" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White" TextChanged="Tb_RightSpeed_TextChanged"/>
-                            <CheckBox x:Name="Cb_CutterDeepen" Grid.Row="11" FontSize="16" Grid.Column="0" Content="{lang:Tr 铣刀多段}" HorizontalAlignment="Center" Height="auto"  VerticalAlignment="Top" Width="auto" Checked="Cb_CutterDeepen_Checked" Unchecked="Cb_CutterDeepen_Unchecked" Foreground="White" Margin="33,6,124,0"/>
-                            <CheckBox Content="{lang:Tr 循环模式}" Grid.Row="10" Grid.Column="1" FontSize="16" HorizontalAlignment="Left" Visibility="Hidden" Height="auto" Margin="1,1,0,0" VerticalAlignment="Top" Width="auto" Foreground="White"/>
-                            <RadioButton x:Name="Rb_CutDst" Grid.Row="11" FontSize="16" Grid.Column="0" Content="{lang:Tr 切割距离管控}" HorizontalAlignment="Center" Height="auto"   VerticalAlignment="Top" Width="auto" GroupName="Plat"  Foreground="White" Checked="Rb_CutDst_Checked" Grid.ColumnSpan="2" Margin="172,6,51,0"/>
-                            <RadioButton x:Name="Rb_CutNum" Grid.Row="11" FontSize="16" Grid.Column="1" Content="{lang:Tr 切割数量管控}" HorizontalAlignment="Left" Height="auto" Margin="76,6,0,0" VerticalAlignment="Top" Width="auto"  GroupName="Plat"  Foreground="White" Checked="Rb_CutNum_Checked" Grid.ColumnSpan="2"/>
-                            <TextBlock x:Name="Tb_CutterLength"  Text="{lang:Tr 铣刀长度}" FontSize="16"  Grid.Row="10" Grid.Column="0" HorizontalAlignment="Center" Height="auto"  TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Foreground="White" Margin="52,5,69,0" Visibility="Collapsed"/>
-                            <TextBox x:Name="Tx_CutterLength" FontSize="16" Grid.Row="10" Grid.Column="1" PreviewTextInput="Tb_PreviewTextInput1" HorizontalAlignment="Left" Height="auto" Margin="1,4,0,0" TextWrapping="Wrap" Text="20" VerticalAlignment="Top" Width="80" Background="{x:Null}" BorderBrush="#FF25C8E9" Foreground="#FFCB06F7" CaretBrush="White" TextChanged="Tb_LeftSpeed_TextChanged" RenderTransformOrigin="0.453,1.123" Visibility="Collapsed"/>
+    <Border BorderBrush="#FF25C8E9" BorderThickness="1.5" Background="#FF071E42">
+        <Grid Margin="16,10,16,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="34"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-                        </Grid>
-                        <Grid Grid.Row="2" Margin="30,0,30,0">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="0.5*"></RowDefinition>
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
-                            <Button x:Name="Btn_CutterReset" FontSize="16" Padding="5" Grid.Column="0" Grid.Row="0" Content="{lang:Tr 刀具寿命归零钮}" HorizontalAlignment="Center" Height="auto" Margin="16,5,4,0" Width="auto" Click="Btn_CutterReset_Click" BorderBrush="#FF26C8E9" Foreground="#FF5ED926">
-                                <Button.Background>
-                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" >
-                                        <GradientStop Color="#FF0B4970" Offset="0"/>
-                                        <GradientStop Color="#FF0E73B2" Offset="1"/>
-                                    </LinearGradientBrush>
-                                </Button.Background>
-                            </Button>
-                            <Button x:Name="Btn_Cutter2Reset" FontSize="16" Padding="5" Grid.Column="1" Grid.Row="0" Content="{lang:Tr 刀具2寿命归零钮}" HorizontalAlignment="Center" Height="auto" Margin="1,5,0,0" VerticalAlignment="Top" Width="auto" Click="Btn_CutterReset2_Click" BorderBrush="#FF26C8E9" Foreground="#FF5ED926">
-                                <Button.Background>
-                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                        <GradientStop Color="#FF0B4970" Offset="0"/>
-                                        <GradientStop Color="#FF0E73B2" Offset="1"/>
-                                    </LinearGradientBrush>
-                                </Button.Background>
-                            </Button>
-                            <Button x:Name="Btn_SawCutterReset" FontSize="16" Padding="5" Grid.Column="2" Grid.Row="0" Content="{lang:Tr 锯片寿命归零钮}" HorizontalAlignment="Center" Height="auto" Margin="1,5,0,0" VerticalAlignment="Top" Width="auto" Click="Btn_SawCutterReset_Click" BorderBrush="#FF26C8E9" Foreground="#FF5ED926">
-                                <Button.Background>
-                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                        <GradientStop Color="#FF0B4970" Offset="0"/>
-                                        <GradientStop Color="#FF0E73B2" Offset="1"/>
-                                    </LinearGradientBrush>
-                                </Button.Background>
-                            </Button>
-                            <Button x:Name="Btn_ResetCutterNumber" FontSize="16" Padding="5" Grid.Column="0" Grid.Row="1" Content="{lang:Tr 铣刀库存数重置}" HorizontalAlignment="Center" Height="auto" Margin="11,5,0,0" VerticalAlignment="Top" Width="auto" BorderBrush="#FF26C8E9" Foreground="#FF5ED926" Click="Btn_ResetCutterNumber_Click">
-                                <Button.Background>
-                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                        <GradientStop Color="#FF0B4970" Offset="0"/>
-                                        <GradientStop Color="#FF0E73B2" Offset="1"/>
-                                    </LinearGradientBrush>
-                                </Button.Background>
-                            </Button>
-                            <Button x:Name="Btn_Reset2CutterNumber" FontSize="16" Padding="5" Grid.Column="1" Grid.Row="1" Content="{lang:Tr 铣刀2库存数重置}" HorizontalAlignment="Center" Height="auto" Margin="1,5,0,0" VerticalAlignment="Top" Width="auto" BorderBrush="#FF26C8E9" Foreground="#FF5ED926" Click="Btn_Reset2CutterNumber_Click">
-                                <Button.Background>
-                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                                        <GradientStop Color="#FF0B4970" Offset="0"/>
-                                        <GradientStop Color="#FF0E73B2" Offset="1"/>
-                                    </LinearGradientBrush>
-                                </Button.Background>
-                            </Button>
-                            <TextBlock x:Name="Tb_CutterNumber" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Center" Height="17" Margin="1,1,0,0" TextWrapping="Wrap" Text="12" VerticalAlignment="Top" Width="16" Foreground="White"/>
-                            <TextBlock x:Name="Tb_CutterNumber2" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Center" Height="17" Margin="1,1,0,0" TextWrapping="Wrap" Text="12" VerticalAlignment="Top" Width="16" Foreground="White" RenderTransformOrigin="7.062,0.765"/>
-                        </Grid>
-                        <Grid Grid.Row="3">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="1*"></RowDefinition>
-                                <RowDefinition Height="1*"></RowDefinition>
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                                <ColumnDefinition Width="1*"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
-
-                        </Grid>
-                    </Grid>
-                </Border>
-
+            <!-- Header -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.6*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="1" FontSize="15" FontWeight="SemiBold" Foreground="#FF7DD3FC" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 左}"/>
+                <TextBlock Grid.Column="2" FontSize="15" FontWeight="SemiBold" Foreground="#FF7DD3FC" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 右}"/>
+                <Button x:Name="Btn_Close" Grid.Column="2" Content="" VerticalAlignment="Center" HorizontalAlignment="Right" Height="24" Width="24" Click="Button_Click" Style="{DynamicResource ButtonStyle1}"/>
             </Grid>
-        </Border>
-    </Grid>
+
+            <!-- Parameter Table -->
+            <Grid Grid.Row="1" Margin="4,2,4,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.6*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Viewbox Grid.Row="0" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock Style="{StaticResource CutterLabel}" Text="{lang:Tr '切割板厚(0.1~4mm)'}"/></Viewbox>
+                <TextBox x:Name="Tb_LeftPcbThickness" Grid.Row="0" Grid.Column="1" Style="{StaticResource CutterInput}" Text="1.60" PreviewTextInput="Tb_PreviewTextInput" TextChanged="Tb_LeftPcbThickness_TextChanged"/>
+                <TextBox x:Name="Tb_RightPcbThickness" Grid.Row="0" Grid.Column="2" Style="{StaticResource CutterInput}" Text="1.60" PreviewTextInput="Tb_PreviewTextInput" TextChanged="Tb_RightPcbThickness_TextChanged"/>
+
+                <Viewbox Grid.Row="1" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock x:Name="lb_CutterPam" Style="{StaticResource CutterLabel}" Text="{lang:Tr '档案铣刀直径(0.5~3mm)'}"/></Viewbox>
+                <TextBox x:Name="Tb_CutterDiameter" Grid.Row="1" Grid.Column="1" Style="{StaticResource CutterInput}" Text="1.60" PreviewTextInput="Tb_PreviewTextInput" TextChanged="Tb_CutterDiameter_TextChanged"/>
+                <TextBox x:Name="Tb_CutterDiameterR" Grid.Row="1" Grid.Column="2" Style="{StaticResource CutterInput}" Text="1.60" PreviewTextInput="Tb_PreviewTextInput" TextChanged="Tb_CutterDiameterR_TextChanged"/>
+
+                <Viewbox Grid.Row="2" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock x:Name="lb_CutterPam2" Style="{StaticResource CutterLabel}" Text="{lang:Tr '运行时铣刀直径(0.5~3mm)'}"/></Viewbox>
+                <TextBox x:Name="Tb_CutterDiameterRun" Grid.Row="2" Grid.Column="1" Style="{StaticResource CutterInput}" Text="1.60" PreviewTextInput="Tb_PreviewTextInput" TextChanged="Tb_CutterDiameterRun_TextChanged"/>
+
+                <Viewbox Grid.Row="3" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock x:Name="Lb_SegmentNuber" Style="{StaticResource CutterLabel}" Text="{lang:Tr '段数(1~3)'}"/></Viewbox>
+                <TextBox x:Name="Tb_SegmentNuber" Grid.Row="3" Grid.Column="1" Style="{StaticResource CutterInput}" Text="1" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_SegmentNuber_TextChanged"/>
+                <TextBox x:Name="Tb_SegmentNuber2" Grid.Row="3" Grid.Column="2" Style="{StaticResource CutterInput}" Text="1" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_SegmentNuber2_TextChanged"/>
+
+                <Viewbox Grid.Row="4" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock x:Name="lb_SawLifetime" Style="{StaticResource CutterLabel}" Text="{lang:Tr '锯片寿命(0.1~3000m)'}"/></Viewbox>
+                <TextBox x:Name="Tb_SawLifetime" Grid.Row="4" Grid.Column="1" Style="{StaticResource CutterInput}" Text="300" PreviewTextInput="Tb_PreviewTextInput" TextChanged="Tb_SawLifetime_TextChanged"/>
+
+                <Viewbox Grid.Row="5" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock x:Name="lb_SawLifetime_Count" Style="{StaticResource CutterLabel}" Text="{lang:Tr '锯片寿命(number)'}"/></Viewbox>
+                <TextBox x:Name="Tb_SawLifetime_Count" Grid.Row="5" Grid.Column="1" Style="{StaticResource CutterInput}" Text="3000" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_SawLifetime_Count_TextChanged"/>
+
+                <Viewbox Grid.Row="6" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock x:Name="lb_SawThickness" Style="{StaticResource CutterLabel}" Text="{lang:Tr 锯片厚度}"/></Viewbox>
+                <TextBox x:Name="Tb_SawThickness" Grid.Row="6" Grid.Column="1" Style="{StaticResource CutterInput}" Text="0.5" PreviewTextInput="Tb_PreviewTextInput"/>
+
+                <Viewbox Grid.Row="7" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock x:Name="lb_Lifetime" Style="{StaticResource CutterLabel}" Text="{lang:Tr '铣刀寿命(0.1~300m)'}"/></Viewbox>
+                <TextBox x:Name="Tb_Lifetime" Grid.Row="7" Grid.Column="1" Style="{StaticResource CutterInput}" Text="1.60" PreviewTextInput="Tb_PreviewTextInput" TextChanged="Tb_Lifetime_TextChanged"/>
+                <TextBox x:Name="Tb_RightLifetime" Grid.Row="7" Grid.Column="2" Style="{StaticResource CutterInput}" Text="1.60" PreviewTextInput="Tb_PreviewTextInput" TextChanged="Tb_RightLifetime_TextChanged"/>
+
+                <Viewbox Grid.Row="8" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock x:Name="lb_Lifetime_Count" Style="{StaticResource CutterLabel}" Text="{lang:Tr '铣刀寿命(number)'}"/></Viewbox>
+                <TextBox x:Name="Tb_Lifetime_Count" Grid.Row="8" Grid.Column="1" Style="{StaticResource CutterInput}" Text="1000" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_Lifetime_Count_TextChanged"/>
+                <TextBox x:Name="Tb_Righttime_Count" Grid.Row="8" Grid.Column="2" Style="{StaticResource CutterInput}" Text="1000" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_Righttime_Count_TextChanged"/>
+
+                <Viewbox Grid.Row="9" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock Style="{StaticResource CutterLabel}" Text="{lang:Tr '提刀(1~45mm)'}"/></Viewbox>
+                <TextBox x:Name="Tb_LeftUpCutter" Grid.Row="9" Grid.Column="1" Style="{StaticResource CutterInput}" Text="20" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_LeftUpCutter_TextChanged"/>
+                <TextBox x:Name="Tb_RightUpCutter" Grid.Row="9" Grid.Column="2" Style="{StaticResource CutterInput}" Text="20" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_RightUpCutter_TextChanged"/>
+
+                <Viewbox Grid.Row="10" Grid.Column="0" StretchDirection="DownOnly" HorizontalAlignment="Right"><TextBlock x:Name="Tb_Speed" Style="{StaticResource CutterLabel}" Text="{lang:Tr '速度(1~100mm/s)'}"/></Viewbox>
+                <TextBox x:Name="Tb_LeftSpeed" Grid.Row="10" Grid.Column="1" Style="{StaticResource CutterInput}" Text="20" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_LeftSpeed_TextChanged"/>
+                <TextBox x:Name="Tb_RightSpeed" Grid.Row="10" Grid.Column="2" Style="{StaticResource CutterInput}" Text="20" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_RightSpeed_TextChanged"/>
+
+                <CheckBox Content="{lang:Tr 循环模式}" Grid.Row="10" Grid.Column="1" Visibility="Hidden" Foreground="White"/>
+                <TextBlock x:Name="Tb_CutterLength" Text="{lang:Tr 铣刀长度}" Grid.Row="10" Grid.Column="0" Style="{StaticResource CutterLabel}" Visibility="Collapsed"/>
+                <TextBox x:Name="Tx_CutterLength" Grid.Row="10" Grid.Column="1" Style="{StaticResource CutterInput}" Text="20" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_LeftSpeed_TextChanged" Visibility="Collapsed"/>
+            </Grid>
+
+            <!-- Control Mode Row -->
+            <Grid Grid.Row="2" Margin="4,6,4,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="1.2*"/>
+                </Grid.ColumnDefinitions>
+                <CheckBox x:Name="Cb_CutterDeepen" Grid.Column="0" Content="{lang:Tr 铣刀多段}" ContentTemplate="{StaticResource CompactCaption}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" Foreground="White" Checked="Cb_CutterDeepen_Checked" Unchecked="Cb_CutterDeepen_Unchecked"/>
+                <RadioButton x:Name="Rb_CutDst" Grid.Column="1" Content="{lang:Tr 切割距离管控}" ContentTemplate="{StaticResource CompactCaption}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" GroupName="Plat" Foreground="White" Checked="Rb_CutDst_Checked"/>
+                <RadioButton x:Name="Rb_CutNum" Grid.Column="2" Content="{lang:Tr 切割数量管控}" ContentTemplate="{StaticResource CompactCaption}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" GroupName="Plat" Foreground="White" Checked="Rb_CutNum_Checked"/>
+            </Grid>
+
+            <!-- Reset Action Buttons -->
+            <Grid Grid.Row="3" Margin="2,2,2,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="Btn_CutterReset" Grid.Row="0" Grid.Column="0" Style="{StaticResource CutterActionBtn}" Content="{lang:Tr 刀具寿命归零钮}" Click="Btn_CutterReset_Click"/>
+                <Button x:Name="Btn_Cutter2Reset" Grid.Row="0" Grid.Column="1" Style="{StaticResource CutterActionBtn}" Content="{lang:Tr 刀具2寿命归零钮}" Click="Btn_CutterReset2_Click"/>
+                <Button x:Name="Btn_SawCutterReset" Grid.Row="0" Grid.Column="2" Style="{StaticResource CutterActionBtn}" Content="{lang:Tr 锯片寿命归零钮}" Click="Btn_SawCutterReset_Click"/>
+                <Button x:Name="Btn_ResetCutterNumber" Grid.Row="1" Grid.Column="0" Style="{StaticResource CutterActionBtn}" Content="{lang:Tr 铣刀库存数重置}" Click="Btn_ResetCutterNumber_Click"/>
+                <Button x:Name="Btn_Reset2CutterNumber" Grid.Row="1" Grid.Column="1" Style="{StaticResource CutterActionBtn}" Content="{lang:Tr 铣刀2库存数重置}" Click="Btn_Reset2CutterNumber_Click"/>
+                <TextBlock x:Name="Tb_CutterNumber" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Center" Margin="0,2,0,0" Text="12" FontSize="13" Foreground="#FFCBD5E1"/>
+                <TextBlock x:Name="Tb_CutterNumber2" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" Margin="0,2,0,0" Text="12" FontSize="13" Foreground="#FFCBD5E1"/>
+            </Grid>
+        </Grid>
+    </Border>
 </Window>

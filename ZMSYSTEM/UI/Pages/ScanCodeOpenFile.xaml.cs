@@ -35,7 +35,7 @@ namespace ZMSYSTEM.UI.Pages
         {
             if (string.IsNullOrWhiteSpace(txtFixtureCode.Text))
             {
-                MessageBox.Show("请输入治具条码", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(Lang.T("请输入治具条码"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 

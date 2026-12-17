@@ -1238,7 +1238,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1271,7 +1271,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1456,7 +1456,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
         }
@@ -1484,7 +1484,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
         }
@@ -1511,7 +1511,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1549,7 +1549,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1572,7 +1572,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1603,7 +1603,7 @@ namespace ZMSYSTEM.UI.Pages
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2026,7 +2026,7 @@ namespace ZMSYSTEM.UI.Pages
                 }
                 else
                 {
-                    System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
@@ -2053,7 +2053,7 @@ namespace ZMSYSTEM.UI.Pages
                 }
                 else
                 {
-                    System.Windows.MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }

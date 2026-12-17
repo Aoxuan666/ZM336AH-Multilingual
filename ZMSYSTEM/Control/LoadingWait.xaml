@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="ZMSYSTEM.Control.LoadingWait"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lang="clr-namespace:ZMSYSTEM.Localization"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:ZMSYSTEM.Control" IsVisibleChanged="HandleVisibleChanged"
@@ -19,10 +20,10 @@
             VerticalAlignment="Center">
             <Grid x:Name="LayoutRoot"   
                 Background="Transparent"  
-                ToolTip="Please wait...."  
+                ToolTip="{lang:Tr 请稍候...}"  
                 HorizontalAlignment="Center"  
                 VerticalAlignment="Center">
-                <TextBlock Text="Loading..."  HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" Foreground="#FFE3953D" FontWeight="Bold" />
+                <TextBlock Text="{lang:Tr 正在加载...}"  HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" Foreground="#FFE3953D" FontWeight="Bold" />
                 <Canvas RenderTransformOrigin="0.5,0.5"  
                     HorizontalAlignment="Center"  
                     VerticalAlignment="Center" Width="120"  

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" RenderOptions.BitmapScalingMode="HighQuality" RenderOptions.ClearTypeHint="Enabled"
         xmlns:local="clr-namespace:ZMSYSTEM.UI"
         mc:Ignorable="d"
-        Title="MobileCarrierWindow" Height="768" Width="1300" ResizeMode="NoResize"  WindowState="Maximized" WindowStyle="None" WindowStartupLocation="Manual" Background="#FF7543FB" Loaded="Window_Loaded"
+        Title="{lang:Tr 移载控制}" Height="768" Width="1300" ResizeMode="NoResize"  WindowState="Maximized" WindowStyle="None" WindowStartupLocation="Manual" Background="#FF7543FB" Loaded="Window_Loaded"
         xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
     <Window.Resources>
 
@@ -100,16 +100,9 @@
                             <Border x:Name="mainBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1,1,1,0" Background="{TemplateBinding Background}">
                                 <Border x:Name="innerBorder" BorderBrush="{StaticResource TabItem.Selected.Border}" BorderThickness="1,1,1,0" Background="#FF2C4F5D" Margin="-1" Opacity="0"/>
                             </Border>
-                            <ContentPresenter x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Margin="21,14,10,15" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" RenderTransformOrigin="0.5,0.5" Width="69" Height="17.24" Content="{TemplateBinding Header}">
-                                <ContentPresenter.RenderTransform>
-                                    <TransformGroup>
-                                        <ScaleTransform ScaleX="1"/>
-                                        <SkewTransform/>
-                                        <RotateTransform/>
-                                        <TranslateTransform/>
-                                    </TransformGroup>
-                                </ContentPresenter.RenderTransform>
-                            </ContentPresenter>
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="10,6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Content="{TemplateBinding Header}"/>
+                            </Viewbox>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <MultiDataTrigger>
@@ -289,11 +282,13 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type TabItem}">
-                        <Grid x:Name="templateRoot" SnapsToDevicePixels="true" Margin="-70,0,70,0" Height="29.24">
+                        <Grid x:Name="templateRoot" SnapsToDevicePixels="true" Margin="0" Height="29.24">
                             <Border x:Name="mainBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1,1,1,0" Background="{TemplateBinding Background}" Margin="0">
                                 <Border x:Name="innerBorder" BorderBrush="{StaticResource TabItem.Selected.Border}" BorderThickness="2,2,1,0" Background="{StaticResource TabItem.Selected.Background}" Margin="-3,-3,-3,-1" Opacity="0"/>
                             </Border>
-                            <ContentPresenter x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Margin="10.436,7,7,9" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Content="{TemplateBinding Header}" Width="74.564" Height="15.24"/>
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="8,3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Content="{TemplateBinding Header}"/>
+                            </Viewbox>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <MultiDataTrigger>
@@ -477,7 +472,9 @@
                             <Border x:Name="mainBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1,1,1,0" Background="{TemplateBinding Background}" Margin="0">
                                 <Border x:Name="innerBorder" BorderBrush="{StaticResource TabItem.Selected.Border}" BorderThickness="2,2,1,0" Background="{StaticResource TabItem.Selected.Background}" Margin="-1" Opacity="0"/>
                             </Border>
-                            <ContentPresenter x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="8,3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                            </Viewbox>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="Selector.IsSelected" Value="False">
@@ -665,8 +662,8 @@
                                         <ColumnDefinition Width="2.7*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/离开.png" Margin="8,1.5" Grid.Column="1"/>
-                                    <Label VerticalContentAlignment="Top" Grid.Row="1" Margin="0,-7,0,-4" HorizontalContentAlignment="Center" Content="{TemplateBinding Content}" Grid.ColumnSpan="3" FontSize="14"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/离开.png" Margin="4,4,4,2" Grid.ColumnSpan="3" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" Margin="2,0" Padding="2,0" HorizontalContentAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Grid.ColumnSpan="3" FontSize="13"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -699,8 +696,8 @@
                                         <ColumnDefinition Width="2.7*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/存储内定值.png" Margin="8,1.5" Grid.Column="1"/>
-                                    <Label VerticalContentAlignment="Top" Grid.Row="1" Margin="0,-7,0,-4" HorizontalContentAlignment="Center" Content="{TemplateBinding Content}" Grid.ColumnSpan="3" FontSize="14"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/存储内定值.png" Margin="4,4,4,2" Grid.ColumnSpan="3" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" Margin="2,0" Padding="2,0" HorizontalContentAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Grid.ColumnSpan="3" FontSize="13"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -733,8 +730,8 @@
                                         <ColumnDefinition Width="2.7*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/套用.png" Margin="8,1.5" Grid.Column="1"/>
-                                    <Label VerticalContentAlignment="Top" Grid.Row="1" Margin="0,-7,0,-4" HorizontalContentAlignment="Center" Content="{TemplateBinding Content}" Grid.ColumnSpan="3" FontSize="14"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/套用.png" Margin="4,4,4,2" Grid.ColumnSpan="3" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" Margin="2,0" Padding="2,0" HorizontalContentAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Grid.ColumnSpan="3" FontSize="13"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -757,20 +754,18 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border x:Name="border" BorderBrush="#FF8C8C8C" Background="#FFF0F0F0">
-                                <Grid>
+                                <Grid Margin="3,2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1.4*"/>
-                                        <ColumnDefinition Width="1*"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="28"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="1*"/>
-                                        <RowDefinition Height="2*"/>
-                                        <RowDefinition Height="0.6*"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
-                                    <Border Margin="4,2" Grid.Column="2" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="Black"/>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/左压板.png" Grid.Row="1" Margin="15,0,0.61,0"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="1" Content="{TemplateBinding Content}" Grid.ColumnSpan="2"/>
+                                    <Border Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Width="22" Height="7" Margin="0,1,2,1" Background="{TemplateBinding Background}" BorderThickness="1.5" BorderBrush="Black"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/左压板.png" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2"/>
+                                    <Label VerticalContentAlignment="Center" HorizontalContentAlignment="Left" Grid.Row="1" Grid.Column="1" Margin="2,0" Padding="2,0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -793,20 +788,18 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border x:Name="border" BorderBrush="#FF8C8C8C" Background="#FFF0F0F0">
-                                <Grid>
+                                <Grid Margin="3,2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1.4*"/>
-                                        <ColumnDefinition Width="1*"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="28"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="1*"/>
-                                        <RowDefinition Height="2*"/>
-                                        <RowDefinition Height="0.6*"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
-                                    <Border Margin="4,2" Grid.Column="2" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="Black"/>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/右压板.png" Grid.Row="1" Margin="15,0,0.61,0"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="1" Content="{TemplateBinding Content}" Grid.ColumnSpan="2"/>
+                                    <Border Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Width="22" Height="7" Margin="0,1,2,1" Background="{TemplateBinding Background}" BorderThickness="1.5" BorderBrush="Black"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/右压板.png" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2"/>
+                                    <Label VerticalContentAlignment="Center" HorizontalContentAlignment="Left" Grid.Row="1" Grid.Column="1" Margin="2,0" Padding="2,0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -829,20 +822,18 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border x:Name="border" BorderBrush="#FF8C8C8C" Background="#FFF0F0F0">
-                                <Grid>
+                                <Grid Margin="3,2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1.4*"/>
-                                        <ColumnDefinition Width="1*"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="28"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="1*"/>
-                                        <RowDefinition Height="2*"/>
-                                        <RowDefinition Height="0.6*"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
-                                    <Border Margin="4,2" Grid.Column="2" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="Black"/>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/上.png" Grid.Row="1" Margin="15,0,0.61,0"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="1" Content="{TemplateBinding Content}" Grid.ColumnSpan="2"/>
+                                    <Border Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Width="22" Height="7" Margin="0,1,2,1" Background="{TemplateBinding Background}" BorderThickness="1.5" BorderBrush="Black"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/上.png" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2"/>
+                                    <Label VerticalContentAlignment="Center" HorizontalContentAlignment="Left" Grid.Row="1" Grid.Column="1" Margin="2,0" Padding="2,0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -865,20 +856,18 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border x:Name="border" BorderBrush="#FF8C8C8C" Background="#FFF0F0F0">
-                                <Grid>
+                                <Grid Margin="3,2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1.4*"/>
-                                        <ColumnDefinition Width="1*"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="28"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="1*"/>
-                                        <RowDefinition Height="2*"/>
-                                        <RowDefinition Height="0.6*"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
-                                    <Border Margin="4,2" Grid.Column="2" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="Black"/>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/下.png" Grid.Row="1" Margin="15,0,0.61,0"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="1" Content="{TemplateBinding Content}" Grid.ColumnSpan="2"/>
+                                    <Border Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Width="22" Height="7" Margin="0,1,2,1" Background="{TemplateBinding Background}" BorderThickness="1.5" BorderBrush="Black"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/下.png" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2"/>
+                                    <Label VerticalContentAlignment="Center" HorizontalContentAlignment="Left" Grid.Row="1" Grid.Column="1" Margin="2,0" Padding="2,0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -901,19 +890,13 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border x:Name="border" BorderBrush="#FF8C8C8C" Background="#FFF0F0F0">
-                                <Grid>
+                                <Grid Margin="4,2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="0.8*"/>
-                                        <ColumnDefinition Width="1*"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="28"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="1*"/>
-                                        <RowDefinition Height="3*"/>
-                                        <RowDefinition Height="1*"/>
-                                    </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/入料.png" Grid.Row="1" Margin="0"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="1" Content="{TemplateBinding Content}" Grid.ColumnSpan="2"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/入料.png" Grid.Column="0" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2"/>
+                                    <Label VerticalContentAlignment="Center" HorizontalContentAlignment="Left" Grid.Column="1" Margin="2,0" Padding="2,0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -936,19 +919,13 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border x:Name="border" BorderBrush="#FF8C8C8C" Background="#FFF0F0F0">
-                                <Grid>
+                                <Grid Margin="4,2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="0.8*"/>
-                                        <ColumnDefinition Width="1*"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="28"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="1*"/>
-                                        <RowDefinition Height="3*"/>
-                                        <RowDefinition Height="1*"/>
-                                    </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/出料.png" Grid.Row="1" Margin="0"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="1" Content="{TemplateBinding Content}" Grid.ColumnSpan="2"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/出料.png" Grid.Column="0" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2"/>
+                                    <Label VerticalContentAlignment="Center" HorizontalContentAlignment="Left" Grid.Column="1" Margin="2,0" Padding="2,0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -983,7 +960,7 @@
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
                                     <Border Margin="7.467,5,5.148,2.474" Grid.Column="0" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="Black" Height="Auto" HorizontalAlignment="Stretch" Width="Auto"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" Grid.ColumnSpan="3" Margin="0,-5,0,0"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" Grid.RowSpan="2" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Grid.ColumnSpan="3" Margin="3,0" Padding="2,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1017,7 +994,7 @@
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
                                     <Border Margin="1" Grid.Column="0" Grid.Row="0" Grid.RowSpan="3" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="Black" Height="Auto" HorizontalAlignment="Stretch" Width="Auto"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" Grid.ColumnSpan="2" Margin="50,0,0,0"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Center" Grid.Column="1" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Margin="6,0" Padding="2,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1040,19 +1017,13 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border x:Name="border" BorderBrush="#FF8C8C8C" Background="#FFF0F0F0">
-                                <Grid>
+                                <Grid Margin="6,4">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1.2*"/>
-                                        <ColumnDefinition Width="1*"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="1*"/>
-                                        <RowDefinition Height="1.2*"/>
-                                        <RowDefinition Height="1*"/>
-                                    </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/X方向.png" Grid.Row="1" Margin="12,0,3,0" Height="Auto" VerticalAlignment="Stretch" Width="Auto"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="1" Content="{TemplateBinding Content}" Grid.ColumnSpan="2"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/X方向.png" Grid.Column="0" Width="28" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2"/>
+                                    <Label VerticalContentAlignment="Center" HorizontalContentAlignment="Left" Grid.Column="1" Margin="4,0,2,0" Padding="2,0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1169,7 +1140,7 @@
                                         <RowDefinition Height="7*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Y前.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Y前.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1203,7 +1174,7 @@
                                         <RowDefinition Height="7*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Y后.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Y后.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1237,7 +1208,7 @@
                                         <RowDefinition Height="7*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/X左.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/X左.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1271,7 +1242,7 @@
                                         <RowDefinition Height="7*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/X右.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/X右.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1294,19 +1265,13 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border x:Name="border" BorderBrush="#FF8C8C8C" Background="#FFF0F0F0">
-                                <Grid>
+                                <Grid Margin="6,4">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1.2*"/>
-                                        <ColumnDefinition Width="1*"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="1*"/>
-                                        <RowDefinition Height="2*"/>
-                                        <RowDefinition Height="1*"/>
-                                    </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Z方向.png" Grid.Row="1" Margin="22,0,3,0" Height="Auto" VerticalAlignment="Stretch" Width="Auto"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="1" Content="{TemplateBinding Content}" Grid.ColumnSpan="2"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Z方向.png" Grid.Column="0" Width="28" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2"/>
+                                    <Label VerticalContentAlignment="Center" HorizontalContentAlignment="Left" Grid.Column="1" Margin="4,0,2,0" Padding="2,0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1340,7 +1305,7 @@
                                         <RowDefinition Height="7*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Y前.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Y前.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1374,7 +1339,7 @@
                                         <RowDefinition Height="5*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Z上.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Z上.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1408,7 +1373,7 @@
                                         <RowDefinition Height="5*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Z下.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Z下.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1443,7 +1408,7 @@
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
                                     <Border Margin="6,2,6,0" Grid.Column="2" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="Black" Height="Auto" HorizontalAlignment="Stretch" Width="Auto"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" Grid.RowSpan="2" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" Grid.ColumnSpan="3" Margin="0,-10"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" Grid.RowSpan="2" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Grid.ColumnSpan="3" Margin="3,0" Padding="2,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1478,7 +1443,7 @@
                                         <RowDefinition Height="0.4*"/>
                                     </Grid.RowDefinitions>
                                     <Border Margin="4,2,4,1" Grid.Column="2" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="Black" Height="Auto" HorizontalAlignment="Stretch" Width="Auto"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" Grid.ColumnSpan="3" Margin="0,-6,0,-5"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" Grid.RowSpan="2" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Grid.ColumnSpan="3" Margin="3,0" Padding="2,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1501,20 +1466,18 @@
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Border x:Name="border" BorderBrush="#FF8C8C8C" Background="#FFF0F0F0">
-                                <Grid>
+                                <Grid Margin="3,2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1.4*"/>
-                                        <ColumnDefinition Width="1*"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="26"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="1*"/>
-                                        <RowDefinition Height="2*"/>
-                                        <RowDefinition Height="0.6*"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
-                                    <Border Margin="3,1,3,-3" Grid.Column="2" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="Black"/>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/入料吸附.png" Grid.Row="0" Margin="10,1,1,1" Grid.RowSpan="3"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="1" Content="{TemplateBinding Content}" Grid.ColumnSpan="2" Margin="0,-5"/>
+                                    <Border Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Width="22" Height="7" Margin="0,1,2,0" Background="{TemplateBinding Background}" BorderThickness="1.5" BorderBrush="Black"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/入料吸附.png" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Label VerticalContentAlignment="Center" HorizontalContentAlignment="Left" Grid.Row="1" Grid.Column="1" Margin="2,0" Padding="2,0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1548,7 +1511,7 @@
                                         <RowDefinition Height="6*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" Grid.ColumnSpan="3" Margin="0,-6"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Grid.ColumnSpan="3" Margin="3,0" Padding="2,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1582,7 +1545,7 @@
                                         <RowDefinition Height="12*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/θ顺时针.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/θ顺时针.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1616,7 +1579,7 @@
                                         <RowDefinition Height="12*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/θ逆时针.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/θ逆时针.png" Grid.Row="1" Margin="0" Grid.Column="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1649,8 +1612,8 @@
                                         <ColumnDefinition Width="2.7*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/θ轴复归.png" Margin="0,4,0,3" Grid.Column="1"/>
-                                    <Label VerticalContentAlignment="Top" Grid.Row="1" Margin="0,-7,0,-4" HorizontalContentAlignment="Center" Content="{TemplateBinding Content}" Grid.ColumnSpan="3" FontSize="14"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/θ轴复归.png" Margin="4,4,4,2" Grid.ColumnSpan="3" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" Margin="2,0" Padding="2,0" HorizontalContentAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Grid.ColumnSpan="3" FontSize="13"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1684,7 +1647,7 @@
                                         <RowDefinition Height="12*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" Grid.ColumnSpan="3" Margin="0,-5,0,0"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" Grid.RowSpan="2" HorizontalContentAlignment="Center" Grid.Column="0" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Grid.ColumnSpan="3" Margin="3,0" Padding="2,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1718,8 +1681,8 @@
                                         <RowDefinition Height="5*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Add.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Add.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Padding="3,0" Grid.ColumnSpan="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1753,8 +1716,8 @@
                                         <RowDefinition Height="5*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Delete.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Delete.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Padding="3,0" Grid.ColumnSpan="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1788,8 +1751,8 @@
                                         <RowDefinition Height="5*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/陈列.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/陈列.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Padding="3,0" Grid.ColumnSpan="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1823,8 +1786,8 @@
                                         <RowDefinition Height="5*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/真空检知.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/真空检知.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Padding="3,0" Grid.ColumnSpan="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1858,8 +1821,8 @@
                                         <RowDefinition Height="4*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/套用.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/套用.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Padding="3,0" Grid.ColumnSpan="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1893,8 +1856,8 @@
                                         <RowDefinition Height="4*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Delete.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Delete.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Padding="3,0" Grid.ColumnSpan="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1928,8 +1891,8 @@
                                         <RowDefinition Height="4*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Delete.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Delete.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Padding="3,0" Grid.ColumnSpan="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1963,8 +1926,8 @@
                                         <RowDefinition Height="5*"/>
                                         <RowDefinition Height="1*"/>
                                     </Grid.RowDefinitions>
-                                    <Image Stretch="Fill" Source="/ZMQX;component/Image/Delete.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
-                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" Grid.ColumnSpan="1"/>
+                                    <Image Stretch="Uniform" Source="/ZMQX;component/Image/Delete.png" Grid.Row="1" Margin="0" Height="Auto" VerticalAlignment="Stretch" Width="Auto" Grid.Column="1" Grid.RowSpan="1"/>
+                                    <Label VerticalContentAlignment="Center" Grid.Row="1" HorizontalContentAlignment="Left" Grid.Column="2" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}" Padding="3,0" Grid.ColumnSpan="1"/>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -2011,7 +1974,7 @@
                                 <RowDefinition Height="1*" />
                             </Grid.RowDefinitions>
                             <TabControl Name="TransferTab" Margin="5" Background="{x:Null}" BorderBrush="Silver" SelectedIndex="0" SelectionChanged="TransferTab_Selected">
-                                <TabItem x:Name="TransferOnline" Header="{lang:Tr 移载轴位置}" Height="29.24" VerticalAlignment="Top" Margin="5,0" HorizontalAlignment="Left" Width="100" Style="{DynamicResource TabItemStyle3}" BorderBrush="{x:Null}">
+                                <TabItem x:Name="TransferOnline" Header="{lang:Tr 移载轴位置}" Height="29.24" VerticalAlignment="Top" Margin="5,0" HorizontalAlignment="Left" Width="Auto" MinWidth="105" Padding="8,2" Style="{DynamicResource TabItemStyle3}" BorderBrush="{x:Null}">
                                     <Grid Background="Silver">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="150*" />
@@ -2040,12 +2003,12 @@
                                                     <RowDefinition Height="1*" />
 
                                                 </Grid.RowDefinitions>
-                                                <TextBlock Height="18" Margin="2,11,0,0" TextWrapping="Wrap" Text="{lang:Tr 入料点位置}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229" Grid.RowSpan="2" Grid.ColumnSpan="2"/>
+                                                <TextBlock Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 入料点位置}" VerticalAlignment="Center" Foreground="Black"  Grid.ColumnSpan="2" FontSize="12"/>
                                                 <TextBox x:Name="Tb_FeedPointPosMX" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,8,2,0.312" TextWrapping="Wrap" Text="103.005"  IsEnabled="{Binding global.IsOnLine }" Grid.ColumnSpan="2" />
-                                                <TextBlock Height="18" Margin="2,10,0,0" TextWrapping="Wrap" Text="{lang:Tr 第一台板置料位置}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229" Grid.Row="1" Grid.ColumnSpan="2"/>
+                                                <TextBlock Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 第一台板置料位置}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="1" Grid.ColumnSpan="2" FontSize="12"/>
                                                 <TextBox x:Name="Tb_FirstPlatMaterialPlacementMX" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,8,2,0.312" TextWrapping="Wrap" Text="103.005" Grid.Row="1" Grid.ColumnSpan="2" IsEnabled="{Binding global.IsOnLine }"/>
 
-                                                <TextBlock x:Name="lb_SecondPlatMaterialPlacementMX" Height="18" Margin="2,10,0,0" TextWrapping="Wrap" Text="{lang:Tr 第二台板置料位置}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229" Grid.Row="2" Grid.ColumnSpan="2"/>
+                                                <TextBlock x:Name="lb_SecondPlatMaterialPlacementMX" Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 第二台板置料位置}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="2" Grid.ColumnSpan="2" FontSize="12"/>
                                                 <TextBox x:Name="Tb_SecondPlatMaterialPlacementMX" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,8,2,0.312" TextWrapping="Wrap" Text="103.005" Grid.Row="2" Grid.ColumnSpan="2" IsEnabled="{Binding global.IsOnLine }"/>
 
 
@@ -2055,7 +2018,7 @@
 
                                             </Grid>
                                         </Border>
-                                        <Label Content="{lang:Tr '移载X轴(mm)'}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="29" Margin="7,-1,0,0" VerticalAlignment="Top" Width="97" Background="Silver"/>
+                                        <Label Content="{lang:Tr '移载X轴(mm)'}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="22" Margin="10,-1,0,0" Padding="6,0" VerticalAlignment="Top" Width="Auto" Background="Silver" Grid.ColumnSpan="3"/>
                                         <Border BorderBrush="White" BorderThickness="1" Margin="5,15,5,5" Grid.Column="3" Grid.RowSpan="2" Grid.ColumnSpan="3">
                                             <Grid Margin="0">
                                                 <Grid.ColumnDefinitions>
@@ -2069,12 +2032,12 @@
                                                     <RowDefinition Height="1*" />
 
                                                 </Grid.RowDefinitions>
-                                                <TextBlock Height="18" Margin="2,11.002,0,0" TextWrapping="Wrap" Text="{lang:Tr 入料区取料高度}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229.067" Grid.RowSpan="2"/>
+                                                <TextBlock Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 入料区取料高度}" VerticalAlignment="Center" Foreground="Black"  FontSize="12"/>
                                                 <TextBox x:Name="Tb_FeedPointPosMZ" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,8,2,0.312" TextWrapping="Wrap" Text="103.005" IsEnabled="{Binding global.IsOnLine }"/>
-                                                <TextBlock Height="18" Margin="2,9.69,0,0" TextWrapping="Wrap" Text="{lang:Tr 第一台板置料高度}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229.067" Grid.Row="1"/>
+                                                <TextBlock Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 第一台板置料高度}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="1" FontSize="12"/>
                                                 <TextBox x:Name="Tb_FirstPlatMaterialPlacementMZ" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,6.688,2,1.625" TextWrapping="Wrap" Text="103.005" Grid.Row="1" IsEnabled="{Binding global.IsOnLine }"/>
 
-                                                <TextBlock x:Name="lb_SecondPlatMaterialPlacementMZ" Height="18" Margin="2,8.991,0,0" TextWrapping="Wrap" Text="{lang:Tr 第二台板置料高度}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229.067" Grid.Row="2"/>
+                                                <TextBlock x:Name="lb_SecondPlatMaterialPlacementMZ" Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 第二台板置料高度}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="2" FontSize="12"/>
                                                 <TextBox x:Name="Tb_SecondPlatMaterialPlacementMZ" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,5.989,2,2.325" TextWrapping="Wrap" Text="103.005" Grid.Row="2" IsEnabled="{Binding global.IsOnLine }"/>
 
 
@@ -2082,7 +2045,7 @@
                                                 <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="115,0.002,1.7,-0.002" Grid.Row="9"/>
                                             </Grid>
                                         </Border>
-                                        <Label Content="{lang:Tr '移载Z轴(mm)'}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="29" Margin="3,0,0,0" VerticalAlignment="Top" Width="97" Background="Silver" Grid.Column="3"/>
+                                        <Label Content="{lang:Tr '移载Z轴(mm)'}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="22" Margin="10,-1,0,0" Padding="6,0" VerticalAlignment="Top" Width="Auto" Background="Silver" Grid.Column="3" Grid.ColumnSpan="3"/>
                                         <Border BorderBrush="White" BorderThickness="1" Margin="5,15,5,2" Grid.Row="2" Grid.RowSpan="2" Grid.ColumnSpan="3">
                                             <Grid Margin="0">
                                                 <Grid.ColumnDefinitions>
@@ -2099,20 +2062,20 @@
                                                 </Grid.RowDefinitions>
 
 
-                                                <TextBlock Height="18" Margin="2,9,0,0" TextWrapping="Wrap" Text="{lang:Tr 第一台板取料位置}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229" Grid.Row="0" Grid.ColumnSpan="2"/>
+                                                <TextBlock Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 第一台板取料位置}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="0" Grid.ColumnSpan="2" FontSize="12"/>
                                                 <TextBox x:Name="Tb_FirstPlatGetMaterialMX" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,8,2,0.312" TextWrapping="Wrap" Text="103.005" Grid.Row="0" Grid.ColumnSpan="2" IsEnabled="{Binding global.IsOnLine }"/>
 
-                                                <TextBlock x:Name="lb_SecondPlatGetMaterialMX" Height="18" Margin="2,9,0,0" TextWrapping="Wrap" Text="{lang:Tr 第二台板取料位置}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229" Grid.Row="1" Grid.ColumnSpan="2"/>
+                                                <TextBlock x:Name="lb_SecondPlatGetMaterialMX" Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 第二台板取料位置}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="1" Grid.ColumnSpan="2" FontSize="12"/>
                                                 <TextBox x:Name="Tb_SecondPlatGetMaterialMX" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,8,2,0.312" TextWrapping="Wrap" Text="103.005" Grid.Row="1" Grid.ColumnSpan="2" IsEnabled="{Binding global.IsOnLine }"/>
-                                                <TextBlock x:Name="lb_SecondPlatWasteMaterialMX" Height="18" Margin="2,9,0,0" TextWrapping="Wrap" Text="{lang:Tr 第一台板废料区}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229" Grid.Row="2" Grid.ColumnSpan="2"/>
+                                                <TextBlock x:Name="lb_SecondPlatWasteMaterialMX" Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 第一台板废料区}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="2" Grid.ColumnSpan="2" FontSize="12"/>
                                                 <TextBox x:Name="Tb_FirstPlatWasteMaterialMX" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,8,2,0.312" TextWrapping="Wrap" Text="103.005" Grid.Row="2" Grid.ColumnSpan="2" IsEnabled="{Binding global.IsOnLine }"/>
                                                 <TextBox x:Name="Tb_Curpos_MX2" IsReadOnly="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="8,0,9,0" Grid.Row="4" TextWrapping="Wrap" Text="150.003" FontSize="18" Background="Black" Foreground="#FF08F91E" Grid.Column="2"/>
                                                 <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="43,0,2,0" Grid.Row="4" Grid.Column="0"/>
-                                                <TextBlock Height="18" Margin="2,9,0,0" TextWrapping="Wrap" Text="{lang:Tr 出料区位置}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229" Grid.Row="3" Grid.ColumnSpan="2"/>
+                                                <TextBlock Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 出料区位置}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="3" Grid.ColumnSpan="2" FontSize="12"/>
                                                 <TextBox x:Name="Tb_OutputMaterialMX" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,8,2,0.312" TextWrapping="Wrap" Text="103.005" Grid.Row="3" Grid.ColumnSpan="2" IsEnabled="{Binding global.IsOnLine }"/>
                                             </Grid>
                                         </Border>
-                                        <Label Content="{lang:Tr '移栽X2轴(mm)'}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="29" Margin="7,-1,0,0" VerticalAlignment="Top" Width="97" Background="Silver" Grid.Row="2" Grid.RowSpan="2"/>
+                                        <Label Content="{lang:Tr '移栽X2轴(mm)'}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="22" Margin="10,-1,0,0" Padding="6,0" VerticalAlignment="Top" Width="Auto" Background="Silver" Grid.ColumnSpan="3" Grid.Row="2"/>
                                         <Border BorderBrush="White" BorderThickness="1" Margin="5,15,5,5" Grid.Column="3" Grid.RowSpan="2" Grid.ColumnSpan="3" Grid.Row="2">
                                             <Grid Margin="0">
                                                 <Grid.ColumnDefinitions>
@@ -2130,20 +2093,20 @@
 
 
 
-                                                <TextBlock x:Name="block_FirstPlatMaterialPlacementMZ" Height="18" Margin="2,8.841,0,0" TextWrapping="Wrap" Text="{lang:Tr 第一台板取料高度}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229.067" Grid.Row="0"/>
+                                                <TextBlock x:Name="block_FirstPlatMaterialPlacementMZ" Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 第一台板取料高度}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="0" FontSize="12"/>
                                                 <TextBox x:Name="Tb_FirstPlatGetMaterialMZ" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,5.839,2,2.475" TextWrapping="Wrap" Text="103.005" Grid.Row="0" IsEnabled="{Binding global.IsOnLine }"/>
 
-                                                <TextBlock x:Name="lb_SecondPlatGetMaterialMZ" Height="18" Margin="2,8.141,0,0" TextWrapping="Wrap" Text="{lang:Tr 第二台板取料高度}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229.067" Grid.Row="1"/>
+                                                <TextBlock x:Name="lb_SecondPlatGetMaterialMZ" Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 第二台板取料高度}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="1" FontSize="12"/>
                                                 <TextBox x:Name="Tb_SecondPlatGetMaterialMZ" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,5.139,2,3.174" TextWrapping="Wrap" Text="103.005" Grid.Row="1" IsEnabled="{Binding global.IsOnLine }"/>
-                                                <TextBlock Height="18" Margin="2,8.292,0,0" TextWrapping="Wrap" Text="{lang:Tr 废料区放料高度}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229.067" Grid.Row="2"/>
+                                                <TextBlock Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 废料区放料高度}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="2" FontSize="12"/>
                                                 <TextBox x:Name="Tb_PlatWasteMaterialMZ" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,5.29,2,3.024" TextWrapping="Wrap" Text="103.005" Grid.Row="2" IsEnabled="{Binding global.IsOnLine }"/>
-                                                <TextBlock Height="18" Margin="2,7.442,0,0" TextWrapping="Wrap" Text="{lang:Tr 出料区置料高度}" VerticalAlignment="Top" Foreground="Black" HorizontalAlignment="Left" Width="229.067" Grid.Row="3"/>
+                                                <TextBlock Height="Auto" Margin="4,0,4,0" TextWrapping="Wrap" Text="{lang:Tr 出料区置料高度}" VerticalAlignment="Center" Foreground="Black"  Grid.Row="3" FontSize="12"/>
                                                 <TextBox x:Name="Tb_OutputMaterialMZ" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="0,4.44,2,3.874" TextWrapping="Wrap" Text="103.005" Grid.Row="3" IsEnabled="{Binding global.IsOnLine }"/>
                                                 <TextBox x:Name="Tb_Curpos_MZ2" IsReadOnly="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="8,0.134,8.168,-0.002" Grid.Row="4" TextWrapping="Wrap" Text="150.003" FontSize="18" Background="Black" Foreground="#FF08F91E" Grid.Column="1"/>
                                                 <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="115,0.002,1.7,-0.002" Grid.Row="4"/>
                                             </Grid>
                                         </Border>
-                                        <Label Content="{lang:Tr '移栽Z2轴(mm)'}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="29" Margin="7,-1,0,0" VerticalAlignment="Top" Width="97" Background="Silver" Grid.Column="3" Grid.Row="2" Grid.RowSpan="2"/>
+                                        <Label Content="{lang:Tr '移栽Z2轴(mm)'}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="22" Margin="10,-1,0,0" Padding="6,0" VerticalAlignment="Top" Width="Auto" Background="Silver" Grid.ColumnSpan="3" Grid.Column="3" Grid.Row="2"/>
 
                                     </Grid>
                                 </TabItem>
@@ -2172,29 +2135,29 @@
                                             <RowDefinition Height="1*" />
                                             <RowDefinition Height="1*" />
                                         </Grid.RowDefinitions>
-                                        <Label x:Name="lb_FirstPlatMaterialPlacementY" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第一台板置料位置}" Margin="0"/>
+                                        <Label x:Name="lb_FirstPlatMaterialPlacementY" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第一台板置料位置}" Margin="0" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                         <TextBox x:Name="Tb_Curpos_Y1" IsReadOnly="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="10,0" Grid.Row="2" TextWrapping="Wrap" Text="150.003" FontSize="18" Background="Black" Foreground="#FF08F91E" Grid.Column="1"/>
-                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="0,0.472,0,-0.47" Grid.Row="2"/>
+                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="0,0.472,0,-0.47" Grid.Row="2" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                         <TextBox x:Name="Tb_Curpos_Y2" IsReadOnly="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="10,0" Grid.Row="2" TextWrapping="Wrap" Text="150.003" FontSize="18" Background="Black" Foreground="#FF08F91E" Grid.Column="5"/>
-                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="0,0.472,0,-0.47" Grid.Row="2" Grid.Column="4"/>
+                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="0,0.472,0,-0.47" Grid.Row="2" Grid.Column="4" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
 
 
 
 
                                         <TextBox x:Name="Tb_FirstPlatMaterialPlacementY" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="21,2,20,0" TextWrapping="Wrap" Text="103.005" />
-                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第一台板取料位置}" Margin="0" Grid.Row="1"/>
+                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第一台板取料位置}" Margin="0" Grid.Row="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                         <TextBox x:Name="Tb_FirstPlatGetMaterialY" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="1" Margin="21,1.188,19.833,2.811" TextWrapping="Wrap" Text="103.005" Grid.Row="1"/>
 
-                                        <Label x:Name="lb_SecondPlatMaterialPlacementY" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第二台板置料位置}" Margin="0,-1.91,0.167,1.91" Grid.Column="2"/>
-                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="0,0.472,0,-0.47" Grid.Column="2" Grid.Row="2" Visibility="Hidden"/>
-                                        <Label x:Name="lb_SecondPlatGetMaterialY" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第二台板取料位置}" Margin="0,0,0.167,0" Grid.Column="2" Grid.Row="1"/>
+                                        <Label x:Name="lb_SecondPlatMaterialPlacementY" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第二台板置料位置}" Margin="0,-1.91,0.167,1.91" Grid.Column="2" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="0,0.472,0,-0.47" Grid.Column="2" Grid.Row="2" Visibility="Hidden" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                        <Label x:Name="lb_SecondPlatGetMaterialY" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第二台板取料位置}" Margin="0,0,0.167,0" Grid.Column="2" Grid.Row="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                         <TextBox IsReadOnly="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="10.833,0,9.167,0" Grid.Row="2" TextWrapping="Wrap" Text="0.000" FontSize="18" Background="Black" Foreground="#FF08F91E" Grid.Column="3" Visibility="Hidden"/>
                                         <TextBox x:Name="Tb_SecondPlatMaterialPlacementY" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="3" Margin="20.833,2,20,2" TextWrapping="Wrap" Text="103.005"/>
                                         <TextBox x:Name="Tb_SecondPlatGetMaterialY" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="3" Margin="20.833,1.188,20,2.811" TextWrapping="Wrap" Text="103.005" Grid.Row="1"/>
 
-                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第一台板废料位置}" Margin="0,-1.91,0.167,1.91" Grid.Column="4"/>
-                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="0,0.472,0,-0.47" Grid.Column="4" Grid.Row="2" Visibility="Hidden"/>
-                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第二台板废料位置}" Margin="0,0,0.167,0" Grid.Column="4" Grid.Row="1"/>
+                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第一台板废料位置}" Margin="0,-1.91,0.167,1.91" Grid.Column="4" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 现在位置}" Margin="0,0.472,0,-0.47" Grid.Column="4" Grid.Row="2" Visibility="Hidden" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{lang:Tr 第二台板废料位置}" Margin="0,0,0.167,0" Grid.Column="4" Grid.Row="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                         <TextBox IsReadOnly="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="10.833,0,9.167,0" Grid.Row="2" TextWrapping="Wrap" Text="0.000" FontSize="18" Background="Black" Foreground="#FF08F91E" Grid.Column="5" Visibility="Hidden"/>
                                         <TextBox x:Name="Tb_FirstPlatWasteMaterial" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="5" Margin="20.833,2,20,2" TextWrapping="Wrap" Text="103.005"/>
                                         <TextBox x:Name="Tb_SecondPlatWasteMaterial" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="5" Margin="20.833,1.188,20,2.811" TextWrapping="Wrap" Text="103.005" Grid.Row="1"/>
@@ -2245,7 +2208,7 @@
                                         <RowDefinition Height="1*" />
                                         <RowDefinition Height="1*" />
                                     </Grid.RowDefinitions>
-                                    <Label Content="{lang:Tr 台板出料/入料}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center"/>
+                                    <Label Content="{lang:Tr 台板出料/入料}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="4,0" Padding="2,0" ContentTemplate="{StaticResource CompactCaption}"/>
                                     <Button x:Name="Btn_LeftPlaten" Content="{lang:Tr 左压板}" Margin="5" Grid.Row="1" Style="{DynamicResource ButtonStyle4}" Background="Yellow" Click="Btn_LeftPlaten_Click" Tag="1" IsEnabled="{Binding global.systemParameter.CoverPlate }"/>
                                     <Button x:Name="Btn_RightPlaten" Content="{lang:Tr 右压板}" Margin="5" Grid.Row="1" Style="{DynamicResource ButtonStyle5}" Background="Yellow" Grid.Column="1" Click="Btn_RightPlaten_Click" Tag="1" Visibility="Visible" IsEnabled="{Binding global.systemParameter.CoverPlate }"/>
                                     <Button x:Name="Btn_PcbInUp" Content="{lang:Tr 入料上升}" Margin="5" Grid.Row="1" Style="{DynamicResource ButtonStyle6}" Background="Yellow" Grid.Column="1" Click="Btn_PcbInUp_Click"  Tag="1" Visibility="Hidden"/>
@@ -2284,18 +2247,18 @@
                                     <ColumnDefinition Width="2*" />
                                     <ColumnDefinition Width="2*" />
                                 </Grid.ColumnDefinitions>
-                                <Label Content="{lang:Tr 真空吸附}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,-4"/>
-                                <Label Content="{lang:Tr 区域}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,-4" Grid.Row="1"/>
-                                <Label Content="{lang:Tr '1 入料真空吸附'}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,-4" Grid.Row="2"/>
-                                <Label Content="{lang:Tr '2 置料检知'}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,-4" Grid.Row="3"/>
-                                <Label Content="{lang:Tr '3 出料真空吸附(废料)'}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,-4,-20,-4" Grid.Row="4"/>
-                                <Label Content="4" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,-4" Grid.Row="5"/>
-                                <Label Content="{lang:Tr '5 出料真空吸附(良品)'}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,-4,-20,-4" Grid.Row="6"/>
+                                <Label Content="{lang:Tr 真空吸附}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="3" Margin="2,0,4,0" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="{lang:Tr 区域}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="3" Margin="2,0,4,0" Grid.Row="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="{lang:Tr '1 入料真空吸附'}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="3" Margin="2,0,4,0" Grid.Row="2" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="{lang:Tr '2 置料检知'}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="3" Margin="2,0,4,0" Grid.Row="3" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="{lang:Tr '3 出料真空吸附(废料)'}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="3" Margin="2,0,4,0" Grid.Row="4" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="4" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="3" Margin="2,0,4,0" Padding="2,0" Grid.Row="5" ContentTemplate="{StaticResource CompactCaption}"/>
+                                <Label Content="{lang:Tr '5 出料真空吸附(良品)'}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="3" Margin="2,0,4,0" Grid.Row="6" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <Button x:Name="Btn_WasteMaterialVacuumAdsorption" Content="{lang:Tr 废料吸附}" Margin="10,1" Grid.Row="8" Style="{DynamicResource ButtonStyle21}" Background="#FF787878" Grid.Column="2" Grid.ColumnSpan="2" Click="Btn_WasteMaterialVacuumAdsorption_Click" IsEnabled="{Binding global.IsOnLine }" Visibility="Hidden"/>
                                 <Button Content="{lang:Tr 出料吸附测试}" Margin="10,1" Grid.Row="9" Style="{DynamicResource ButtonStyle23}" Background="#FF787878" Grid.Column="2" Grid.ColumnSpan="2" Click="Button_Click" IsEnabled="{Binding global.IsOnLine }" Visibility="Hidden"/>
                                 <Button x:Name="Btn_OutputMaterialVacuumAdsorption" Content="{lang:Tr 基板吸附}" Margin="5,1" Grid.Row="8" Style="{DynamicResource ButtonStyle21}" Background="#FF787878" Grid.ColumnSpan="2" Click="Btn_OutputMaterialVacuumAdsorption_Click" IsEnabled="{Binding global.IsOnLine }"/>
-                                <Label Content="{lang:Tr 检知}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="2.2,-4,0,-4" Grid.Column="3" Grid.Row="1"/>
-                                <Label Content="6" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Grid.Row="7" Margin="0,-4"/>
+                                <Label Content="{lang:Tr 检知}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="2,0" Grid.Column="3" Grid.Row="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="6" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="3" Grid.Row="7" Margin="2,0,4,0" Padding="2,0" ContentTemplate="{StaticResource CompactCaption}"/>
                                 <Border x:Name="Bd_FeedVacuumStatus" BorderBrush="Black" BorderThickness="2" Margin="10,3,26.6,3.133" Grid.Row="2" Background="#FF787878" Grid.Column="3"/>
                                 <Border x:Name="Bd_MaterialPlacementVacuumStatus" BorderBrush="Black" BorderThickness="2" Margin="10,3.867,26.6,2.265" Grid.Row="3" Background="#FF787878" Grid.Column="3"/>
                                 <Border x:Name="Bd_WasteMaterialVacuumStatus" BorderBrush="Black" BorderThickness="2" Margin="10,3.735,26.6,2.397" Grid.Row="4" Background="#FF787878" Grid.Column="3"/>
@@ -2333,7 +2296,7 @@
                             <Button x:Name="Btn_SecondPlatGetMaterial" Content="{lang:Tr 第二台板取料}" Margin="5" Grid.Row="4" Style="{DynamicResource ButtonStyle10}" Background="#FF787878" Grid.Column="5" Click="Btn_SecondPlatGetMaterial_Click" IsEnabled="{Binding global.IsOnLine }"/>
                             <Button x:Name="Btn_SecondPlatWasteMaterial" Content="{lang:Tr 第二台板废料区}" Margin="5" Grid.Row="4" Style="{DynamicResource ButtonStyle10}" Background="#FF787878" Grid.Column="6" Click="Btn_SecondPlatWasteMaterial_Click" IsEnabled="{Binding global.IsOnLine }" Visibility="Hidden"/>
                             <Button x:Name="Btn_OutputMaterial" Content="{lang:Tr 出料区位置}" Margin="5" Grid.Row="4" Style="{DynamicResource ButtonStyle10}" Background="#FF787878" Grid.Column="7" Click="Btn_OutputMaterial_Click" IsEnabled="{Binding global.IsOnLine }"/>
-                            <Label Content="{lang:Tr 移载位置设定}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,4.5,9.943"/>
+                            <Label Content="{lang:Tr 移载位置设定}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="4,0" Padding="2,0" ContentTemplate="{StaticResource CompactCaption}"/>
                             <Grid Grid.ColumnSpan="3" Grid.Column="1" Margin="55.3,5,10,5" Grid.RowSpan="4">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="4*" />
@@ -2348,9 +2311,9 @@
                                     <RowDefinition Height="1*" />
                                 </Grid.RowDefinitions>
                                 <Button x:Name="Btn_AxisSet" Content="{lang:Tr 轴点位设定}" Margin="5" Grid.Row="1" Style="{DynamicResource ButtonStyle11}" Background="#FF787878" Grid.RowSpan="2" Click="Btn_AxisSet_Click" IsEnabled="{Binding global.IsOnLine }"/>
-                                <TextBlock HorizontalAlignment="Left" Height="18" Margin="6.335,14.002,0,0" TextWrapping="Wrap" Text="{lang:Tr 轴距离移动}" VerticalAlignment="Top" Width="75" Foreground="Black"/>
-                                <TextBlock HorizontalAlignment="Left" Height="18" Margin="0.435,15.002,0,0" TextWrapping="Wrap" Text="mm" VerticalAlignment="Top" Width="30" Foreground="Black" Grid.Column="1"/>
-                                <ComboBox x:Name="Cb_Step" VirtualizingPanel.IsVirtualizing="True" Style="{StaticResource ComboBoxStyle}" HorizontalAlignment="Left" Height="20" Margin="86.335,14.002,0,0" VerticalAlignment="Top" Width="67" SelectedIndex="0"  >
+                                <DockPanel Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" Margin="4,0,6,0" LastChildFill="True">
+                                    <TextBlock DockPanel.Dock="Right" Text="mm" VerticalAlignment="Center" Margin="4,0,0,0" Foreground="Black"/>
+                                    <ComboBox x:Name="Cb_Step" DockPanel.Dock="Right" VirtualizingPanel.IsVirtualizing="True" Style="{StaticResource ComboBoxStyle}" Height="22" Width="62" Margin="4,0,0,0" VerticalAlignment="Center" SelectedIndex="0">
                                     <ComboBoxItem Content="0.01"/>
                                     <ComboBoxItem Content="0.02"/>
                                     <ComboBoxItem Content="0.05"/>
@@ -2366,6 +2329,10 @@
                                     <ComboBoxItem Content="100"/>
                                     <ComboBoxItem Content="200"/>
                                 </ComboBox>
+                                    <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="{lang:Tr 轴距离移动}" Foreground="Black" VerticalAlignment="Center"/>
+                                    </Viewbox>
+                                </DockPanel>
                                 <Button x:Name="Btn_YForward" Content="Y+" Margin="4,-1,4,1" Style="{DynamicResource ButtonStyle12}" Background="#FF787878" Grid.ColumnSpan="2" Grid.Column="2" Click="Btn_YForward_Click"/>
                                 <Button x:Name="Btn_YNegative" Content="Y-" Margin="4,0.961,4,-0.961" Style="{DynamicResource ButtonStyle13}" Background="#FF787878" Grid.ColumnSpan="2" Grid.Column="2" Grid.Row="2" Click="Btn_YNegative_Click"/>
                                 <Button x:Name="Btn_MXNegative"  Content="X-" Margin="6.725,0,1.275,0" Style="{DynamicResource ButtonStyle14}" Background="#FF787878" Grid.ColumnSpan="2" Grid.Column="1" Grid.Row="1" Click="Btn_MXNegative_Click"/>
@@ -2386,9 +2353,9 @@
                                     <RowDefinition Height="1*" />
                                 </Grid.RowDefinitions>
                                 <Button x:Name="Btn_AxisZSet" Content="{lang:Tr Z轴点位设定}" Margin="4.435,10,5.565,10" Grid.Row="1" Style="{DynamicResource ButtonStyle16}" Background="#FF787878" Grid.RowSpan="3" Click="Btn_AxisZSet_Click" IsEnabled="{Binding global.IsOnLine }"/>
-                                <TextBlock HorizontalAlignment="Left" Height="18" Margin="6.335,14.002,0,0" TextWrapping="Wrap" Text="{lang:Tr Z轴距离移动}" VerticalAlignment="Top" Width="80" Foreground="Black"/>
-                                <TextBlock HorizontalAlignment="Left" Height="18" Margin="0.435,15.002,0,0" TextWrapping="Wrap" Text="mm" VerticalAlignment="Top" Width="30" Foreground="Black" Grid.Column="1"/>
-                                <ComboBox x:Name="Cb_StepZ" Style="{StaticResource ComboBoxStyle}" HorizontalAlignment="Left" Height="20" Margin="86.335,14.002,0,0" VerticalAlignment="Top" Width="67" SelectedIndex="0">
+                                <DockPanel Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" Margin="4,0,4,0" LastChildFill="True">
+                                    <TextBlock DockPanel.Dock="Right" Text="mm" VerticalAlignment="Center" Margin="4,0,0,0" Foreground="Black"/>
+                                    <ComboBox x:Name="Cb_StepZ" DockPanel.Dock="Right" Style="{StaticResource ComboBoxStyle}" Height="22" Width="62" Margin="4,0,0,0" VerticalAlignment="Center" SelectedIndex="0">
                                     <ComboBoxItem Content="0.01"/>
                                     <ComboBoxItem Content="0.02"/>
                                     <ComboBoxItem Content="0.05"/>
@@ -2404,6 +2371,10 @@
                                     <ComboBoxItem Content="100"/>
                                     <ComboBoxItem Content="200"/>
                                 </ComboBox>
+                                    <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="{lang:Tr Z轴距离移动}" Foreground="Black" VerticalAlignment="Center"/>
+                                    </Viewbox>
+                                </DockPanel>
                                 <Button x:Name="Btn_MZNegative" Content="{lang:Tr Z上}" Margin="4,10" Style="{DynamicResource ButtonStyle18}" Background="#FF787878" Grid.ColumnSpan="2" Grid.Column="2" Grid.RowSpan="2" Click="Btn_MZNegative_Click"/>
                                 <Button x:Name="Btn_MZForward" Content="{lang:Tr Z下}" Margin="4,10" Style="{DynamicResource ButtonStyle19}" Background="#FF787878" Grid.ColumnSpan="2" Grid.Column="2" Grid.Row="2" Grid.RowSpan="2" Click="Btn_MZForward_Click"/>
                             </Grid>
@@ -2427,7 +2398,7 @@
                                     <ColumnDefinition Width="1*" />
                                     <ColumnDefinition Width="1*" />
                                 </Grid.ColumnDefinitions>
-                                <Label Content="{lang:Tr Z轴控制}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,-4,57.2,0.522"/>
+                                <Label Content="{lang:Tr Z轴控制}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="4,0" Padding="2,0" ContentTemplate="{StaticResource CompactCaption}"/>
                                 <Button x:Name="Btn_UpMZ" Content="{lang:Tr Z轴上升}" Margin="6,0.282,4,1.022" Grid.Row="1" Style="{DynamicResource ButtonStyle6}" Background="#FF787878" Click="Btn_UpMZ_Click"/>
                                 <Button x:Name="Btn_DownMZ" Content="{lang:Tr Z轴下降}" Margin="3,1.303,7,0" Grid.Row="1" Style="{DynamicResource ButtonStyle7}" Background="#FF787878" Grid.Column="1" Click="Btn_DownMZ_Click"/>
                             </Grid>
@@ -2457,41 +2428,41 @@
                                     <ColumnDefinition Width="2.2*" />
                                     <ColumnDefinition Width="2*" />
                                 </Grid.ColumnDefinitions>
-                                <Label Content="{lang:Tr 输送板}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,-1,0,0"/>
-                                <Label Content="{lang:Tr 输板速度}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="1"/>
-                                <Label Content="mm/sec" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="1" Grid.Column="3" FontSize="14"/>
+                                <Label Content="{lang:Tr 输送板}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,-1,0,0" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="{lang:Tr 输板速度}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="mm/sec" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="1" Grid.Column="3" FontSize="14" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <TextBox x:Name="Tb_PcbSpeed" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="2" Margin="0" Grid.Row="1" TextWrapping="Wrap" Text="200" IsEnabled="{Binding global.IsOnLine }"/>
-                                <Label Content="{lang:Tr 定点慢行速度}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="2"/>
-                                <Label Content="mm/sec" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="2" Grid.Column="3" FontSize="14"/>
+                                <Label Content="{lang:Tr 定点慢行速度}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="2" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="mm/sec" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="2" Grid.Column="3" FontSize="14" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <TextBox x:Name="Tb_SlowSpeed" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="2" Margin="0" Grid.Row="2" TextWrapping="Wrap" Text="100" IsEnabled="{Binding global.IsOnLine }"/>
-                                <Label Content="{lang:Tr 减速时间}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="3"/>
-                                <Label Content="ms" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="3" Grid.Column="3" FontSize="14"/>
+                                <Label Content="{lang:Tr 减速时间}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="3" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="ms" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="3" Grid.Column="3" FontSize="14" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <TextBox x:Name="Tb_DecTime" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="2" Margin="0" Grid.Row="3" TextWrapping="Wrap" Text="2" IsEnabled="{Binding global.IsOnLine }"/>
-                                <Label Content="{lang:Tr 慢行时间}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="4"/>
-                                <Label Content="ms" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="4" Grid.Column="3" FontSize="14"/>
+                                <Label Content="{lang:Tr 慢行时间}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="4" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="ms" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="4" Grid.Column="3" FontSize="14" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <TextBox x:Name="Tb_SlowTime"  HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="2" Margin="0" Grid.Row="4" TextWrapping="Wrap" Text="2" IsEnabled="{Binding global.IsOnLine }"/>
-                                <Label Content="{lang:Tr 基板板宽}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="5"/>
-                                <Label Content="mm" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="5" Grid.Column="3" FontSize="14"/>
+                                <Label Content="{lang:Tr 基板板宽}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="5" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="mm" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="5" Grid.Column="3" FontSize="14" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <TextBox x:Name="Tb_PCBWidth" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="2" Margin="0" Grid.Row="5" TextWrapping="Wrap" Text="100.000" IsEnabled="{Binding global.IsOnLine }"/>
-                                <Label Content="{lang:Tr 靠板距离}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="6"/>
-                                <Label Content="mm" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="6" Grid.Column="3" FontSize="14"/>
+                                <Label Content="{lang:Tr 靠板距离}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="6" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
+                                <Label Content="mm" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="6" Grid.Column="3" FontSize="14" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <TextBox x:Name="Tb_LeanAgainstDst" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="2" Margin="0" Grid.Row="6" TextWrapping="Wrap" Text="1.000" IsEnabled="{Binding global.IsOnLine }"/>
                                 <Border x:Name="Bd_FeedInStatus"  BorderBrush="Black" BorderThickness="2" Margin="1,4.19,4.8,7.811" Grid.Row="8" Background="#FF787878"/>
-                                <Label Content="{lang:Tr 输送入料检知}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,0" Grid.Row="8" Grid.Column="1"/>
+                                <Label Content="{lang:Tr 输送入料检知}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,0" Grid.Row="8" Grid.Column="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <Border x:Name="Bd_FeedStopStatus" BorderBrush="Black" BorderThickness="2" Margin="1,4.189,4.8,7.811" Grid.Row="9" Background="#FF787878"/>
-                                <Label Content="{lang:Tr 输送停止检知}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.Row="9" Margin="0,0,0,0" Grid.Column="1"/>
+                                <Label Content="{lang:Tr 输送停止检知}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.Row="9" Margin="0,0,0,0" Grid.Column="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <Border x:Name="Bd_OutputMaterialOutStatus" BorderBrush="Black" BorderThickness="2" Margin="1,4.189,4.8,7.811" Grid.Row="10" Background="#FF787878"/>
-                                <Label Content="{lang:Tr 输送出料检知}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,0" Grid.Row="10" Grid.Column="1"/>
+                                <Label Content="{lang:Tr 输送出料检知}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,0" Grid.Row="10" Grid.Column="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <Border x:Name="Bd_OutputMaterialStopStatus" BorderBrush="Black" BorderThickness="2" Margin="1,4.189,4.8,7.811" Grid.Row="11" Background="#FF787878"/>
-                                <Label Content="{lang:Tr 输送停止检知}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.Row="11" Margin="0,0,0,0" Grid.Column="1"/>
+                                <Label Content="{lang:Tr 输送停止检知}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.Row="11" Margin="0,0,0,0" Grid.Column="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <Border x:Name="Bd_FeedInStatus1" BorderBrush="Black" BorderThickness="2" Margin="1,4.189,4.8,7.811" Grid.Row="12" Background="#FF787878"/>
-                                <Label Content="输送入料检知2" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.Row="12" Margin="0,0,0,0" Grid.Column="1"/>
+                                <Label Content="{lang:Tr 输送入料检知2}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.Row="12" Margin="0,0,0,0" Grid.Column="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <Border x:Name="Bd_FeedStopStatus2" BorderBrush="Black" BorderThickness="2" Margin="1,4.189,4.8,7.811" Grid.Row="13" Background="#FF787878"/>
-                                <Label Content="输送出料检知2" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.Row="13" Margin="0,0,0,0" Grid.Column="1"/>
+                                <Label Content="{lang:Tr 输送出料检知2}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.Row="13" Margin="0,0,0,0" Grid.Column="1" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
 
-                                <Label x:Name="Lb_OutPCBWidth" Content="{lang:Tr 出板板宽}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="7"/>
+                                <Label x:Name="Lb_OutPCBWidth" Content="{lang:Tr 出板板宽}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0" Grid.Row="7" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
                                 <TextBox x:Name="Tb_OutPCBWidth" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Column="2" Margin="0" Grid.Row="7" TextWrapping="Wrap" Text="100.000" IsEnabled="{Binding global.IsOnLine }"/>
-                                <Label x:Name="Lb_OutPCBWidth_unit" Content="mm" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="7" Grid.Column="3" FontSize="14"/>
+                                <Label x:Name="Lb_OutPCBWidth_unit" Content="mm" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,-3,0" Grid.Row="7" Grid.Column="3" FontSize="14" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0"/>
 
                                
                                 <Grid Grid.Row="8" Grid.RowSpan="6" Grid.Column="2" Grid.ColumnSpan="2">
@@ -2532,8 +2503,8 @@
                                     <DataGridTextColumn Header="Mark1_Y" Binding="{Binding Mark1_Y}"/>
                                     <DataGridTextColumn Header="Mark2_X" Binding="{Binding Mark2_X}"/>
                                     <DataGridTextColumn Header="Mark2_Y" Binding="{Binding Mark2_Y}"/>
-                                    <DataGridTextColumn Header="X_Distance" Binding="{Binding X_Distance}"/>
-                                    <DataGridTextColumn Header="Y_Distance" Binding="{Binding Y_Distance}"/>
+                                    <DataGridTextColumn lang:Loc.Header="X距离" Binding="{Binding X_Distance}"/>
+                                    <DataGridTextColumn lang:Loc.Header="Y距离" Binding="{Binding Y_Distance}"/>
                                 </DataGrid.Columns>
                             </DataGrid>
 
@@ -2547,8 +2518,8 @@
                                     <DataGridTextColumn Header="Mark1_Y" Binding="{Binding Mark1_Y}"/>
                                     <DataGridTextColumn Header="Mark2_X" Binding="{Binding Mark2_X}"/>
                                     <DataGridTextColumn Header="Mark2_Y" Binding="{Binding Mark2_Y}"/>
-                                    <DataGridTextColumn Header="X_Distance" Binding="{Binding X_Distance}"/>
-                                    <DataGridTextColumn Header="Y_Distance" Binding="{Binding Y_Distance}"/>
+                                    <DataGridTextColumn lang:Loc.Header="X距离" Binding="{Binding X_Distance}"/>
+                                    <DataGridTextColumn lang:Loc.Header="Y距离" Binding="{Binding Y_Distance}"/>
                                 </DataGrid.Columns>
                             </DataGrid>
 
@@ -2793,7 +2764,7 @@
 
                 </Grid>
             </TabItem>
-            <TabItem x:Name="IOFarceSet" Header="IO Farce Set" FontSize="12" BorderBrush="#FF26C9EC" Background="{x:Null}" Foreground="White" Style="{DynamicResource TabItemStyle1}" Width="250" Margin="-2,-2,10,1">
+            <TabItem x:Name="IOFarceSet" Header="{lang:Tr IO强制设定}" FontSize="12" BorderBrush="#FF26C9EC" Background="{x:Null}" Foreground="White" Style="{DynamicResource TabItemStyle1}" Width="250" Margin="-2,-2,10,1">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition/>
@@ -2873,16 +2844,16 @@ Background="#FF787878" Click="bt_AllowOutDownstream2ManualSwitch_Click" />
                             <ColumnDefinition Width="1*" />
                             <ColumnDefinition Width="1*" />
                         </Grid.ColumnDefinitions>
-                        <Label Content="Col" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0"/>
+                        <Label Content="{lang:Tr 列}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0"/>
                         <TextBox x:Name="Txb_GetMaterialCopyCol" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="1" Grid.ColumnSpan="2"/>
-                        <Label Content="Row" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Column="3"/>
+                        <Label Content="{lang:Tr 行}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Column="3"/>
                         <TextBox x:Name="Txb_GetMaterialCopyRow" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="1" Grid.ColumnSpan="2" Grid.Column="3"/>
                         <Label Content="{lang:Tr 间距X}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Row="3"/>
                         <TextBox x:Name="Txb_GetMaterialCopySpaceX" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="4" Grid.ColumnSpan="2"/>
                         <Label Content="{lang:Tr 间距Y}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Column="3" Grid.Row="3"/>
                         <TextBox x:Name="Txb_GetMaterialCopySpaceY" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="4" Grid.ColumnSpan="2" Grid.Column="3"/>
-                        <Button x:Name="Btn_GetMaterialCopyConfirm" Content="Confirm" Margin="5,13" Style="{DynamicResource ButtonStyle31}" Background="#FF787878" Click="Btn_GetMaterialCopyConfirm_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="1"/>
-                        <Button x:Name="Btn_GetMaterialCancel" Content="Cancel" Margin="5,13" Style="{DynamicResource ButtonStyle32}" Background="#FF787878" Click="Btn_GetMaterialCancel_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="4"/>
+                        <Button x:Name="Btn_GetMaterialCopyConfirm" Content="{lang:Tr 确认}" Margin="5,13" Style="{DynamicResource ButtonStyle31}" Background="#FF787878" Click="Btn_GetMaterialCopyConfirm_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="1"/>
+                        <Button x:Name="Btn_GetMaterialCancel" Content="{lang:Tr 取消}" Margin="5,13" Style="{DynamicResource ButtonStyle32}" Background="#FF787878" Click="Btn_GetMaterialCancel_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="4"/>
                     </Grid>
                 </Border>
             </Grid>
@@ -2913,16 +2884,16 @@ Background="#FF787878" Click="bt_AllowOutDownstream2ManualSwitch_Click" />
                             <ColumnDefinition Width="1*" />
                             <ColumnDefinition Width="1*" />
                         </Grid.ColumnDefinitions>
-                        <Label Content="Col" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0"/>
+                        <Label Content="{lang:Tr 列}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0"/>
                         <TextBox HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="1" Grid.ColumnSpan="2"/>
-                        <Label Content="Row" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Column="3"/>
+                        <Label Content="{lang:Tr 行}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Column="3"/>
                         <TextBox HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="1" Grid.ColumnSpan="2" Grid.Column="3"/>
                         <Label Content="{lang:Tr 间距X}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Row="3"/>
                         <TextBox HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="4" Grid.ColumnSpan="2"/>
                         <Label Content="{lang:Tr 间距Y}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Column="3" Grid.Row="3"/>
                         <TextBox HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="4" Grid.ColumnSpan="2" Grid.Column="3"/>
-                        <Button x:Name="Btn_GetMaterialAdd_Copy6" Content="Confirm" Margin="5,13" Style="{DynamicResource ButtonStyle31}" Background="#FF787878" Click="Btn_GetMaterialAdd_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="1"/>
-                        <Button x:Name="Btn_GetMaterial2Cancel" Content="Cancel" Margin="5,13" Style="{DynamicResource ButtonStyle32}" Background="#FF787878" Click="Btn_GetMaterial2Cancel_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="4"/>
+                        <Button x:Name="Btn_GetMaterialAdd_Copy6" Content="{lang:Tr 确认}" Margin="5,13" Style="{DynamicResource ButtonStyle31}" Background="#FF787878" Click="Btn_GetMaterialAdd_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="1"/>
+                        <Button x:Name="Btn_GetMaterial2Cancel" Content="{lang:Tr 取消}" Margin="5,13" Style="{DynamicResource ButtonStyle32}" Background="#FF787878" Click="Btn_GetMaterial2Cancel_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="4"/>
                         <Border BorderBrush="White" BorderThickness="1" Grid.RowSpan="2" Grid.ColumnSpan="3" Grid.Row="6" Grid.Column="1">
                             <Grid Margin="0">
                                 <Grid.RowDefinitions>
@@ -2935,7 +2906,7 @@ Background="#FF787878" Click="bt_AllowOutDownstream2ManualSwitch_Click" />
                                 <RadioButton Content="R" HorizontalAlignment="Left" Height="15.289" Margin="26.75,9.711,0,0" Grid.Row="2" VerticalAlignment="Top" Width="87"/>
                             </Grid>
                         </Border>
-                        <Label Content="L or R" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="29.021" Margin="10,24.797,0,0" VerticalAlignment="Top" Width="52.25" Background="Silver" Grid.Row="5" Grid.Column="1" Grid.RowSpan="2"/>
+                        <Label Content="{lang:Tr 左或右}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="29.021" Margin="10,24.797,0,0" VerticalAlignment="Top" Width="52.25" Background="Silver" Grid.Row="5" Grid.Column="1" Grid.RowSpan="2"/>
                     </Grid>
                 </Border>
             </Grid>
@@ -2966,16 +2937,16 @@ Background="#FF787878" Click="bt_AllowOutDownstream2ManualSwitch_Click" />
                             <ColumnDefinition Width="1*" />
                             <ColumnDefinition Width="1*" />
                         </Grid.ColumnDefinitions>
-                        <Label Content="Col" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0"/>
+                        <Label Content="{lang:Tr 列}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0"/>
                         <TextBox x:Name="Txb_DischargeMaterialCol" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="1" Grid.ColumnSpan="2"/>
-                        <Label Content="Row" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Column="3"/>
+                        <Label Content="{lang:Tr 行}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Column="3"/>
                         <TextBox x:Name="Txb_DischargeMaterialRow" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="1" Grid.ColumnSpan="2" Grid.Column="3"/>
                         <Label Content="{lang:Tr 间距X}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Row="3"/>
                         <TextBox x:Name="Txb_DischargeMaterialSpaceX" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="4" Grid.ColumnSpan="2"/>
                         <Label Content="{lang:Tr 间距Y}" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="0,10,0,0" Grid.Column="3" Grid.Row="3"/>
                         <TextBox x:Name="Txb_DischargeMaterialSpaceY" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="5" TextWrapping="Wrap" Text="1" Grid.Row="4" Grid.ColumnSpan="2" Grid.Column="3"/>
-                        <Button x:Name="Btn_DischargeMaterialPopupConfirm" Content="Confirm" Margin="5,13" Style="{DynamicResource ButtonStyle31}" Background="#FF787878" Click="Btn_DischargeMaterialPopupConfirm_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="1"/>
-                        <Button x:Name="Btn_DischargeMaterialPopupCancel" Content="Cancel" Margin="5,13" Style="{DynamicResource ButtonStyle32}" Background="#FF787878" Click="Btn_DischargeMaterialPopupCancel_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="4"/>
+                        <Button x:Name="Btn_DischargeMaterialPopupConfirm" Content="{lang:Tr 确认}" Margin="5,13" Style="{DynamicResource ButtonStyle31}" Background="#FF787878" Click="Btn_DischargeMaterialPopupConfirm_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="1"/>
+                        <Button x:Name="Btn_DischargeMaterialPopupCancel" Content="{lang:Tr 取消}" Margin="5,13" Style="{DynamicResource ButtonStyle32}" Background="#FF787878" Click="Btn_DischargeMaterialPopupCancel_Click" Grid.ColumnSpan="2" Grid.Row="9" Grid.Column="4"/>
                         <Border Visibility="Hidden" BorderBrush="White" BorderThickness="1" Grid.RowSpan="2" Grid.ColumnSpan="3" Grid.Row="6" Grid.Column="1">
                             <Grid Margin="0">
                                 <Grid.RowDefinitions>
@@ -2988,7 +2959,7 @@ Background="#FF787878" Click="bt_AllowOutDownstream2ManualSwitch_Click" />
                                 <RadioButton Content="R" HorizontalAlignment="Left" Height="15.289" Margin="26.75,9.711,0,0" Grid.Row="2" VerticalAlignment="Top" Width="87"/>
                             </Grid>
                         </Border>
-                        <Label Visibility="Hidden" Content="L or R" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="29.021" Margin="10,24.797,0,0" VerticalAlignment="Top" Width="52.25" Background="Silver" Grid.Row="5" Grid.Column="1" Grid.RowSpan="2"/>
+                        <Label Visibility="Hidden" Content="{lang:Tr 左或右}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" HorizontalAlignment="Left" Height="29.021" Margin="10,24.797,0,0" VerticalAlignment="Top" Width="52.25" Background="Silver" Grid.Row="5" Grid.Column="1" Grid.RowSpan="2"/>
                     </Grid>
                 </Border>
             </Grid>
@@ -3015,8 +2986,8 @@ Background="#FF787878" Click="bt_AllowOutDownstream2ManualSwitch_Click" />
                             <ColumnDefinition Width="3*" />
                             <ColumnDefinition Width="1*" />
                         </Grid.ColumnDefinitions>
-                        <Button x:Name="Btn_GetMaterialAdd_Copy9" Content="OK" Margin="8,10" Style="{DynamicResource ButtonStyle31}" Background="#FF787878" Click="Btn_VacuumChange_Click" Grid.Row="9" Grid.Column="1"/>
-                        <Button x:Name="Btn_GetMaterialAdd_Copy10" Content="Cancel" Margin="8,10" Style="{DynamicResource ButtonStyle33}" Background="#FF787878" Click="Btn_VacuumCancel_Click" Grid.Row="9" Grid.Column="2"/>
+                        <Button x:Name="Btn_GetMaterialAdd_Copy9" Content="{lang:Tr 确定}" Margin="8,10" Style="{DynamicResource ButtonStyle31}" Background="#FF787878" Click="Btn_VacuumChange_Click" Grid.Row="9" Grid.Column="1"/>
+                        <Button x:Name="Btn_GetMaterialAdd_Copy10" Content="{lang:Tr 取消}" Margin="8,10" Style="{DynamicResource ButtonStyle33}" Background="#FF787878" Click="Btn_VacuumCancel_Click" Grid.Row="9" Grid.Column="2"/>
                         <Border BorderBrush="White" BorderThickness="1" Grid.ColumnSpan="4" Margin="5,10,5,0" Grid.RowSpan="2">
                             <Grid Margin="0">
                                 <Grid.ColumnDefinitions>
@@ -3073,7 +3044,7 @@ Background="#FF787878" Click="bt_AllowOutDownstream2ManualSwitch_Click" />
                     <Grid Margin="0">
                         <Border BorderBrush="White" BorderThickness="1" Height="64" Margin="4,9,4,0" VerticalAlignment="Top">
                             <Grid Margin="0">
-                                <TextBlock HorizontalAlignment="Left" Height="17" Margin="5,22,0,0" TextWrapping="Wrap" Text="No." VerticalAlignment="Top" Width="55"/>
+                                <TextBlock HorizontalAlignment="Left" Height="17" Margin="5,22,0,0" TextWrapping="Wrap" Text="{lang:Tr 序号}" VerticalAlignment="Top" Width="55"/>
                                 <TextBox x:Name="Tb_BatchDelStart" HorizontalAlignment="Left" Height="19" Margin="63,20,0,0" TextWrapping="Wrap" Text="1" VerticalAlignment="Top" Width="36" PreviewTextInput="Tb_Start_PreviewTextInput"/>
                                 <TextBlock HorizontalAlignment="Left" Height="17" Margin="102,22,0,0" TextWrapping="Wrap" Text="~" VerticalAlignment="Top" Width="13"/>
                                 <TextBox x:Name="Tb_BatchDelEnd" HorizontalAlignment="Left" Height="19" Margin="115,21,0,0" TextWrapping="Wrap" Text="1" VerticalAlignment="Top" Width="36" PreviewTextInput="Tb_End_PreviewTextInput"/>
@@ -3105,8 +3076,8 @@ Background="#FF787878" Click="bt_AllowOutDownstream2ManualSwitch_Click" />
                                 <ColumnDefinition Width="3*" />
                                 <ColumnDefinition Width="3*" />
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="Btn_CoordChangeOk" Content="OK" Margin="8,10" Style="{DynamicResource ButtonStyle31}" Background="#FF787878" Click="Btn_CoordChangeOk_Click" Grid.Column="0"/>
-                            <Button x:Name="Btn_CoordChangeCancel" Content="Cancel" Margin="8,10" Style="{DynamicResource ButtonStyle33}" Background="#FF787878" Click="Btn_CoordChangeCancel_Click" Grid.Column="1"/>
+                            <Button x:Name="Btn_CoordChangeOk" Content="{lang:Tr 确定}" Margin="8,10" Style="{DynamicResource ButtonStyle31}" Background="#FF787878" Click="Btn_CoordChangeOk_Click" Grid.Column="0"/>
+                            <Button x:Name="Btn_CoordChangeCancel" Content="{lang:Tr 取消}" Margin="8,10" Style="{DynamicResource ButtonStyle33}" Background="#FF787878" Click="Btn_CoordChangeCancel_Click" Grid.Column="1"/>
                         </Grid>
                         <TextBlock Text="{lang:Tr 坐标}" VerticalAlignment="Bottom" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="0"/>
                         <TextBox x:Name="Tb_Coord" Width="80" Height="20" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="3,0" Text="11" Background="Black" Foreground="#FF08F91E"/>

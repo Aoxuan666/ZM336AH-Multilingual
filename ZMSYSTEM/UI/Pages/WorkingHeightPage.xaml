@@ -503,7 +503,7 @@
                         <Border x:Name="Border"
                         CornerRadius="2" BorderThickness="1"
                         Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
-                            <ContentPresenter x:Name="contentPresenter" Margin="2" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="4,1"><ContentPresenter x:Name="contentPresenter" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/></Viewbox>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsEnabled" Value="false">
@@ -2197,13 +2197,20 @@
                                 </Grid>
                             </Grid>
                         </Border>
-                        <TextBlock HorizontalAlignment="Left" Margin="24,0,0,28" TextWrapping="Wrap" Text="{lang:Tr 工作高度：}" Width="80" Height="19" VerticalAlignment="Bottom" Foreground="White"/>
-                        <TextBox x:Name="Tb_WorkingHeight" IsReadOnly="True" HorizontalAlignment="Left" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="34" Margin="105.75,0,0,23" TextWrapping="Wrap" Text="0" VerticalAlignment="Bottom" Width="63" Background="{x:Null}" BorderBrush="#FF28C8EA" Foreground="White" CaretBrush="White"/>
-                        <TextBlock HorizontalAlignment="Left" Margin="185.75,0,0,28" TextWrapping="Wrap" Text="mm" Width="28" Height="19" VerticalAlignment="Bottom" Foreground="White"/>
+                        <Grid Margin="14,0,14,16" Height="34" VerticalAlignment="Bottom">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0"><TextBlock Text="{lang:Tr 工作高度：}" Foreground="White" FontSize="13"/></Viewbox>
+                            <TextBox x:Name="Tb_WorkingHeight" Grid.Column="1" IsReadOnly="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="30" Width="80" Text="0" Background="#22FFFFFF" BorderBrush="#FF28C8EA" Foreground="White" CaretBrush="White"/>
+                            <TextBlock Grid.Column="2" Margin="8,0,0,0" Text="mm" VerticalAlignment="Center" Foreground="White" FontSize="13"/>
+                        </Grid>
                     </Grid>
                 </Border>
                 <Popup x:Name="PosCheckPopup" Placement="Right" HorizontalOffset="5"  >
-                    <Grid x:Name="PosCheckPopupGrid" Background="#FFC47DFF" Height="217" Width="155">
+                    <Grid x:Name="PosCheckPopupGrid" Background="#FF0B2A5A" Height="217" Width="155">
                         <TextBlock HorizontalAlignment="Left" Height="18" Margin="39,0,0,0" TextWrapping="Wrap" Text="(0.01-10.00)" VerticalAlignment="Top" Width="77" Foreground="#FFF0FB06"/>
                         <TextBlock HorizontalAlignment="Left" Height="18" Margin="1,23,0,0" TextWrapping="Wrap" Text="{lang:Tr 间距}" VerticalAlignment="Top" Width="30" Foreground="#FFF0FB06"/>
                         <ComboBox x:Name="Cb_Step_PosCheck" HorizontalAlignment="Left" Height="20" Margin="39,20,0,0" VerticalAlignment="Top" Width="67" IsEditable="True" SelectedIndex="0">
@@ -2228,8 +2235,10 @@
                         <Button x:Name="Btn_WorkingHeightSet" Content="{lang:Tr 工作高度设定}" HorizontalAlignment="Left" Height="40" Margin="30,171,0,0" VerticalAlignment="Top" Width="90" Click="Btn_WorkingHeightSet_Click"/>
                     </Grid>
                 </Popup>
-                <RadioButton x:Name="Rb_1Mill" Content="{lang:Tr 铣刀}" HorizontalAlignment="Left" Height="16"  Margin="20,10,0,0" VerticalAlignment="Top" Width="80"  GroupName="Plat"  Foreground="White" Checked="Rb_1Mill_Checked" Unchecked="Rb_1Mill_Unchecked"/>
-                <RadioButton x:Name="Rb_2Saw" Content="{lang:Tr 锯片}" HorizontalAlignment="Left" Height="16" Margin="100,10,0,0" VerticalAlignment="Top" Width="80" GroupName="Plat"  Foreground="White" Checked="Rb_2Saw_Checked" Unchecked="Rb_2Saw_Unchecked"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16,9,0,0">
+                    <RadioButton x:Name="Rb_1Mill" Content="{lang:Tr 铣刀}" Margin="0,0,18,0" GroupName="Plat" Foreground="White" Checked="Rb_1Mill_Checked" Unchecked="Rb_1Mill_Unchecked"/>
+                    <RadioButton x:Name="Rb_2Saw" Content="{lang:Tr 锯片}" GroupName="Plat" Foreground="White" Checked="Rb_2Saw_Checked" Unchecked="Rb_2Saw_Unchecked"/>
+                </StackPanel>
                 <ComboBox x:Name="Cb_AngleSelect" Height="17"  Margin="20,35,268,0" Style="{StaticResource ComboBoxStyle}" VerticalAlignment="Top" SelectedIndex="0" SelectionChanged="Cb_AngleSelect_SelectionChanged" BorderBrush="#FF26C9EC" Background="{x:Null}" FontSize="14" Visibility="Visible">
                     <ComboBoxItem Content="0"/>
                     <ComboBoxItem Content="90"/>

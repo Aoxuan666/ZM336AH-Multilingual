@@ -1,4 +1,5 @@
-﻿using Seprays.Core;
+﻿using Seprays.Model.Localization;
+using Seprays.Core;
 using Seprays.Core.Control;
 using Seprays.Core.IOManage;
 using Seprays.Core.ProjectFile;
@@ -545,7 +546,7 @@ namespace Seprays.Palletize
             }
             if(_outputIO.PcbInDown.enable != _outputIO.PcbInUp.enable)
             {
-                MessageWindow.ShowDialog("移载入料取料气缸升降IO设置有误，请确认一下IO参数配置文件?", MessageButton.Yes);
+                MessageWindow.ShowDialog(Lang.T("移载入料取料气缸升降IO设置有误，请确认一下IO参数配置文件?"), MessageButton.Yes);
                 return false;
             }
         START:
@@ -671,7 +672,7 @@ namespace Seprays.Palletize
             }
             if (_outputIO.PcbOutDown.enable != _outputIO.PcbOutUp.enable)
             {
-                MessageWindow.ShowDialog("移载出料取料气缸升降IO设置有误，请确认一下IO参数配置文件?", MessageButton.Yes);
+                MessageWindow.ShowDialog(Lang.T("移载出料取料气缸升降IO设置有误，请确认一下IO参数配置文件?"), MessageButton.Yes);
                 return false;
             }
         START:
@@ -1711,7 +1712,7 @@ namespace Seprays.Palletize
                     if (repeatCnt <= 1)
                     {
                         //添加消息提示机制
-                        MessageResult r = MessageWindow.ShowDialog("入料取料失败,是否再复吸一次?", MessageButton.Turn);
+                        MessageResult r = MessageWindow.ShowDialog(Lang.T("入料取料失败,是否再复吸一次?"), MessageButton.Turn);
                         if (r.Type == ResultType.Yes)
                         {
                             //缓速上升
@@ -1751,7 +1752,7 @@ namespace Seprays.Palletize
                     }
                     else if (repeatCnt == 2)
                     {
-                        MessageResult r = MessageWindow.ShowDialog("复吸失败,是否跳过当前动作继续运行?", MessageButton.YesNo);
+                        MessageResult r = MessageWindow.ShowDialog(Lang.T("复吸失败,是否跳过当前动作继续运行?"), MessageButton.YesNo);
                         if (r.Type == ResultType.Yes)
                         {
                             err = 0;
@@ -1886,7 +1887,7 @@ namespace Seprays.Palletize
             {
                 if (turn)
                 {
-                    MessageResult r = MessageWindow.ShowDialog("请确认是否手动放板完毕?", MessageButton.Yes);
+                    MessageResult r = MessageWindow.ShowDialog(Lang.T("请确认是否手动放板完毕?"), MessageButton.Yes);
                     if (r.Type == ResultType.Yes)
                     {
                         err = 0;
@@ -1895,7 +1896,7 @@ namespace Seprays.Palletize
                 }
                 else
                 {
-                    MessageResult r = MessageWindow.ShowDialog("检测到真空吸板异常，请确认是否需要手动放板?", MessageButton.YesNo);
+                    MessageResult r = MessageWindow.ShowDialog(Lang.T("检测到真空吸板异常，请确认是否需要手动放板?"), MessageButton.YesNo);
                     if (r.Type == ResultType.Yes)
                     {
                         err = 0;
@@ -2135,7 +2136,7 @@ namespace Seprays.Palletize
                         if (repeatCnt <= 1)
                         {
                             //添加消息提示机制
-                            MessageResult r = MessageWindow.ShowDialog("出料取料失败,是否再复吸一次?", MessageButton.Turn);
+                            MessageResult r = MessageWindow.ShowDialog(Lang.T("出料取料失败,是否再复吸一次?"), MessageButton.Turn);
                             if (r.Type == ResultType.Yes)
                             {
                                 //缓速上升
@@ -2175,7 +2176,7 @@ namespace Seprays.Palletize
                         }
                         else if (repeatCnt == 2)
                         {
-                            MessageResult r = MessageWindow.ShowDialog("复吸失败,是否跳过当前动作继续运行?", MessageButton.YesNo);
+                            MessageResult r = MessageWindow.ShowDialog(Lang.T("复吸失败,是否跳过当前动作继续运行?"), MessageButton.YesNo);
                             if (r.Type == ResultType.Yes)
                             {
                                 err = 0;

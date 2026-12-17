@@ -7,10 +7,20 @@
         mc:Ignorable="d"
         Title="ScanCodeOpenFile" Height="200" Width="400"
         xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
-    <Grid>
-        <TextBox HorizontalAlignment="Left" x:Name="txtFixtureCode" Height="23" Margin="132,25,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="195"/>
-        <Label Content="{lang:Tr 治具条码}" HorizontalAlignment="Left" Margin="63,25,0,0" VerticalAlignment="Top" Width="68"/>
-        <Button Content="{lang:Tr 确认}" x:Name="Btn_Save" HorizontalAlignment="Left" Margin="171,80,0,0" VerticalAlignment="Top" Width="75" Click="Btn_Save_Click"/>
-
+    <Grid Margin="24,24,24,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="24"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Label Content="{lang:Tr 治具条码}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox Grid.Column="1" x:Name="txtFixtureCode" Height="28" VerticalContentAlignment="Center" Text=""/>
+        </Grid>
+        <Button Grid.Row="2" Content="{lang:Tr 确认}" x:Name="Btn_Save" HorizontalAlignment="Center" Height="30" MinWidth="100" Click="Btn_Save_Click"/>
     </Grid>
 </Window>

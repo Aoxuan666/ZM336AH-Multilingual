@@ -1076,7 +1076,7 @@ namespace ZMSYSTEM.UI
                         {
                             if (!Common.Common.CheckAxisEnable(ref err))
                             {
-                                Common.Common.WriteMessage(true, ThisFile, "Load", (int)SystemErr.Err_None, "控制卡上电初始化超时");
+                                Common.Common.WriteMessage(true, ThisFile, "Load", (int)SystemErr.Err_None, Lang.T("控制卡上电初始化超时"));
                                 MainWindow.g_moduleErr[0] = false;
                             }
                         }
@@ -1145,7 +1145,7 @@ namespace ZMSYSTEM.UI
                         if(global.systemParameter.AltimetryCheck)
                         {
                            if(! LaserAltimetry.InitLaser())
-                                Common.Common.WriteMessage(false, ThisFile, "Load", (int)SystemErr.Err_Scanner_Init_Error, "激光传感器初始化失败");
+                                Common.Common.WriteMessage(false, ThisFile, "Load", (int)SystemErr.Err_Scanner_Init_Error, Lang.T("激光传感器初始化失败"));
                         }
 
                         if(global.systemParameter.bUseWind)

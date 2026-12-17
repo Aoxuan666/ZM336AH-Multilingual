@@ -1,4 +1,5 @@
-﻿using Seprays.Core;
+﻿using Seprays.Model.Localization;
+using Seprays.Core;
 using Seprays.Core.Control;
 using Seprays.Core.Log;
 using Seprays.Model;
@@ -199,7 +200,7 @@ namespace Seprays.Palletize
                 OnLightingControlAndBuzzerAction(false, false, true, 2);
                 if (turn)
                 {
-                    MessageResult r = MessageWindow.ShowDialog("请确认是否手动放板完毕?", MessageButton.Yes);
+                    MessageResult r = MessageWindow.ShowDialog(Lang.T("请确认是否手动放板完毕?"), MessageButton.Yes);
                     if (r.Type == ResultType.Yes)
                     {
                         err = 0;
@@ -208,7 +209,7 @@ namespace Seprays.Palletize
                 }
                 else
                 {
-                    MessageResult r = MessageWindow.ShowDialog("检测到真空吸板异常，请确认是否需要手动放板?", MessageButton.YesNo);
+                    MessageResult r = MessageWindow.ShowDialog(Lang.T("检测到真空吸板异常，请确认是否需要手动放板?"), MessageButton.YesNo);
                     if (r.Type == ResultType.Yes)
                     {
                         err = 0;
@@ -265,7 +266,7 @@ namespace Seprays.Palletize
                 if (PositionPlateDetectionCnt < 0) goto ERR;// 超出次数退出
                 // 弹窗确认
                 //添加消息提示机制
-                MessageResult r = MessageWindow.ShowDialog("放料时,置板侦测信号触发,请处理后点YES重试", MessageButton.YesNo);
+                MessageResult r = MessageWindow.ShowDialog(Lang.T("放料时,置板侦测信号触发,请处理后点YES重试"), MessageButton.YesNo);
                 if (r.Type == ResultType.Yes)
                 {
                     goto DOWN_PUT;
@@ -605,7 +606,7 @@ namespace Seprays.Palletize
                         if (repeatCnt <= 1)
                         {
                             //添加消息提示机制
-                            MessageResult r = MessageWindow.ShowDialog("出料取料失败,是否再复吸一次?", MessageButton.Turn);
+                            MessageResult r = MessageWindow.ShowDialog(Lang.T("出料取料失败,是否再复吸一次?"), MessageButton.Turn);
                             if (r.Type == ResultType.Yes)
                             {
                                 //缓速上升
@@ -651,7 +652,7 @@ namespace Seprays.Palletize
                         }
                         else if (repeatCnt == 2)
                         {
-                            MessageResult r = MessageWindow.ShowDialog("复吸失败,是否跳过当前动作继续运行?", MessageButton.YesNo);
+                            MessageResult r = MessageWindow.ShowDialog(Lang.T("复吸失败,是否跳过当前动作继续运行?"), MessageButton.YesNo);
                             if (r.Type == ResultType.Yes)
                             {
                                 err = 0;
@@ -1319,7 +1320,7 @@ namespace Seprays.Palletize
                 OnLightingControlAndBuzzerAction(false, false, true, 2);
 
                 //添加消息提示机制
-                MessageResult r = MessageWindow.ShowDialog("废料真空异常,请确认！", MessageButton.Turn);
+                MessageResult r = MessageWindow.ShowDialog(Lang.T("废料真空异常,请确认！"), MessageButton.Turn);
                 if (r.Type == ResultType.No)
                 {
                     //选择了No 代表退出当前测试

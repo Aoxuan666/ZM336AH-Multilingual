@@ -6,6 +6,7 @@ using Seprays.MES.Interface;
 using Seprays.MES.Model;
 using Seprays.MES.Tools;
 using Seprays.Model;
+using Seprays.Model.Localization;
 using Seprays.SoftCore;
 using System;
 using System.Collections.Generic;
@@ -44,7 +45,9 @@ namespace ZMSYSTEM.MES
 
             if (!result1.Result)
             {
-                string msg = $"MES换型检查1检查失败! 原因:{result1.Desc} 返回的数据为:{(result1.Data == null ? "无数据返回！" : String.Join(",", result1.Data))}";
+                string msg = Lang.F("MES换型检查1检查失败! 原因:{0} 返回的数据为:{1}",
+                    result1.Desc ?? string.Empty,
+                    result1.Data == null ? Lang.T("无数据返回！") : string.Join(",", result1.Data));
                 Common.Common.WriteMessage(false, ThisFile, "LoadProdect", (int)SystemErr.Err_MES_Failed, msg);
                 return false;
             }
@@ -59,7 +62,9 @@ namespace ZMSYSTEM.MES
 
             if (!result2.Result)
             {
-                string msg = $"MES换型检查2检查失败! 原因:{result2.Desc} 返回的数据为:{(result2.Data == null ? "无数据返回！" : String.Join(",", result2.Data))}";
+                string msg = Lang.F("MES换型检查2检查失败! 原因:{0} 返回的数据为:{1}",
+                    result2.Desc ?? string.Empty,
+                    result2.Data == null ? Lang.T("无数据返回！") : string.Join(",", result2.Data));
                 Common.Common.WriteMessage(false, ThisFile, "LoadProdect", (int)SystemErr.Err_MES_Failed, msg);
                 return false;
             }
@@ -92,13 +97,15 @@ namespace ZMSYSTEM.MES
                 }
                 if (result3.Result)
                 {
-                    Common.Common.WriteMessage(true, ThisFile, "FeedCheck", (int)SystemErr.Err_None, "MES入料前检查通过");
+                    Common.Common.WriteMessage(true, ThisFile, "FeedCheck", (int)SystemErr.Err_None, Lang.T("MES入料前检查通过"));
                     return true;
                 }
                 else
                 {
                     err = (int)SystemErr.Err_MES_FeedCheck_Failed;
-                    string msg = $"MES入料前检查失败! 原因:{result3.Desc} 返回的数据为:{(result3.Data == null ? "无数据返回！" : String.Join(",", result3.Data))}";
+                    string msg = Lang.F("MES入料前检查失败! 原因:{0} 返回的数据为:{1}",
+                        result3.Desc ?? string.Empty,
+                        result3.Data == null ? Lang.T("无数据返回！") : string.Join(",", result3.Data));
                     Common.Common.WriteMessage(false, ThisFile, "FeedCheck", (int)SystemErr.Err_MES_FeedCheck_Failed, msg);
                     return false;
                 }
@@ -106,8 +113,9 @@ namespace ZMSYSTEM.MES
             catch (Exception ex)
             {
                 err = (int)SystemErr.Err_MES_FeedCheck_Failed;
-                MesLogger.Info($"MES入料前检查失败! 原因:{ex.ToString()}!");
-                Common.Common.WriteMessage(false, ThisFile, "FeedCheck", (int)SystemErr.Err_MES_FeedCheck_Failed, $"MES入料前检查失败! 原因:{ex.ToString()}!");
+                string errMsg = Lang.F("MES入料前检查失败! 原因:{0}", ex.ToString());
+                MesLogger.Info(errMsg);
+                Common.Common.WriteMessage(false, ThisFile, "FeedCheck", (int)SystemErr.Err_MES_FeedCheck_Failed, errMsg);
                 return false;
             }
         }
@@ -136,13 +144,15 @@ namespace ZMSYSTEM.MES
                 }
                 if (result3.Result)
                 {
-                    Common.Common.WriteMessage(true, ThisFile, "PCBOutCheck", (int)SystemErr.Err_None, "MES出料前检查通过");
+                    Common.Common.WriteMessage(true, ThisFile, "PCBOutCheck", (int)SystemErr.Err_None, Lang.T("MES出料前检查通过"));
                     return true;
                 }
                 else
                 {
                     err = (int)SystemErr.Err_MES_PCBOutCheck_Failed;
-                    string msg = $"MES出料前检查失败! 原因:{result3.Desc} 返回的数据为:{(result3.Data == null ? "无数据返回！" : String.Join(",", result3.Data))}";
+                    string msg = Lang.F("MES出料前检查失败! 原因:{0} 返回的数据为:{1}",
+                        result3.Desc ?? string.Empty,
+                        result3.Data == null ? Lang.T("无数据返回！") : string.Join(",", result3.Data));
                     Common.Common.WriteMessage(false, ThisFile, "PCBOutCheck", (int)SystemErr.Err_MES_PCBOutCheck_Failed, msg);
                     return false;
                 }
@@ -150,8 +160,9 @@ namespace ZMSYSTEM.MES
             catch (Exception ex)
             {
                 err = (int)SystemErr.Err_MES_PCBOutCheck_Failed;
-                MesLogger.Info($"MES出料前检查失败! 原因:{ex.ToString()}!");
-                Common.Common.WriteMessage(false, ThisFile, "PCBOutCheck", (int)SystemErr.Err_MES_Failed, $"MES出料前检查失败! 原因:{ex.ToString()}!");
+                string errMsg = Lang.F("MES出料前检查失败! 原因:{0}", ex.ToString());
+                MesLogger.Info(errMsg);
+                Common.Common.WriteMessage(false, ThisFile, "PCBOutCheck", (int)SystemErr.Err_MES_Failed, errMsg);
                 return false;
             }
         }
@@ -205,14 +216,16 @@ namespace ZMSYSTEM.MES
                     //}
                     //else
                     //{
-                    Common.Common.WriteMessage(true, ThisFile, "CutStartCheck", (int)SystemErr.Err_None, "MES切割前检查通过");
+                    Common.Common.WriteMessage(true, ThisFile, "CutStartCheck", (int)SystemErr.Err_None, Lang.T("MES切割前检查通过"));
                     return true;
                     //}
                 }
                 else
                 {
                     err = (int)SystemErr.Err_MES_CutStartCheck_Failed;
-                    string msg = $"MES切割前检查失败! 原因:{result3.Desc} 返回的数据为:{(result3.Data == null ? "无数据返回！" : String.Join(",", result3.Data))}";
+                    string msg = Lang.F("MES切割前检查失败! 原因:{0} 返回的数据为:{1}",
+                        result3.Desc ?? string.Empty,
+                        result3.Data == null ? Lang.T("无数据返回！") : string.Join(",", result3.Data));
                     Common.Common.WriteMessage(false, ThisFile, "CutStartCheck", (int)SystemErr.Err_MES_CutStartCheck_Failed, msg);
                     return false;
                 }
@@ -384,7 +397,7 @@ namespace ZMSYSTEM.MES
                 }
                 if (!MesHelpFunc.WriteCutDataToDailyCsv(global.currentSeparatorMesData, index))
                 {
-                    string msg = $"切割完成后向本地写入切割数据失败！";
+                    string msg = Lang.T("切割完成后向本地写入切割数据失败！");
                     Common.Common.WriteMessage(true, ThisFile, "CutEndCheck", (int)SystemErr.Err_MES_CutEndCheck_Failed, msg);
                     return false;
                 }
@@ -398,14 +411,16 @@ namespace ZMSYSTEM.MES
                 }
                 if (result4.Result)
                 {
-                    string msg = $"MES切割后数据上传通过";
+                    string msg = Lang.T("MES切割后数据上传通过");
                     Common.Common.WriteMessage(true, ThisFile, "CutEndCheck", (int)SystemErr.Err_None, msg);
                     return true;
                 }
                 else
                 {
                     //err = (int)SystemErr.Err_MES_CutEndCheck_Failed;
-                    string msg = $"MES切割后数据上传失败! 原因:{result4.Desc} 返回的数据为:{(result4.Data == null ? "无数据返回！" : String.Join(",", result4.Data))}";
+                    string msg = Lang.F("MES切割后数据上传失败! 原因:{0} 返回的数据为:{1}",
+                        result4.Desc ?? string.Empty,
+                        result4.Data == null ? Lang.T("无数据返回！") : string.Join(",", result4.Data));
                     Common.Common.WriteMessage(false, ThisFile, "CutEndCheck", (int)SystemErr.Err_MES_CutEndCheck_Failed, msg);
                     return false;
                 }
@@ -473,14 +488,16 @@ namespace ZMSYSTEM.MES
                 }
                 if (result5.Result)
                 {
-                    string msg = $"上传机器状态到MES成功";
+                    string msg = Lang.T("上传机器状态到MES成功");
                     Common.Common.WriteMessage(true, ThisFile, "UploadEquipmentState", (int)SystemErr.Err_None, msg);
                     return true;
                 }
                 else
                 {
                     //err = (int)SystemErr.Err_MES_CutEndCheck_Failed;
-                    string msg = $"上传机器状态到MES失败! 原因:{result5.Desc} 返回的数据为:{(result5.Data == null ? "无数据返回！" : String.Join(",", result5.Data))}";
+                    string msg = Lang.F("上传机器状态到MES失败! 原因:{0} 返回的数据为:{1}",
+                        result5.Desc ?? string.Empty,
+                        result5.Data == null ? Lang.T("无数据返回！") : string.Join(",", result5.Data));
                     Common.Common.WriteMessage(false, ThisFile, "UploadEquipmentState", (int)SystemErr.Err_MES_Failed, msg);
                     return false;
                 }

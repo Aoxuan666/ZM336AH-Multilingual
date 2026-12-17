@@ -417,7 +417,7 @@
                                     <ImageBrush ImageSource="/ZMQX;component/Image/模拟按钮.png"/>
                                 </Border.Background>
                                 <StackPanel>
-                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Top" Text="{lang:Tr 钻孔}" TextWrapping="Wrap" Margin="6,6,6,0" Height="18" Foreground="#FF00B7C7"/>
+                                    <Viewbox StretchDirection="DownOnly" Margin="4,2" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Top" Text="{lang:Tr 钻孔}" TextWrapping="Wrap" Margin="6,6,6,0" Height="18" Foreground="#FF00B7C7"/></Viewbox>
                                     <TextBlock x:Name="textBlock1" HorizontalAlignment="Center" Text="(Ctrl+a)" TextWrapping="Wrap" Margin="16,0" Height="18" Foreground="#FF00B7C7"/>
                                 </StackPanel>
                             </Border>
@@ -456,7 +456,7 @@
                                     <ImageBrush ImageSource="/ZMQX;component/Image/模拟按钮.png"/>
                                 </Border.Background>
                                 <StackPanel>
-                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Top" Text="{lang:Tr 校正}" TextWrapping="Wrap" Margin="10,6,10,0" Height="18" Foreground="#FF00B7C7"/>
+                                    <Viewbox StretchDirection="DownOnly" Margin="4,2" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Top" Text="{lang:Tr 校正}" TextWrapping="Wrap" Margin="10,6,10,0" Height="18" Foreground="#FF00B7C7"/></Viewbox>
                                     <TextBlock x:Name="textBlock1" HorizontalAlignment="Center" Text="(Ctrl+c)" TextWrapping="Wrap" Margin="16,0" Height="18" Foreground="#FF00B7C7"/>
                                 </StackPanel>
                             </Border>
@@ -2185,7 +2185,7 @@
                                     <ImageBrush ImageSource="/ZMQX;component/Image/模拟按钮.png"/>
                                 </Border.Background>
                                 <StackPanel>
-                                    <TextBlock x:Name="textBlock" VerticalAlignment="Center"  Text="{lang:Tr 锯片坐标}" TextWrapping="Wrap" Margin="10,16,10,10" Height="33" Foreground="#FF00B7C7" />
+                                    <Viewbox StretchDirection="DownOnly" Margin="4,2" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock x:Name="textBlock" VerticalAlignment="Center"  Text="{lang:Tr 锯片坐标}" TextWrapping="Wrap" Margin="10,16,10,10" Height="33" Foreground="#FF00B7C7" /></Viewbox>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -2221,7 +2221,7 @@
                                     <ImageBrush ImageSource="/ZMQX;component/Image/模拟按钮.png"/>
                                 </Border.Background>
                                 <StackPanel>
-                                    <TextBlock x:Name="textBlock" VerticalAlignment="Center"  Text="{lang:Tr CCD坐标}" TextWrapping="Wrap" Margin="10,16,10,10" Height="20" Foreground="#FF00B7C7" />
+                                    <Viewbox StretchDirection="DownOnly" Margin="4,2" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock x:Name="textBlock" VerticalAlignment="Center"  Text="{lang:Tr CCD坐标}" TextWrapping="Wrap" Margin="10,16,10,10" Height="20" Foreground="#FF00B7C7" /></Viewbox>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -2257,7 +2257,7 @@
                         <Border x:Name="Border"
                         CornerRadius="2" BorderThickness="1"
                         Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
-                            <ContentPresenter x:Name="contentPresenter" Margin="2" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="4,1"><ContentPresenter x:Name="contentPresenter" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/></Viewbox>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsEnabled" Value="false">
@@ -2312,15 +2312,24 @@
                                 <TextBlock x:Name="Lable5" HorizontalAlignment="Left" Height="33" Margin="15,148,0,0" TextWrapping="Wrap" Text="{lang:Tr 4.点按校正钮，取得中心校正值。}" VerticalAlignment="Top" Width="340" Foreground="White"/>
                             </Grid>
                         </Border>
-                        <Button x:Name="Btn_SawPos" Content="{lang:Tr 采集锯片坐标}" HorizontalAlignment="Left" Height="61" Margin="10,214,0,0" Style="{DynamicResource ButtonStyle59}" VerticalAlignment="Top" Width="132" Click="Btn_SawPos_Click" Grid.Column="1" FontSize="11"/>
-                        <Button x:Name="Btn_CCDPos" Content="{lang:Tr 采集CCD坐标}" HorizontalAlignment="Left" Height="61" Margin="10,214,0,0" Style="{DynamicResource ButtonStyle60}" VerticalAlignment="Top" Width="114" Click="Btn_CCDPos_Click" Grid.Column="2" RenderTransformOrigin="1.29,0.412" FontSize="11"/>
-                        <Button x:Name="Btn_Correction" Content="{lang:Tr 校正}" HorizontalAlignment="Right" Height="61" Margin="0,214,25,0" Style="{DynamicResource ButtonStyle14}" VerticalAlignment="Top" Width="77" Click="Btn_Correction_Click" IsEnabled="False" Grid.Column="2" FontSize="11"/>
-                        <Button x:Name="Btn_DrillHole" Content="{lang:Tr 钻孔}" HorizontalAlignment="Left" Height="50" Margin="25,225,0,0" Style="{DynamicResource ButtonStyle9}" VerticalAlignment="Top" Width="auto" PreviewMouseDown="Btn_DrillHole_PreviewMouseDown" PreviewMouseUp="Btn_DrillHole_PreviewMouseUp"  Visibility="Collapsed" Grid.Column="1"/>
+                        <Grid Grid.ColumnSpan="3" Margin="16,0,16,18" Height="54" VerticalAlignment="Bottom">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="Btn_SawPos" Grid.Column="0" Content="{lang:Tr 采集锯片坐标}" Style="{DynamicResource ButtonStyle59}" Click="Btn_SawPos_Click" FontSize="12"/>
+                            <Button x:Name="Btn_CCDPos" Grid.Column="2" Content="{lang:Tr 采集CCD坐标}" Style="{DynamicResource ButtonStyle60}" Click="Btn_CCDPos_Click" FontSize="12"/>
+                            <Button x:Name="Btn_Correction" Grid.Column="4" Content="{lang:Tr 校正}" Style="{DynamicResource ButtonStyle14}" Click="Btn_Correction_Click" IsEnabled="False" FontSize="12"/>
+                            <Button x:Name="Btn_DrillHole" Grid.Column="0" Content="{lang:Tr 钻孔}" Style="{DynamicResource ButtonStyle9}" PreviewMouseDown="Btn_DrillHole_PreviewMouseDown" PreviewMouseUp="Btn_DrillHole_PreviewMouseUp" Visibility="Collapsed"/>
+                        </Grid>
 
                     </Grid>
                 </Border>
                 <Popup x:Name="PosCheckPopup" Placement="Right" HorizontalOffset="5"  >
-                    <Grid x:Name="PosCheckPopupGrid" Background="#FFC47DFF" Height="217" Width="155">
+                    <Grid x:Name="PosCheckPopupGrid" Background="#FF0B2A5A" Height="217" Width="155">
                         <TextBlock HorizontalAlignment="Left" Height="18" Margin="39,0,0,0" TextWrapping="Wrap" Text="(0.01-10.00)" VerticalAlignment="Top" Width="77" Foreground="#FFF0FB06"/>
                         <TextBlock HorizontalAlignment="Left" Height="18" Margin="1,23,0,0" TextWrapping="Wrap" Text="{lang:Tr 间距}" VerticalAlignment="Top" Width="30" Foreground="#FFF0FB06"/>
                         <ComboBox x:Name="Cb_Step_PosCheck" HorizontalAlignment="Left" Height="20" Margin="39,20,0,0" VerticalAlignment="Top" Width="67" IsEditable="True" SelectedIndex="0">
@@ -2345,8 +2354,10 @@
                         <Button x:Name="Btn_WorkingHeightSet" Content="{lang:Tr 采集锯片坐标}" HorizontalAlignment="Left" Height="40" Margin="30,171,0,0" VerticalAlignment="Top" Width="90" Click="Btn_GetSawPos_Click"/>
                     </Grid>
                 </Popup>
-                <RadioButton x:Name="Rb_1Mill" Content="{lang:Tr 铣刀}" HorizontalAlignment="Left" Height="16"  Margin="20,10,0,0" VerticalAlignment="Top" Width="80"  GroupName="Plat"  Foreground="White" Checked="Rb_1Mill_Checked" Unchecked="Rb_1Mill_Unchecked"/>
-                <RadioButton x:Name="Rb_2Saw" Content="{lang:Tr 锯片}" HorizontalAlignment="Left" Height="16" Margin="100,10,0,0" VerticalAlignment="Top" Width="80" GroupName="Plat"  Foreground="White"  Checked="Rb_2Saw_Checked"  Unchecked="Rb_2Saw_Unchecked"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16,9,0,0">
+                    <RadioButton x:Name="Rb_1Mill" Content="{lang:Tr 铣刀}" Margin="0,0,18,0" GroupName="Plat" Foreground="White" Checked="Rb_1Mill_Checked" Unchecked="Rb_1Mill_Unchecked"/>
+                    <RadioButton x:Name="Rb_2Saw" Content="{lang:Tr 锯片}" GroupName="Plat" Foreground="White" Checked="Rb_2Saw_Checked" Unchecked="Rb_2Saw_Unchecked"/>
+                </StackPanel>
                 <ComboBox x:Name="Cb_AngleSelect" Height="17" Margin="20,35,300,0" Style="{StaticResource ComboBoxStyle}" VerticalAlignment="Top" SelectedIndex="0" SelectionChanged="Cb_AngleSelect_SelectionChanged" BorderBrush="#FF26C9EC" Background="{x:Null}" FontSize="14" Visibility="Visible">
                     <ComboBoxItem Content="0"/>
                     <ComboBoxItem Content="90"/>

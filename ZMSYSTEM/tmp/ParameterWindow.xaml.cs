@@ -447,7 +447,7 @@ namespace ZMSYSTEM.UI
                 if (global.systemParameter.AltimetryCheck)
                 {
                     if (!LaserAltimetry.InitLaser())
-                        Common.Common.WriteMessage(false, ThisFile, "Load", (int)SystemErr.Err_Scanner_Init_Error, "激光传感器初始化失败");
+                        Common.Common.WriteMessage(false, ThisFile, "Load", (int)SystemErr.Err_Scanner_Init_Error, Lang.T("激光传感器初始化失败"));
                 }
                 global.systemParameter.mesDataCollectionInterval = Common.Common.GetAndWriteParamChangeLog(Tb_MesDataCollectionInterval, "Mes Data Collection Interval", global.systemParameter.mesDataCollectionInterval);
 
@@ -598,7 +598,7 @@ namespace ZMSYSTEM.UI
                     {
                         if (switchValue> switchValue2)
                         {
-                            MessageBox.Show("进出料设置-丢废板边盖板操作为无操作时，Y1轴在线运行安全位不能大于盖板打开安全位置");
+                            MessageBox.Show(Lang.T("进出料设置-丢废板边盖板操作为无操作时，Y1轴在线运行安全位不能大于盖板打开安全位置"));
                             return false;
                         }
                         else
@@ -608,7 +608,7 @@ namespace ZMSYSTEM.UI
                     }
                     else
                     {
-                        MessageBox.Show("Y1轴在线运行安全位和盖板打开安全位置设置异常，请检查");
+                        MessageBox.Show(Lang.T("Y1轴在线运行安全位和盖板打开安全位置设置异常，请检查"));
                         return false;
                     }
                 }
@@ -662,7 +662,7 @@ namespace ZMSYSTEM.UI
                     {
                         if (switchValue > switchValue2)
                         {
-                            MessageBox.Show("进出料设置-丢废板边盖板操作为无操作时，Y2轴在线运行安全位不能大于盖板打开安全位置");
+                            MessageBox.Show(Lang.T("进出料设置-丢废板边盖板操作为无操作时，Y2轴在线运行安全位不能大于盖板打开安全位置"));
                             return false;
                         }
                         else
@@ -672,7 +672,7 @@ namespace ZMSYSTEM.UI
                     }
                     else
                     {
-                        MessageBox.Show("Y2轴在线运行安全位和盖板打开安全位置设置异常，请检查");
+                        MessageBox.Show(Lang.T("Y2轴在线运行安全位和盖板打开安全位置设置异常，请检查"));
                         return false;
                     }
                 }
@@ -1450,32 +1450,32 @@ namespace ZMSYSTEM.UI
             
 
             bool rst = true;
-            if (global.systemParameter.EnableRightPlatform && global.systemParameter.EnableLeftPlatform && global.IsDoublePlat) { global.systemParameter.EnableRightPlatform=false; global.systemParameter.EnableLeftPlatform = false; rst = false; ErrDesc =  Lang.T("双平台不能同时屏蔽") + Lang.T("\\r\\n 默认值已启用."); }
-            if (global.systemParameter.EnableLeftPlatform  && !global.IsDoublePlat) { global.systemParameter.EnableLeftPlatform = false; rst = false; ErrDesc = Lang.T("单平台不能屏蔽") + Lang.T("\\r\\n 默认值已启用."); }
+            if (global.systemParameter.EnableRightPlatform && global.systemParameter.EnableLeftPlatform && global.IsDoublePlat) { global.systemParameter.EnableRightPlatform=false; global.systemParameter.EnableLeftPlatform = false; rst = false; ErrDesc =  Lang.T("双平台不能同时屏蔽") + Lang.T("\r\n 默认值已启用."); }
+            if (global.systemParameter.EnableLeftPlatform  && !global.IsDoublePlat) { global.systemParameter.EnableLeftPlatform = false; rst = false; ErrDesc = Lang.T("单平台不能屏蔽") + Lang.T("\r\n 默认值已启用."); }
 
-            if (global.systemParameter.TransportLength_IX <= 0) { global.systemParameter.TransportLength_IX = 300; rst = false; ErrDesc = Lang.T("入料拉带")+"\r\n"+Lang.T("输出长度") + Lang.T("\\r\\n 默认值已启用."); }
+            if (global.systemParameter.TransportLength_IX <= 0) { global.systemParameter.TransportLength_IX = 300; rst = false; ErrDesc = Lang.T("入料拉带")+"\r\n"+Lang.T("输出长度") + Lang.T("\r\n 默认值已启用."); }
 
 
-            if (global.systemParameter.TransportInterval_IX <= 0) { global.systemParameter.TransportInterval_IX = 300; rst = false; ErrDesc = Lang.T("入料拉带") + "\r\n" + Lang.T("输出间隔") + Lang.T("\\r\\n 默认值已启用."); }
+            if (global.systemParameter.TransportInterval_IX <= 0) { global.systemParameter.TransportInterval_IX = 300; rst = false; ErrDesc = Lang.T("入料拉带") + "\r\n" + Lang.T("输出间隔") + Lang.T("\r\n 默认值已启用."); }
             
 
-            if (global.systemParameter.TransportLength_OX <= 0) { global.systemParameter.TransportLength_OX = 300; rst = false; ErrDesc = Lang.T("出料拉带") + "\r\n" + Lang.T("输出长度") + Lang.T("\\r\\n 默认值已启用."); }
+            if (global.systemParameter.TransportLength_OX <= 0) { global.systemParameter.TransportLength_OX = 300; rst = false; ErrDesc = Lang.T("出料拉带") + "\r\n" + Lang.T("输出长度") + Lang.T("\r\n 默认值已启用."); }
 
-            if (global.systemParameter.TransportInterval_OX <= 0) { global.systemParameter.TransportInterval_OX = 300; rst = false; ErrDesc = Lang.T("出料拉带") + "\r\n" + Lang.T("输出间隔") + Lang.T("\\r\\n 默认值已启用."); }
+            if (global.systemParameter.TransportInterval_OX <= 0) { global.systemParameter.TransportInterval_OX = 300; rst = false; ErrDesc = Lang.T("出料拉带") + "\r\n" + Lang.T("输出间隔") + Lang.T("\r\n 默认值已启用."); }
 
             
-            if (global.systemParameter.WXTransportLengt <= 0) { global.systemParameter.WXTransportLengt = 300; rst = false; ErrDesc = Lang.T("废料拉带") + "\r\n" + Lang.T("输出长度") + Lang.T("\\r\\n 默认值已启用."); }
+            if (global.systemParameter.WXTransportLengt <= 0) { global.systemParameter.WXTransportLengt = 300; rst = false; ErrDesc = Lang.T("废料拉带") + "\r\n" + Lang.T("输出长度") + Lang.T("\r\n 默认值已启用."); }
 
-            if (global.systemParameter.WXTransportInterval <= 0) { global.systemParameter.WXTransportInterval = 300; rst = false; ErrDesc = Lang.T("废料拉带") + "\r\n" + Lang.T("输出间隔") + Lang.T("\\r\\n 默认值已启用."); }
+            if (global.systemParameter.WXTransportInterval <= 0) { global.systemParameter.WXTransportInterval = 300; rst = false; ErrDesc = Lang.T("废料拉带") + "\r\n" + Lang.T("输出间隔") + Lang.T("\r\n 默认值已启用."); }
                   
 
 
-            if (global.systemParameter.RFTransportLengt <= 0) { global.systemParameter.RFTransportLengt = 300; rst = false; ErrDesc = Lang.T("回流轨道") + "\r\n" + Lang.T("输出长度") + Lang.T("\\r\\n 默认值已启用."); }
+            if (global.systemParameter.RFTransportLengt <= 0) { global.systemParameter.RFTransportLengt = 300; rst = false; ErrDesc = Lang.T("回流轨道") + "\r\n" + Lang.T("输出长度") + Lang.T("\r\n 默认值已启用."); }
 
-            if (global.systemParameter.RFTransportInterval <= 0) { global.systemParameter.RFTransportInterval = 300; rst = false; ErrDesc = Lang.T("回流轨道") + "\r\n" + Lang.T("输出间隔") + Lang.T("\\r\\n 默认值已启用."); }
+            if (global.systemParameter.RFTransportInterval <= 0) { global.systemParameter.RFTransportInterval = 300; rst = false; ErrDesc = Lang.T("回流轨道") + "\r\n" + Lang.T("输出间隔") + Lang.T("\r\n 默认值已启用."); }
 
-            if (global.systemParameter.TimeOut_IX <= 0) { global.systemParameter.TimeOut_IX = 10; rst = false; ErrDesc = Lang.T("入料超时(s)") + Lang.T("\\r\\n 默认值已启用."); }
-            if (global.systemParameter.TimeOut_OX <= 0) { global.systemParameter.TimeOut_OX = 10; rst = false; ErrDesc = Lang.T("出料超时(s)") + Lang.T("\\r\\n 默认值已启用."); }
+            if (global.systemParameter.TimeOut_IX <= 0) { global.systemParameter.TimeOut_IX = 10; rst = false; ErrDesc = Lang.T("入料超时(s)") + Lang.T("\r\n 默认值已启用."); }
+            if (global.systemParameter.TimeOut_OX <= 0) { global.systemParameter.TimeOut_OX = 10; rst = false; ErrDesc = Lang.T("出料超时(s)") + Lang.T("\r\n 默认值已启用."); }
 
 
                     return rst;
@@ -1759,7 +1759,7 @@ namespace ZMSYSTEM.UI
                 if (!CheckParValueDefault(ref errMsg))
                 {
                    
-                    MessageBox.Show(Lang.T("参数设置异常！\\r\\n请检查参数。")+ errMsg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("参数设置异常！\r\n请检查参数。")+ errMsg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -1770,7 +1770,7 @@ namespace ZMSYSTEM.UI
             catch (Exception ex)
             {
                 MyLog.ErrLog(" ERR:" + ex);
-                MessageBox.Show(Lang.T("参数设置异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("参数设置异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
             dpTimer.Stop();
@@ -2285,7 +2285,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_X.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2297,7 +2297,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2331,7 +2331,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_X.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2343,7 +2343,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2372,7 +2372,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2384,7 +2384,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2423,7 +2423,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2435,7 +2435,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2480,7 +2480,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_X2.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2492,7 +2492,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2526,7 +2526,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_X2.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2538,7 +2538,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2567,7 +2567,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2579,7 +2579,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2618,7 +2618,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2630,7 +2630,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2674,7 +2674,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_Y1.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Y1轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Y1轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2686,7 +2686,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Y1轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Y1轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2720,7 +2720,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_Y1.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Y1轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Y1轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2732,7 +2732,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Y1轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Y1轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2761,7 +2761,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Y1轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Y1轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2773,7 +2773,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Y1轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Y1轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2811,7 +2811,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Y1轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Y1轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2823,7 +2823,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Y1轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Y1轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2869,7 +2869,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_Y2.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载Y轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载Y轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2881,7 +2881,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Y2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Y2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2917,7 +2917,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_Y2.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Y2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Y2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2929,7 +2929,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Y2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Y2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -2960,7 +2960,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Y2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Y2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -2972,7 +2972,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Y2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Y2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3015,7 +3015,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Y2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Y2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3027,7 +3027,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Y2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Y2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3065,7 +3065,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_Z.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Z轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3077,7 +3077,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3103,7 +3103,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_Z.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Z轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3115,7 +3115,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3141,19 +3141,19 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Z轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
                 }
                 else
                 {
-                    MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3189,7 +3189,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Z轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3201,7 +3201,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3237,7 +3237,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_Z2.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Z2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3249,7 +3249,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3275,7 +3275,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_Z2.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Z2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3287,7 +3287,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3313,7 +3313,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Z2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3325,7 +3325,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3361,7 +3361,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Z2轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z2轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3373,7 +3373,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z2轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3411,7 +3411,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MX.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MX轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MX轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3423,7 +3423,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3451,7 +3451,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MX.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MX轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MX轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3463,7 +3463,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3491,7 +3491,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载X轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载X轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3503,7 +3503,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3541,7 +3541,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载X轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载X轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3553,7 +3553,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         private void Bt_VMoveBurden_MX_PreviewMouseUp(object sender, MouseButtonEventArgs e)
@@ -3590,7 +3590,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MY.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载Y轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载Y轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3602,7 +3602,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3630,7 +3630,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MY.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载Y轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载Y轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3642,7 +3642,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3670,19 +3670,19 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载Y轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载Y轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
                 }
                 else
                 {
-                    MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3720,19 +3720,19 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载Y轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载Y轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
                 }
                 else
                 {
-                    MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3768,7 +3768,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MZ.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MZ轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MZ轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3780,7 +3780,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3806,7 +3806,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MZ.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MZ轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MZ轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3818,7 +3818,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3844,19 +3844,19 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MZ轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MZ轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
                 }
                 else
                 {
-                    MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3892,7 +3892,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MZ轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MZ轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3904,7 +3904,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3940,7 +3940,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MR.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载R轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载R轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3952,7 +3952,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3978,7 +3978,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MR.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载Y轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载Y轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -3990,7 +3990,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4016,7 +4016,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载R轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载R轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -4028,7 +4028,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4064,7 +4064,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载R轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载R轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -4076,7 +4076,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4112,7 +4112,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_CJ.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载夹爪轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载夹爪轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -4124,7 +4124,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4162,7 +4162,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4188,7 +4188,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载夹爪轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载夹爪轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -4200,7 +4200,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4236,7 +4236,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载夹爪轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载夹爪轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -4248,7 +4248,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4288,7 +4288,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4316,7 +4316,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4344,7 +4344,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4383,7 +4383,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4421,7 +4421,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_IX.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("IX轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("IX轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 //else
@@ -4431,7 +4431,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("IX轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("IX轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4459,7 +4459,7 @@ namespace ZMSYSTEM.UI
 
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("IX轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("IX轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 //else
@@ -4469,7 +4469,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4497,7 +4497,7 @@ namespace ZMSYSTEM.UI
 
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("IX轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("IX轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 //else
@@ -4507,7 +4507,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4548,7 +4548,7 @@ namespace ZMSYSTEM.UI
 
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("IX轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("IX轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 //else
@@ -4558,7 +4558,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4600,7 +4600,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4628,7 +4628,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4656,7 +4656,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4695,7 +4695,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4741,7 +4741,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4775,7 +4775,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4808,7 +4808,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4852,7 +4852,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4894,7 +4894,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
                     {
@@ -4909,7 +4909,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4940,7 +4940,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
@@ -4956,7 +4956,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4972,13 +4972,13 @@ namespace ZMSYSTEM.UI
                 ret = global.LPlat.CoverClose(ref err);
                 if (!ret)
                 {
-                    MessageBox.Show(Lang.T("左平台盖板关闭失败！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("左平台盖板关闭失败！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
                 ret = global.LPlat.CoverDown(ref err);
                 if (!ret)
                 {
-                    MessageBox.Show(Lang.T("左平台下降失败！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("左平台下降失败！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
                 if (global.motion.Handle != (IntPtr)0)
@@ -5029,7 +5029,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Y1轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Y1轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5043,13 +5043,13 @@ namespace ZMSYSTEM.UI
                 ret = global.RPlat.CoverClose(ref err);
                 if (!ret)
                 {
-                    MessageBox.Show(Lang.T("右平台盖板关闭失败！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("右平台盖板关闭失败！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
                 ret = global.RPlat.CoverDown(ref err);
                 if (!ret)
                 {
-                    MessageBox.Show(Lang.T("右平台下降失败！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("右平台下降失败！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -5107,7 +5107,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Y2轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Y2轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
 
@@ -5151,7 +5151,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
@@ -5168,7 +5168,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5196,7 +5196,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
@@ -5213,7 +5213,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5257,7 +5257,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MX轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MX轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
@@ -5273,7 +5273,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5320,7 +5320,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MX轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MX轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
@@ -5336,7 +5336,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5378,7 +5378,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MZ轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MZ轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
@@ -5389,12 +5389,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5421,7 +5421,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MX轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MX轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
@@ -5432,12 +5432,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5464,7 +5464,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MX轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MX轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
@@ -5475,12 +5475,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5551,7 +5551,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5567,7 +5567,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("OX轴异常！\\r\\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("OX轴异常！\r\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -8487,7 +8487,7 @@ namespace ZMSYSTEM.UI
                     global.motion.GetPosition(nAxis, ref curpos1, ref err);
                     if (Math.Abs(curpos - curpos1) > 10)
                     {
-                        MessageBox.Show(Lang.T("平台未对齐，请先将平台对齐\\r\\n再勾选二合一单平台模式！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("平台未对齐，请先将平台对齐\r\n再勾选二合一单平台模式！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         Cb_SinglePlatMode.IsChecked = false;
                         global.systemParameter.SinglePlatMode = false;
                         global.motion.AddAxis(global.RPlat.DevParameter.AxisIndex, -1, ref err);
@@ -9818,23 +9818,23 @@ namespace ZMSYSTEM.UI
                     bool ret = global.LCut.SwitchRCylinder(true, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_R.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("R轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("R轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 else
                 {
-                    MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show(Lang.T("R轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("R轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         /// <summary>
@@ -9863,23 +9863,23 @@ namespace ZMSYSTEM.UI
                     bool ret = global.LCut.SwitchRCylinder(true, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_R.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("R轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("R轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 else
                 {
-                    MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show(Lang.T("R轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("R轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -9909,23 +9909,23 @@ namespace ZMSYSTEM.UI
                     bool ret = global.LCut.SwitchRCylinder(true, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("R轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("R轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 else
                 {
-                    MessageBox.Show(Lang.T("未连接控制器！\\r\\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show(Lang.T("R轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("R轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -9969,13 +9969,13 @@ namespace ZMSYSTEM.UI
                     bool ret = global.LCut.SwitchRCylinder(true, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("R轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("R轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 //else
@@ -9985,7 +9985,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("R轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("R轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         /// <summary>
@@ -10027,13 +10027,13 @@ namespace ZMSYSTEM.UI
                     bool ret = global.LCut.SwitchRCylinder(true, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("R轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("R轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
                     {
@@ -10047,7 +10047,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("R轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("R轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -10086,7 +10086,7 @@ namespace ZMSYSTEM.UI
             bool ret = global.LCut.SwitchRCylinder(true, ref err);
             if (!ret)
             {
-                MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("R轴夹紧气缸打开异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             if (!global.motion.Move(nAxis, ap, dst, true, ref err))
@@ -10775,10 +10775,12 @@ namespace ZMSYSTEM.UI
      
         private void gridMesSetting_Loaded(object sender, RoutedEventArgs e)
         {
-            // 动态创建用户控件
+            // 动态创建用户控件并应用多语言热切换适配
             //var FORVIA_FKS_UI = new FORVIA_FKS_UI();
             //gridMesSetting.Children.Add(FORVIA_FKS_UI);
             var mesUI = global.mes.GetMesUI();
+            ZMSYSTEM.MES.MesViewLocalization.AttachFrame(gridMesSetting);
+            ZMSYSTEM.MES.MesViewLocalization.Apply(mesUI);
             gridMesSetting.Navigate(mesUI);
             //this.Content = gridMesSetting;
         }
@@ -10835,7 +10837,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_NG.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("NG轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("NG轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 //else
@@ -10845,7 +10847,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("NG轴异常！\\r\\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("NG轴异常！\r\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         private void Bt_MoveBurden_NG_Click(object sender, RoutedEventArgs e)
@@ -10869,7 +10871,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_NG.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("NG轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("NG轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 //else
@@ -10879,7 +10881,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("NG轴异常！\\r\\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("NG轴异常！\r\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -10904,7 +10906,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("NG轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("NG轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 //else
@@ -10949,7 +10951,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("NG轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("NG轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 //else
@@ -10983,7 +10985,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("NG轴异常！\\r\\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("NG轴异常！\r\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11018,7 +11020,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("废料拉带轴异常！\\r\\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("废料拉带轴异常！\r\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11051,7 +11053,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("废料拉带轴异常！\\r\\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("废料拉带轴异常！\r\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11126,7 +11128,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("废料拉带轴异常！\\r\\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("废料拉带轴异常！\r\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11150,7 +11152,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("废料拉带轴异常！\\r\\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("废料拉带轴异常！\r\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         #endregion
@@ -11457,7 +11459,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MX2.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MX轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MX轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -11469,7 +11471,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11497,7 +11499,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MX2.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MX轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MX轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -11509,7 +11511,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11537,7 +11539,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载X轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载X轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -11549,7 +11551,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11587,7 +11589,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("移载X轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("移载X轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -11599,7 +11601,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11653,7 +11655,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MX轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MX轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
@@ -11669,7 +11671,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11778,7 +11780,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MZ2.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MZ轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MZ轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -11790,7 +11792,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11816,7 +11818,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_MZ2.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MZ轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MZ轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -11828,7 +11830,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11854,7 +11856,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MZ轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MZ轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -11866,7 +11868,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11902,7 +11904,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MZ轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MZ轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -11914,7 +11916,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -11966,7 +11968,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("MZ轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("MZ轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
@@ -11982,7 +11984,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("MZ轴回零异常！\\r\\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("MZ轴回零异常！\r\n异常信息:"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -12164,7 +12166,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_RF.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("RF轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("RF轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -12176,7 +12178,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         /// <summary>
@@ -12205,7 +12207,7 @@ namespace ZMSYSTEM.UI
                     bool ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_RF.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("RF轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("RF轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -12217,7 +12219,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         /// <summary>
@@ -12244,14 +12246,14 @@ namespace ZMSYSTEM.UI
                 bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                 if (!ret)
                 {
-                    MessageBox.Show(Lang.T("RF轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("RF轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
                 dpTimer.Start();
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -12289,14 +12291,14 @@ namespace ZMSYSTEM.UI
                 bool ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                 if (!ret)
                 {
-                    MessageBox.Show(Lang.T("RF轴异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("RF轴异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
                 dpTimer.Start();
             }
             catch
             {
-                MessageBox.Show(Lang.T("Z轴异常！\\r\\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -12590,7 +12592,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Decrement, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show("出料平台轴相对运动失败,异常信息:" + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.F("出料平台轴相对运动失败,异常信息:{0}", global.motion.GetErrDescription(err)), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -12598,7 +12600,7 @@ namespace ZMSYSTEM.UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show("出料平台轴相对运动失败,异常信息:" + ex.ToString(), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.F("出料平台轴相对运动失败,异常信息:{0}", ex.ToString()), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -12635,7 +12637,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, MotionDirection.Increment, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show("出料平台轴相对运动失败,异常信息:" + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.F("出料平台轴相对运动失败,异常信息:{0}", global.motion.GetErrDescription(err)), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -12643,7 +12645,7 @@ namespace ZMSYSTEM.UI
             }
             catch(Exception ex)
             {
-                MessageBox.Show("出料平台轴相对运动失败,异常信息:" + ex.ToString(), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.F("出料平台轴相对运动失败,异常信息:{0}", ex.ToString()), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -12686,7 +12688,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_OP.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show("出料平台轴寸动失败,异常信息:" + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.F("出料平台轴寸动失败,异常信息:{0}", global.motion.GetErrDescription(err)), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -12694,7 +12696,7 @@ namespace ZMSYSTEM.UI
             }
             catch(Exception ex)
             {
-                MessageBox.Show("出料平台轴寸动失败,异常信息:" + ex.ToString(), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.F("出料平台轴寸动失败,异常信息:{0}", ex.ToString()), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -12727,7 +12729,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Move(nAxis, parameter, dir * Convert.ToSingle(Tbx_Step_OP.Text), false, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show("出料平台轴寸动失败,异常信息:" + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.F("出料平台轴寸动失败,异常信息:{0}", global.motion.GetErrDescription(err)), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     dpTimer.Start();
@@ -12735,7 +12737,7 @@ namespace ZMSYSTEM.UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show("出料平台轴寸动失败,异常信息:" + ex.ToString(), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.F("出料平台轴寸动失败,异常信息:{0}", ex.ToString()), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         private void Bt_Home_OP_Click(object sender, RoutedEventArgs e)
@@ -12761,7 +12763,7 @@ namespace ZMSYSTEM.UI
                     ret = global.motion.Home(nAxis, parameter, ref err);
                     if (!ret)
                     {
-                        MessageBox.Show(Lang.T("X轴回零异常！\\r\\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("X轴回零异常！\r\n异常信息:") + global.motion.GetErrDescription(err), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                     if ((Seprays.Motion.Interface.MotionType)((int)global.Management.motionType) == Seprays.Motion.Interface.MotionType.GG)
                     {
@@ -12772,7 +12774,7 @@ namespace ZMSYSTEM.UI
             }
             catch
             {
-                MessageBox.Show(Lang.T("X轴回零异常！\\r\\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X轴回零异常！\r\n请检查回零参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

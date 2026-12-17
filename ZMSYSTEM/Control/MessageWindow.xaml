@@ -5,13 +5,21 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ZMSYSTEM.UI"
         mc:Ignorable="d"
-        Title="MessageWindow" Height="200" Width="300" WindowStyle="None" ResizeMode="NoResize" Background="#FFB9CB03" Topmost="True"
+        Title="MessageWindow" Height="200" Width="360" WindowStyle="None" ResizeMode="NoResize" Background="#FFF8FAFC" Topmost="True"
         xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
-    <Grid>
-        <TextBlock x:Name="lblMsg" Margin="69,60,49,56" TextWrapping="Wrap" Text="{lang:Tr 请确认是否修改相机焦距}" FontSize="16"/>
-        <Button x:Name="Btn_Ok" Content="{lang:Tr 确定}" HorizontalAlignment="Left" Height="28" Margin="89,162,0,0" VerticalAlignment="Top" Width="47" Click="Btn_Ok_Click"/>
-        <Button x:Name="Btn_Cancel" Content="{lang:Tr 取消}" HorizontalAlignment="Left" Height="28" Margin="167,162,0,0" VerticalAlignment="Top" Width="47" Click="Btn_Cancel_Click"/>
-        <TextBlock x:Name="lblTitle" HorizontalAlignment="Left" Height="18" Margin="10,5,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="113"/>
-
-    </Grid>
+    <Border BorderBrush="#FFCBD5E1" BorderThickness="1.5" CornerRadius="6" Background="#FFF8FAFC">
+        <Grid Margin="18,14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="lblTitle" Grid.Row="0" FontSize="14" FontWeight="SemiBold" Foreground="#FF1E293B" TextWrapping="Wrap"/>
+            <TextBlock x:Name="lblMsg" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Text="{lang:Tr 请确认是否修改相机焦距}" FontSize="15" Foreground="#FF334155" Margin="8,10"/>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                <Button x:Name="Btn_Ok" Content="{lang:Tr 确定}" Height="32" MinWidth="88" Margin="0,0,18,0" Click="Btn_Ok_Click"/>
+                <Button x:Name="Btn_Cancel" Content="{lang:Tr 取消}" Height="32" MinWidth="88" Click="Btn_Cancel_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
 </Window>

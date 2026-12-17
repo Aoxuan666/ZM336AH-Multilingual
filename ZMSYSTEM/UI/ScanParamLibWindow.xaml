@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ZMSYSTEM.UI"
         mc:Ignorable="d"
-        Title="{lang:Tr 扫码枪参数库}" Height="180" Width="800" Topmost="True" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Title="{lang:Tr 扫码枪参数库}" Height="220" Width="920" Topmost="True" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
     <Grid>
         <Grid.ColumnDefinitions>
@@ -16,7 +16,14 @@
             <RowDefinition Height="9*"/>
             <RowDefinition Height="2*"/>
         </Grid.RowDefinitions>
-        <DataGrid x:Name="dgScanParamLib" Grid.Row="0" SelectionUnit="Cell" HorizontalAlignment="Left" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="False" IsReadOnly="True" Grid.ColumnSpan="2" Margin="0,0,0,30" Grid.RowSpan="2">
+        <DataGrid x:Name="dgScanParamLib" Grid.Row="0" SelectionUnit="Cell" HorizontalAlignment="Stretch" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="False" IsReadOnly="True" Grid.ColumnSpan="2" Margin="0,0,0,4">
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="ContentTemplate" Value="{StaticResource CompactCaption}"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="Padding" Value="4,3"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
             <DataGrid.Columns>
                 <DataGridTextColumn lang:Loc.Header="设定项目" Width="3*" Binding="{Binding [0]}"></DataGridTextColumn>
                 <DataGridTextColumn lang:Loc.Header="储存区1" Width="2*" Binding="{Binding [1]}"></DataGridTextColumn>

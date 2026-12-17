@@ -489,7 +489,7 @@ namespace ZMSYSTEM.Services
                     Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", (int)SystemErr.Err_Cutter_Inventory_Failed, msg);
                     global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                     Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                    MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                    MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                     Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                     if (r.Type == ResultType.Yes)
                     {
@@ -563,7 +563,7 @@ namespace ZMSYSTEM.Services
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, msg);
                             global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                             Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("左平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("左平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                             if (r.Type == ResultType.Yes)
                             {
@@ -627,7 +627,7 @@ namespace ZMSYSTEM.Services
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", (int)SystemErr.Err_Cutter_Inventory_Failed, msg);
                             global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                             Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("左平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("左平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                             if (r.Type == ResultType.Yes)
                             {
@@ -656,7 +656,7 @@ namespace ZMSYSTEM.Services
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", (int)SystemErr.Err_Cutter_Inventory_Failed, msg);
                             global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                             Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("左平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("左平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                             if (r.Type == ResultType.Yes)
                             {
@@ -727,7 +727,7 @@ namespace ZMSYSTEM.Services
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, msg);
                                 global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                                 Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("右平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("右平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                                 if (r.Type == ResultType.Yes)
                                 {
@@ -824,7 +824,7 @@ namespace ZMSYSTEM.Services
                         Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", (int)SystemErr.Err_Cutter_Inventory_Failed, msg);
                         global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                         Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                        MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("右平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                        MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("右平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                         Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                         if (r.Type == ResultType.Yes)
                         {
@@ -859,7 +859,7 @@ namespace ZMSYSTEM.Services
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", (int)SystemErr.Err_Cutter_Inventory_Failed, msg);
                             global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                             Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("左平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("左平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                             if (r.Type == ResultType.Yes)
                             {
@@ -888,7 +888,7 @@ namespace ZMSYSTEM.Services
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", (int)SystemErr.Err_Cutter_Inventory_Failed, msg);
                             global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                             Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("右平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("右平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                             if (r.Type == ResultType.Yes)
                             {
@@ -955,7 +955,7 @@ namespace ZMSYSTEM.Services
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, msg);
                                 global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                                 Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("右平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("右平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                                 if (r.Type == ResultType.Yes)
                                 {
@@ -989,7 +989,7 @@ namespace ZMSYSTEM.Services
                                 Common.Common.SwitchExtramanAlarm(true, ref err);
                                 string msg = Common.Common.GetErrDescription((int)SystemErr.Err_Cutter_Inventory_Failed);
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", (int)SystemErr.Err_Cutter_Inventory_Failed, msg);
-                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("右平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("右平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                                 if (r.Type == ResultType.Yes)
                                 {
@@ -1127,7 +1127,7 @@ namespace ZMSYSTEM.Services
                                 }
                                 global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                                 Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("左平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("左平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                                 if (r.Type == ResultType.Yes)
                                 {
@@ -1195,7 +1195,7 @@ namespace ZMSYSTEM.Services
                         }
                         global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                         Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                        MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("左平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                        MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("左平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                         Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                         if (r.Type == ResultType.Yes)
                         {
@@ -1262,7 +1262,7 @@ namespace ZMSYSTEM.Services
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, msg);
                                 global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                                 Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("右平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("右平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                                 if (r.Type == ResultType.Yes)
                                 {
@@ -1332,7 +1332,7 @@ namespace ZMSYSTEM.Services
                         Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", (int)SystemErr.Err_Cutter_Inventory_Failed, msg);
                         global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                         Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                        MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("右平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                        MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("右平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                         Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                         if (r.Type == ResultType.Yes)
                         {
@@ -1428,7 +1428,7 @@ namespace ZMSYSTEM.Services
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, msg);
                                 global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                                 Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("左平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("左平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                                 if (r.Type == ResultType.Yes)
                                 {
@@ -1472,7 +1472,7 @@ namespace ZMSYSTEM.Services
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, msg);
                                 global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                                 Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("左平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("左平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                                 if (r.Type == ResultType.Yes)
                                 {
@@ -1531,7 +1531,7 @@ namespace ZMSYSTEM.Services
                                 }
                                 global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                                 Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("右平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                                MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("右平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                                 Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                                 if (r.Type == ResultType.Yes)
                                 {
@@ -1626,7 +1626,7 @@ namespace ZMSYSTEM.Services
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", (int)SystemErr.Err_Cutter_Inventory_Failed, msg);
                             global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                             Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("左平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("左平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                             if (r.Type == ResultType.Yes)
                             {
@@ -1687,7 +1687,7 @@ namespace ZMSYSTEM.Services
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, msg);
                             global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                             Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("右平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("右平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                             if (r.Type == ResultType.Yes)
                             {
@@ -1723,7 +1723,7 @@ namespace ZMSYSTEM.Services
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", (int)SystemErr.Err_Cutter_Inventory_Failed, msg);
                             global.Machine.MachinePause(Machine.MachineSigType.PAUSE, (int)SystemErr.Err_Pause, ref err);
                             Common.Common.LightingControlAndBuzzer(true, false, false, 2, ref err);
-                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog("右平台当前换刀位换刀失败，错误原因：" + msg + "，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", MessageButton.YesNo);
+                            MessageResult r = Seprays.Core.Control.MessageWindow.ShowDialog(Lang.F("右平台当前换刀位换刀失败，错误原因：{0}，点击YES将继续下一刀槽位换刀，点击NO将停止换刀并停机", msg), MessageButton.YesNo);
                             Common.Common.WriteMessage(false, ThisFile, "ChangeToolThread", err, r.Type.ToString());
                             if (r.Type == ResultType.Yes)
                             {

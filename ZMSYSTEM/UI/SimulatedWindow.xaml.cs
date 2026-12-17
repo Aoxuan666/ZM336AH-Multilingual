@@ -1,4 +1,5 @@
-﻿using Seprays.Vision;
+﻿using Seprays.Model.Localization;
+using Seprays.Vision;
 using HalconDotNet;
 using System;
 using System.Collections.Generic;
@@ -179,13 +180,13 @@ namespace ZMSYSTEM.UI
                                             }
                                             else
                                             {
-                                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                             }
                                         }
                                     }
                                     catch
                                     {
-                                        MessageBox.Show("Y1轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                        MessageBox.Show(Lang.T("Y1轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                     }
                                 }
                             }
@@ -236,13 +237,13 @@ namespace ZMSYSTEM.UI
                                             }
                                             else
                                             {
-                                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                             }
                                         }
                                     }
                                     catch
                                     {
-                                        MessageBox.Show("Y1轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                        MessageBox.Show(Lang.T("Y1轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                     }
                                 }
                             }
@@ -324,13 +325,13 @@ namespace ZMSYSTEM.UI
                                             }
                                             else
                                             {
-                                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                             }
                                         }
                                     }
                                     catch
                                     {
-                                        MessageBox.Show("Y2轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                        MessageBox.Show(Lang.T("Y2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                     }
                                 }
                             }
@@ -391,13 +392,13 @@ namespace ZMSYSTEM.UI
                                             }
                                             else
                                             {
-                                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                             }
                                         }
                                     }
                                     catch
                                     {
-                                        MessageBox.Show("Y2轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                        MessageBox.Show(Lang.T("Y2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                     }
                                 }
                             }
@@ -669,7 +670,7 @@ namespace ZMSYSTEM.UI
                                 msg = "传感器" + global.systemParameter.InNums[38].ToString() + "没感应到";
                             if (iostate1 == 0)
                                 msg = "传感器" + global.systemParameter.InNums[42].ToString() + "没感应到";
-                            //System.Windows.MessageBox.Show(msg, "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            //System.Windows.MessageBox.Show(msg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             global.logger.Info("定位-->当前步数:" + PLSTEP.ToString() + "-->信息：" + msg);
                             PLSTEP = 100;
                         }
@@ -702,7 +703,7 @@ namespace ZMSYSTEM.UI
                                 msg = "传感器" + global.systemParameter.InNums[37].ToString() + "没感应到";
                             if (iostate1 == 0)
                                 msg = "传感器" + global.systemParameter.InNums[41].ToString() + "没感应到";
-                            //System.Windows.MessageBox.Show(msg, "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            //System.Windows.MessageBox.Show(msg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             global.logger.Info("定位-->当前步数:" + PLSTEP.ToString() + "-->信息：" + msg);
                             PLSTEP = 100;
                         }
@@ -787,7 +788,7 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                 msg = "控制器链接失败，请检测IP地址!";
                                 PLSTEP = 100;
                                 break;
@@ -819,7 +820,7 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                 msg = "控制器链接失败，请检测IP地址!";
                                 PLSTEP = 100;
                                 break;
@@ -852,7 +853,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "MARK1没有到位XY1!";
                                     PLSTEP = 100;
                                     break;
@@ -875,7 +876,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "MARK1没有到位XY2!";
                                     PLSTEP = 100;
                                     break;
@@ -1025,7 +1026,7 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                 msg = "控制器链接失败，请检测IP地址!";
                                 PLSTEP = 100;
                                 break;
@@ -1056,7 +1057,7 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                 msg = "控制器链接失败，请检测IP地址!";
                                 PLSTEP = 100;
                                 break;
@@ -1090,7 +1091,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "MARK2没有到位XY1!";
                                     PLSTEP = 100;
                                     break;
@@ -1114,7 +1115,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "MARK2没有到位XY2!";
                                     PLSTEP = 100;
                                     break;
@@ -1422,7 +1423,7 @@ namespace ZMSYSTEM.UI
                                 msg = "传感器" + global.systemParameter.InNums[36].ToString() + "没感应到";
                             if (iostate1 == 0)
                                 msg = "传感器" + global.systemParameter.InNums[40].ToString() + "没感应到";
-                            //System.Windows.MessageBox.Show(msg, "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            //System.Windows.MessageBox.Show(msg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             global.logger.Info("定位-->当前步数:" + PLSTEP.ToString() + "-->信息：" + msg);
                             PLSTEP = 100;
                         }
@@ -1568,7 +1569,7 @@ namespace ZMSYSTEM.UI
                                 msg = "传感器" + global.systemParameter.InNums[39].ToString() + "没感应到";
                             if (iostate1 == 0)
                                 msg = "传感器" + global.systemParameter.InNums[43].ToString() + "没感应到";
-                            //System.Windows.MessageBox.Show(msg, "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            //System.Windows.MessageBox.Show(msg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             global.logger.Info("复归-->当前步数:" + PLSTEP.ToString() + "-->信息：" + msg);
                             PLSTEP = 100;
                             MainWindow.PlatformIndex = 0;
@@ -1581,7 +1582,7 @@ namespace ZMSYSTEM.UI
                         MainWindow.RightPlatMove = false;
                         MainWindow.LeftAxisMove = false;
                         MainWindow.RightAxisMove = false;
-                        MessageBox.Show(msg, "提示", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                        MessageBox.Show(msg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
                         break;
                 }
                 Thread.Sleep(10);
@@ -1644,13 +1645,13 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                         }
                                     }
                                 }
                                 catch
                                 {
-                                    MessageBox.Show("Y1轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                    MessageBox.Show(Lang.T("Y1轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                 }
                             }
                         }
@@ -1691,13 +1692,13 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                         }
                                     }
                                 }
                                 catch
                                 {
-                                    MessageBox.Show("Y1轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                    MessageBox.Show(Lang.T("Y1轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                 }
                             }
                         }
@@ -1749,13 +1750,13 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                         }
                                     }
                                 }
                                 catch
                                 {
-                                    MessageBox.Show("Y2轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                    MessageBox.Show(Lang.T("Y2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                 }
                             }
                         }
@@ -1796,13 +1797,13 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                         }
                                     }
                                 }
                                 catch
                                 {
-                                    MessageBox.Show("Y2轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                    MessageBox.Show(Lang.T("Y2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                 }
                             }
                         }
@@ -2131,7 +2132,7 @@ namespace ZMSYSTEM.UI
                 return;
             }
 
-            //if (MessageBox.Show("是否保存程序", "提示", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+            //if (MessageBox.Show(Lang.T("是否保存程序"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
             {
                 STOP = true;
                 pTRun = false;
@@ -2174,7 +2175,7 @@ namespace ZMSYSTEM.UI
                         }
                         if (!CompareObj(lrParamOrg, global.leftParameter) || orgExposureTime !=global.cameraOne.ExposureTime || orgSaturation !=global.cameraOne.Saturation || orgGamma !=global.cameraOne.Gamma)
                         {
-                            if (MessageBox.Show("是否保存程序", "提示", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+                            if (MessageBox.Show(Lang.T("是否保存程序"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
                             {
                                 try
                                 {
@@ -2216,7 +2217,7 @@ namespace ZMSYSTEM.UI
                         }
                         if (!CompareObj(lrParamOrg, global.rightParameter) || orgExposureTime !=global.cameraOne.ExposureTime || orgSaturation !=global.cameraOne.Saturation || orgGamma !=global.cameraOne.Gamma)
                         {
-                            if (MessageBox.Show("是否保存程序", "提示", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+                            if (MessageBox.Show(Lang.T("是否保存程序"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
                             {
                                 try
                                 {
@@ -2812,7 +2813,7 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                    MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                 }
             }
             else if (MainWindow.PlatformIndex == 2)
@@ -2835,7 +2836,7 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                    MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                 }
             }
         }
@@ -2868,12 +2869,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show("X或Y轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X或Y轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3046,12 +3047,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show("X或Y轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X或Y轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3162,12 +3163,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show("X轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("X轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3195,12 +3196,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3230,12 +3231,12 @@ namespace ZMSYSTEM.UI
                     }
                     else
                     {
-                        MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 catch
                 {
-                    MessageBox.Show("Y1轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("Y1轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             else if (MainWindow.PlatformIndex == 2)
@@ -3261,12 +3262,12 @@ namespace ZMSYSTEM.UI
                     }
                     else
                     {
-                        MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 catch
                 {
-                    MessageBox.Show("Y2轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("Y2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
@@ -3297,12 +3298,12 @@ namespace ZMSYSTEM.UI
                     }
                     else
                     {
-                        MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 catch
                 {
-                    MessageBox.Show("Y1轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("Y1轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             else if (MainWindow.PlatformIndex == 2)
@@ -3328,12 +3329,12 @@ namespace ZMSYSTEM.UI
                     }
                     else
                     {
-                        MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 catch
                 {
-                    MessageBox.Show("Y2轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("Y2轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
@@ -3361,12 +3362,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3402,12 +3403,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3603,12 +3604,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3642,12 +3643,12 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch
             {
-                MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3914,7 +3915,7 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                 msg = "控制器链接失败，请检测IP地址!";
                                 STEP = 100;
                                 break;
@@ -3948,7 +3949,7 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                 msg = "控制器链接失败，请检测IP地址!";
                                 STEP = 100;
                                 break;
@@ -3981,7 +3982,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "MARK1没有到位XY1!";
                                     STEP = 100;
                                     break;
@@ -4004,7 +4005,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "MARK1没有到位XY2!";
                                     STEP = 100;
                                     break;
@@ -4083,7 +4084,7 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                 msg = "控制器链接失败，请检测IP地址!";
                                 STEP = 100;
                                 break;
@@ -4109,7 +4110,7 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                 msg = "控制器链接失败，请检测IP地址!";
                                 STEP = 100;
                                 break;
@@ -4142,7 +4143,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "MARK2没有到位XY1!";
                                     STEP = 100;
                                     break;
@@ -4165,7 +4166,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "MARK2没有到位XY2!";
                                     STEP = 100;
                                     break;
@@ -4305,7 +4306,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "控制器链接失败，请检测IP地址!";
                                     STEP = 100;
                                     break;
@@ -4382,7 +4383,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "控制器链接失败，请检测IP地址!";
                                     STEP = 100;
                                     break;
@@ -4482,7 +4483,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             STEP = 100;
                                             break;
@@ -4522,7 +4523,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             STEP = 100;
                                             break;
@@ -4560,7 +4561,7 @@ namespace ZMSYSTEM.UI
                                         //        }
                                         //        else
                                         //        {
-                                        //            MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                        //            MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                         //        }
                                         //        STEP = 12;
                                         //        break;
@@ -4599,7 +4600,7 @@ namespace ZMSYSTEM.UI
                                         //        }
                                         //        else
                                         //        {
-                                        //            MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                        //            MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                         //        }
                                         //        STEP = 11;
                                         //        break;
@@ -4644,7 +4645,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             STEP = 100;
                                             break;
@@ -4685,7 +4686,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             STEP = 100;
                                             break;
@@ -4725,7 +4726,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             STEP = 100;
                                             break;
@@ -4763,7 +4764,7 @@ namespace ZMSYSTEM.UI
                                         //        }
                                         //        else
                                         //        {
-                                        //            MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                        //            MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                         //        }
                                         //        STEP = 12;
                                         //        break;
@@ -4802,7 +4803,7 @@ namespace ZMSYSTEM.UI
                                         //        }
                                         //        else
                                         //        {
-                                        //            MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                        //            MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                         //        }
                                         //        STEP = 11;
                                         //        break;
@@ -4847,7 +4848,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             STEP = 100;
                                             break;
@@ -4959,7 +4960,7 @@ namespace ZMSYSTEM.UI
                     case 100:
                         STEP = 200;
                         sRun = false;
-                        MessageBox.Show(msg, "提示", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly); 
+                        MessageBox.Show(msg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly); 
                        
                         break;
                 }
@@ -7230,7 +7231,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "控制器链接失败，请检测IP地址!";
                                     USTEP = 100;
                                     break;
@@ -7265,7 +7266,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "控制器链接失败，请检测IP地址!";
                                     USTEP = 100;
                                     break;
@@ -7403,7 +7404,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             USTEP = 100;
                                             break;
@@ -7441,7 +7442,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             USTEP = 100;
                                             break;
@@ -7480,7 +7481,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             USTEP = 100;
                                             break;
@@ -7519,7 +7520,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             USTEP = 100;
                                             break;
@@ -7772,7 +7773,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             USTEP = 100;
                                             break;
@@ -7813,7 +7814,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             USTEP = 100;
                                             break;
@@ -8022,7 +8023,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             USTEP = 100;
                                             break;
@@ -8060,7 +8061,7 @@ namespace ZMSYSTEM.UI
                                         }
                                         else
                                         {
-                                            //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                            //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                             msg = "控制器链接失败，请检测IP地址!";
                                             USTEP = 100;
                                             break;
@@ -8196,7 +8197,7 @@ namespace ZMSYSTEM.UI
                     case 100:
                         USTEP = 200;
                         uRun = false;
-                        MessageBox.Show(msg, "提示", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                        MessageBox.Show(msg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
 
                         break;
                 }
@@ -8293,11 +8294,11 @@ namespace ZMSYSTEM.UI
                     Common.Common.SaveProductData(true);
                     global.leftParameter = BinaryFormatterClass.Deserialize() as LRParam;
                     lrParamOrg = BinaryFormatterClass.Deserialize() as LRParam;
-                    MessageBox.Show("保存成功", "提示", MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                    MessageBox.Show(Lang.T("保存成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("保存失败", "提示", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                    MessageBox.Show(Lang.T("保存失败"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
                 }
             }
             else if (MainWindow.PlatformIndex == 2)
@@ -8315,11 +8316,11 @@ namespace ZMSYSTEM.UI
                     Common.Common.SaveProductData(false);
                     global.rightParameter = BinaryFormatterClass.Deserialize() as LRParam;
                     lrParamOrg = BinaryFormatterClass.Deserialize() as LRParam;
-                    MessageBox.Show("保存成功", "提示", MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                    MessageBox.Show(Lang.T("保存成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("保存失败", "提示", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                    MessageBox.Show(Lang.T("保存失败"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
                 }
             }
         }
@@ -8649,7 +8650,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "控制器链接失败，请检测IP地址!";
                                     STEP = 100;
                                     break;
@@ -8679,7 +8680,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "控制器链接失败，请检测IP地址!";
                                     STEP = 100;
                                     break;
@@ -8771,7 +8772,7 @@ namespace ZMSYSTEM.UI
                     case 100:
                         STEP = 200;
                         sRun = false;
-                        MessageBox.Show(msg, "提示", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                        MessageBox.Show(msg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
 
                         break;
                 }
@@ -9069,7 +9070,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "控制器链接失败，请检测IP地址!";
                                     STEP = 100;
                                     break;
@@ -9099,7 +9100,7 @@ namespace ZMSYSTEM.UI
                                 }
                                 else
                                 {
-                                    //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                    //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                     msg = "控制器链接失败，请检测IP地址!";
                                     STEP = 100;
                                     break;
@@ -9187,7 +9188,7 @@ namespace ZMSYSTEM.UI
                     case 100:
                         STEP = 200;
                         sRun = false;
-                        MessageBox.Show(msg, "提示", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                        MessageBox.Show(msg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
 
                         break;
                 }
@@ -9203,7 +9204,7 @@ namespace ZMSYSTEM.UI
                 {
                     if (global.LPINDEX == -1)
                     {
-                        MessageBox.Show("请先选择下刀点", "提示", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                        MessageBox.Show(Lang.T("请先选择下刀点"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
                         return;
                     }
                     else
@@ -9216,7 +9217,7 @@ namespace ZMSYSTEM.UI
                 {
                     if (global.RPINDEX == -1)
                     {
-                        MessageBox.Show("请先选择下刀点", "提示", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                        MessageBox.Show(Lang.T("请先选择下刀点"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
                         return;
                     }
                     else
@@ -9385,14 +9386,14 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                //MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                 msg = "未连接控制器！\r\n请重新连接。";
                                 STEP = 100;
                             }
                         }
                         catch
                         {
-                            //MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            //MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             msg = "Z轴异常！\r\n请检查参数。";
                             STEP = 100;
                         }
@@ -9426,14 +9427,14 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                //MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                 msg = "未连接控制器！\r\n请重新连接。";
                                 STEP = 100;
                             }
                         }
                         catch
                         {
-                            //MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            //MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             msg = "Z轴异常！\r\n请检查参数。";
                             STEP = 100;
                         }
@@ -9527,14 +9528,14 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                //MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                 msg = "未连接控制器！\r\n请重新连接。";
                                 STEP = 100;
                             }
                         }
                         catch
                         {
-                            //MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            //MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             msg = "Z轴异常！\r\n请检查参数。";
                             STEP = 100;
                         }
@@ -9656,14 +9657,14 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                //MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                                 msg = "未连接控制器！\r\n请重新连接。";
                                 STEP = 100;
                             }
                         }
                         catch
                         {
-                            //MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            //MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             msg = "Z轴异常！\r\n请检查参数。";
                             STEP = 100;
                         }
@@ -9761,7 +9762,7 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                ///MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                ///MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                 msg = "控制器链接失败，请检测IP地址!";
                                 STEP = 100;
                             }
@@ -9786,7 +9787,7 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                //MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                                //MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                                 msg = "控制器链接失败，请检测IP地址!";
                                 STEP = 100;
                             }
@@ -9853,7 +9854,7 @@ namespace ZMSYSTEM.UI
                             zmcaux.ZAux_Direct_SetOp(global.motion.Handle, global.systemParameter.OutNums[6], 0);
                             zmcaux.ZAux_Direct_SetOp(global.motion.Handle, global.systemParameter.OutNums[7], 0);
                         }
-                        MessageBox.Show(msg, "提示", MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                        MessageBox.Show(msg, Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
                         sRun = false;
                         break;
                 }
@@ -9883,7 +9884,7 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                    MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                 }
             }
             else if (MainWindow.PlatformIndex == 2)
@@ -9906,7 +9907,7 @@ namespace ZMSYSTEM.UI
                 }
                 else
                 {
-                    MessageBox.Show("控制器链接失败，请检测IP地址!", "警告");
+                    MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                 }
             }
         }
@@ -10429,12 +10430,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -10477,12 +10478,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -10525,12 +10526,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else if (MainWindow.PlatformIndex == 2)
@@ -10558,12 +10559,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -10606,12 +10607,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else if (MainWindow.PlatformIndex == 2)
@@ -10639,12 +10640,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -10687,12 +10688,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -10735,12 +10736,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -10783,12 +10784,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else if (MainWindow.PlatformIndex == 2)
@@ -10816,12 +10817,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -10864,12 +10865,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else if (MainWindow.PlatformIndex == 2)
@@ -10897,12 +10898,12 @@ namespace ZMSYSTEM.UI
                             }
                             else
                             {
-                                MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         catch
                         {
-                            MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 }
@@ -10972,12 +10973,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
@@ -11009,12 +11010,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
@@ -11046,12 +11047,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 else if (MainWindow.PlatformIndex == 2)
@@ -11079,12 +11080,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
@@ -11116,12 +11117,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 else if (MainWindow.PlatformIndex == 2)
@@ -11149,12 +11150,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
@@ -11186,12 +11187,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
@@ -11223,12 +11224,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
@@ -11260,12 +11261,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 else if (MainWindow.PlatformIndex == 2)
@@ -11293,12 +11294,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
@@ -11330,12 +11331,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 else if (MainWindow.PlatformIndex == 2)
@@ -11363,12 +11364,12 @@ namespace ZMSYSTEM.UI
                         }
                         else
                         {
-                            MessageBox.Show("未连接控制器！\r\n请重新连接。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     catch
                     {
-                        MessageBox.Show("Z轴异常！\r\n请检查参数。", "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Lang.T("Z轴异常！\r\n请检查参数。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
