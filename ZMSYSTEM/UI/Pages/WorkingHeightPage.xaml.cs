@@ -100,6 +100,7 @@ namespace ZMSYSTEM.UI.Pages
 
             float pos = 0;
             int err = 0;
+            ApplyLaserWorkHeightVisibility();
             Btn_PosCheck.IsEnabled = false;
             Btn_LaserAltimetry.IsEnabled = false;
             Rb_1Mill.IsEnabled = false;
@@ -135,7 +136,7 @@ namespace ZMSYSTEM.UI.Pages
                     }
                     MainWindow.cameraPage.canvas.IsEnabled = true;
                     Btn_PosCheck.IsEnabled = true;
-                    Btn_LaserAltimetry.IsEnabled = true;
+                    Btn_LaserAltimetry.IsEnabled = IsLaserWorkHeightEnabled();
                     Rb_1Mill.IsEnabled = true;
                     Rb_2Saw.IsEnabled = true;
                 }));
@@ -166,7 +167,7 @@ namespace ZMSYSTEM.UI.Pages
                         }
                         MainWindow.cameraPage.canvas.IsEnabled = true;
                         Btn_PosCheck.IsEnabled = true;
-                        Btn_LaserAltimetry.IsEnabled = true;
+                        Btn_LaserAltimetry.IsEnabled = IsLaserWorkHeightEnabled();
                         Rb_1Mill.IsEnabled = true;
                         Rb_2Saw.IsEnabled = true;
                     }));
@@ -280,7 +281,7 @@ namespace ZMSYSTEM.UI.Pages
                                     }
                                     MainWindow.cameraPage.canvas.IsEnabled = true;
                                     Btn_PosCheck.IsEnabled = true;
-                                    Btn_LaserAltimetry.IsEnabled = true;
+                                    Btn_LaserAltimetry.IsEnabled = IsLaserWorkHeightEnabled();
                                     Rb_1Mill.IsEnabled = true;
                                     Rb_2Saw.IsEnabled = true;
                                 }));
@@ -360,7 +361,7 @@ namespace ZMSYSTEM.UI.Pages
                                     }
                                     MainWindow.cameraPage.canvas.IsEnabled = true;
                                     Btn_PosCheck.IsEnabled = true;
-                                    Btn_LaserAltimetry.IsEnabled = true;
+                                    Btn_LaserAltimetry.IsEnabled = IsLaserWorkHeightEnabled();
                                     Rb_1Mill.IsEnabled = true;
                                     Rb_2Saw.IsEnabled = true;
                                 }));
@@ -480,7 +481,7 @@ namespace ZMSYSTEM.UI.Pages
             Btn_Close.IsEnabled = true;
             Btn_Close.Foreground = new SolidColorBrush(System.Windows.Media.Color.FromRgb(255, 0, 0));
             Btn_PosCheck.IsEnabled = true;
-            Btn_LaserAltimetry.IsEnabled = true;
+            Btn_LaserAltimetry.IsEnabled = IsLaserWorkHeightEnabled();
             PosCheckPopup.IsOpen = false;
             Thread backCameraPosThread = new Thread(BackCameraPosThreadFun);
             backCameraPosThread.IsBackground = true;
@@ -643,7 +644,7 @@ namespace ZMSYSTEM.UI.Pages
                 Btn_Close.IsEnabled = true;
                 Btn_Close.Foreground = new SolidColorBrush(System.Windows.Media.Color.FromRgb(255, 0, 0));
                 Btn_PosCheck.IsEnabled = true;
-                Btn_LaserAltimetry.IsEnabled = true;
+                Btn_LaserAltimetry.IsEnabled = IsLaserWorkHeightEnabled();
                 PosCheckPopup.IsOpen = false;
 
                 if (global.CurrPlat.PlatName == 1)
@@ -722,8 +723,25 @@ namespace ZMSYSTEM.UI.Pages
             //backCameraPosThread.Start();
         }
 
+        private bool IsLaserWorkHeightEnabled()
+        {
+            return global.systemParameter != null && global.systemParameter.EnableLaserWorkHeight;
+        }
+
+        private void ApplyLaserWorkHeightVisibility()
+        {
+            bool enabled = IsLaserWorkHeightEnabled();
+            Btn_LaserAltimetry.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
+            Grid.SetColumnSpan(Btn_PosCheck, enabled ? 1 : 3);
+            if (!enabled)
+            {
+                Btn_LaserAltimetry.IsEnabled = false;
+            }
+        }
+
         private async void Btn_LaserAltimetry_Click(object sender, RoutedEventArgs e)
         {
+            if (!IsLaserWorkHeightEnabled()) return;
             if (_isLaserMeasuring) return;
             if (global.motion == null || global.motion.Handle == (IntPtr)0)
             {
@@ -854,7 +872,7 @@ namespace ZMSYSTEM.UI.Pages
                 global.CameraCanvasClick = false;
                 MainWindow.cameraPage.canvas.IsEnabled = true;
                 Btn_PosCheck.IsEnabled = true;
-                Btn_LaserAltimetry.IsEnabled = true;
+                Btn_LaserAltimetry.IsEnabled = IsLaserWorkHeightEnabled();
                 Btn_Close.IsEnabled = true;
             }
         }

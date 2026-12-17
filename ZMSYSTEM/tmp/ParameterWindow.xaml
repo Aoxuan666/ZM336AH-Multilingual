@@ -5059,6 +5059,7 @@
                                                     <CheckBox x:Name="Cb_DoorTestCloseSystem" Content="{lang:Tr 安全门检知关闭}" Margin="5,2.5" VerticalAlignment="Center" ContentTemplate="{StaticResource SettingCaption}" MinHeight="24" VerticalContentAlignment="Center"/>
                                                     <CheckBox x:Name="Cb_LightTestCloseSystem" Content="{lang:Tr 安全光栅检知关闭}" Margin="5,2.5" VerticalAlignment="Center" ContentTemplate="{StaticResource SettingCaption}" MinHeight="24" VerticalContentAlignment="Center"/>
                                                     <CheckBox x:Name="Cb_EnableVisible" Content="{lang:Tr 隐藏安全光栅及安全门}" Margin="5,2.5" VerticalAlignment="Center" ContentTemplate="{StaticResource SettingCaption}" MinHeight="24" VerticalContentAlignment="Center"/>
+                                                    <CheckBox x:Name="Cb_EnableLaserWorkHeight" Content="{lang:Tr 启用作业高度激光自动测高}" Checked="Cb_EnableLaserWorkHeight_Changed" Unchecked="Cb_EnableLaserWorkHeight_Changed" Margin="5,2.5" VerticalAlignment="Center" ContentTemplate="{StaticResource SettingCaption}" MinHeight="24" VerticalContentAlignment="Center"/>
                                                 </StackPanel>
                                             </Border>
                                             <Border Style="{StaticResource SettingsGroup}" Grid.Column="1">

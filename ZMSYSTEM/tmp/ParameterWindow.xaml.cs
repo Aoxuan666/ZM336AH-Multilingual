@@ -185,6 +185,7 @@ namespace ZMSYSTEM.UI
                 global.systemParameter.LightTestCloseSystem = Common.Common.GetAndWriteParamChangeLog(Cb_LightTestCloseSystem, Lang.T("安全光栅检知关闭系统权限"), global.systemParameter.LightTestCloseSystem);
                 global.systemParameter.DoorTestCloseSystem = Common.Common.GetAndWriteParamChangeLog(Cb_DoorTestCloseSystem, Lang.T("安全门检知关闭系统权限"), global.systemParameter.DoorTestCloseSystem);
                 global.systemParameter.EnableVisible = Common.Common.GetAndWriteParamChangeLog(Cb_EnableVisible, Lang.T("隐藏安全光栅及安全门"), global.systemParameter.EnableVisible);
+                global.systemParameter.EnableLaserWorkHeight = Common.Common.GetAndWriteParamChangeLog(Cb_EnableLaserWorkHeight, Lang.T("启用作业高度激光自动测高"), global.systemParameter.EnableLaserWorkHeight);
 
 
                 global.systemParameter.CuttingDirection = Common.Common.GetAndWriteParamChangeLog(Cb_CuttingDirection, Lang.T("切割方向限制(注:仅支持锯片机)"), global.systemParameter.CuttingDirection);
@@ -6111,6 +6112,8 @@ namespace ZMSYSTEM.UI
                     Cb_DoorTestCloseSystem.IsChecked = global.systemParameter.DoorTestCloseSystem;
                     Cb_LightTestCloseSystem.IsChecked = global.systemParameter.LightTestCloseSystem;
                     Cb_EnableVisible.IsChecked = global.systemParameter.EnableVisible;
+                    Cb_EnableLaserWorkHeight.IsChecked = global.systemParameter.EnableLaserWorkHeight;
+                    UpdateLaserWorkHeightVisibility(global.systemParameter.EnableLaserWorkHeight);
 
                     Cb_CuttingDirection.IsChecked = global.systemParameter.CuttingDirection;
                     Cb_LeftToRight.IsChecked = global.systemParameter.LeftToRight;
@@ -6404,6 +6407,7 @@ namespace ZMSYSTEM.UI
         private void InitTabSoftware()
         {
             isInitSoftware = true;
+            UpdateLaserWorkHeightVisibility(IsLaserWorkHeightEnabledInDialog());
             Cb_IgnoreMainAxis.Visibility = Visibility.Hidden ;
             if (global.systemParameter.spindlesType == SpindlesType.Saw)
             {
@@ -7961,8 +7965,29 @@ namespace ZMSYSTEM.UI
 
         }
 
+        private bool IsLaserWorkHeightEnabledInDialog()
+        {
+            return isInitTabSystem && Cb_EnableLaserWorkHeight != null
+                ? Cb_EnableLaserWorkHeight.IsChecked == true
+                : (global.systemParameter != null && global.systemParameter.EnableLaserWorkHeight);
+        }
+
+        private void UpdateLaserWorkHeightVisibility(bool enabled)
+        {
+            if (Btn_LaserWorkHeightSet != null)
+            {
+                Btn_LaserWorkHeightSet.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
+        private void Cb_EnableLaserWorkHeight_Changed(object sender, RoutedEventArgs e)
+        {
+            UpdateLaserWorkHeightVisibility(Cb_EnableLaserWorkHeight != null && Cb_EnableLaserWorkHeight.IsChecked == true);
+        }
+
         private void Btn_LaserWorkHeightSet_Click(object sender, RoutedEventArgs e)
         {
+            if (!IsLaserWorkHeightEnabledInDialog()) return;
             if (global.Machine.currMachineState == MachineState.IDEL)
             {
                 MessageBox.Show(Lang.T("请先复位系统，在进行当前设置！"));

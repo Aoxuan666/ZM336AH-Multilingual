@@ -56,6 +56,8 @@ namespace Offline {
     readonly TextBlock status=new TextBlock{Foreground=Brushes.White,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(8,0,0,0)};
     UserControl view;
     bool loading;
+    bool enableLaserWorkHeight;
+    bool savedLaserWorkHeight;
     string current;
     int lastLanguage=-1;
     static readonly string folder=AppDomain.CurrentDomain.BaseDirectory;
@@ -294,6 +296,22 @@ namespace Offline {
                 }
                 var mes=Find<Frame>("gridMesSetting");
                 mes.Content=BuildMesPreview();
+                var cbLaser=view.FindName("Cb_EnableLaserWorkHeight") as CheckBox;
+                var btnLaserSet=view.FindName("Btn_LaserWorkHeightSet") as Button;
+                Action syncLaser=delegate{if(btnLaserSet!=null)btnLaserSet.Visibility=enableLaserWorkHeight?Visibility.Visible:Visibility.Collapsed;};
+                if(cbLaser!=null){
+                    cbLaser.IsChecked=enableLaserWorkHeight;
+                    RoutedEventHandler onLaserToggle=delegate{if(!loading){enableLaserWorkHeight=cbLaser.IsChecked==true;syncLaser();}};
+                    cbLaser.Checked+=onLaserToggle;
+                    cbLaser.Unchecked+=onLaserToggle;
+                }
+                syncLaser();
+            }
+            if(name=="WorkingHeightPage"){
+                var btnLaser=view.FindName("Btn_LaserAltimetry") as Button;
+                var btnPos=view.FindName("Btn_PosCheck") as Button;
+                if(btnLaser!=null)btnLaser.Visibility=enableLaserWorkHeight?Visibility.Visible:Visibility.Collapsed;
+                if(btnPos!=null)Grid.SetColumnSpan(btnPos,enableLaserWorkHeight?1:3);
             }
             if(name=="SetLoginWindow")Find<Frame>("FramePage").Content=Application.LoadComponent(new Uri("Views/RightPage.xaml",UriKind.Relative));
             if(name==Home){
@@ -322,7 +340,9 @@ namespace Offline {
         switch(id){
             case "Btn_Exit":if(current==Home)Close();else Go(Home);break;
             case "Btn_Minimized":WindowState=WindowState.Minimized;break;
-            case "Btn_Ok":case "Btn_Cancel":case "Btn_Close":Go(Home);break;
+            case "Btn_Ok":savedLaserWorkHeight=enableLaserWorkHeight;Go(Home);break;
+            case "Btn_Cancel":enableLaserWorkHeight=savedLaserWorkHeight;Go(Home);break;
+            case "Btn_Close":Go(Home);break;
             case "Btn_ResolutionCompute":Go("resolutionComputePage");break;
             case "Btn_LaserWorkHeightSet":Go("LaserWorkHeightSetPage");break;
             case "Btn_Account":Go("AccountPage");break;
@@ -352,6 +372,7 @@ namespace Offline {
     }
     void Test(){
         bar.Visibility=Visibility.Collapsed;
+        enableLaserWorkHeight=true;savedLaserWorkHeight=true;
         int failures=0;
         for(int i=0;i<entries.Length;i++){
             try{
@@ -388,6 +409,20 @@ namespace Offline {
             if(lastLanguage!=2 || Tabs().SelectedIndex!=3)throw new InvalidOperationException("Language navigation");
             Find<Button>("Btn_Cancel").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             if(current!=Home)throw new InvalidOperationException("Home navigation");
+            // Verify laser auto-height switch toggles both software setup button and working height button
+            languages.SelectedIndex=0;
+            Go(Settings);
+            Tabs().SelectedIndex=9;
+            Save(Path.Combine(check,"Settings-zh-CN-9.png"));
+            Find<CheckBox>("Cb_EnableLaserWorkHeight").IsChecked=false;
+            Tabs().SelectedIndex=2;
+            if(Find<Button>("Btn_LaserWorkHeightSet").Visibility!=Visibility.Collapsed)throw new InvalidOperationException("LaserWorkHeightSet should collapse");
+            Save(Path.Combine(check,"Param-2-laser-off.png"));
+            Go("WorkingHeightPage");
+            if(Find<Button>("Btn_LaserAltimetry").Visibility!=Visibility.Collapsed || Grid.GetColumnSpan(Find<Button>("Btn_PosCheck"))!=3)throw new InvalidOperationException("LaserAltimetry should collapse");
+            Save(Path.Combine(check,"WorkingHeightPage-laser-off.png"));
+            enableLaserWorkHeight=true;savedLaserWorkHeight=true;
+            Go(Home);
             Log("Navigation OK");
             for(int i=0;i<codes.Length;i++){
                 languages.SelectedIndex=i;

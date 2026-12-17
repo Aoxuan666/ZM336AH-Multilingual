@@ -2063,6 +2063,7 @@
     "启动画面显示自订型号": "Show custom model name on startup screen",
     "启用": "Enable",
     "启用MES": "Enable MES",
+    "启用作业高度激光自动测高": "Enable laser auto working height",
     "启用光标": "Enable Cursor",
     "启用指纹模块": "Enable the fingerprint module",
     "启用指纹识别模式": "Enable Fingerprint Login Mode",

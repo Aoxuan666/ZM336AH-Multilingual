@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 namespace Seprays.Model
@@ -2527,6 +2528,12 @@ namespace Seprays.Model
         /// 隐藏安全门及安全光栅
         /// </summary>
         public bool EnableVisible = true;
+
+        /// <summary>
+        /// 是否启用作业高度激光自动测高功能（同时控制软体设定中的「激光作业高度设定」按钮）
+        /// </summary>
+        [OptionalField]
+        public bool EnableLaserWorkHeight = false;
 
         /// <summary>
         /// 左边测量次数
