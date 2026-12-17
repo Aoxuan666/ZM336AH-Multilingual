@@ -20,7 +20,7 @@ for src in sorted(f for d in ('UI','Control','tmp') for f in (root/d).rglob('*.x
     for k in list(view.attrib):
         if E.QName(k).localname not in ('Name','FontSize','Background','BorderBrush','BorderThickness','FontFamily','UseLayoutRounding','Ignorable'):
             del view.attrib[k]
-    if src.stem not in ('ProgramPage','MainWindow','MobileCarrierWindow','ZM340Window','ScanWindow','WaitingBox'):
+    if kind!='Page' and src.stem not in ('MainWindow','MobileCarrierWindow','ZM340Window','ScanWindow','WaitingBox'):
         old=E.parse(str(src)).getroot()
         for dim in ('Width','Height'):
             size=old.get(dim,old.get('{http://schemas.microsoft.com/expression/blend/2008}Design'+dim,''))
@@ -41,9 +41,12 @@ for src in sorted(f for d in ('UI','Control','tmp') for f in (root/d).rglob('*.x
             el.tag=w+'CheckBox'
             el.set('Content',el.attrib.pop('Text'))
             del el.attrib['CheckedText']
-        if t in ('MVPQRCode','DebugLogControl'):
-            el.tag=w+'TextBlock'
-            el.set('Text','QR' if t=='MVPQRCode' else 'Offline')
+        if t=='MVPQRCode':
+            el.tag=w+'ContentControl'
+        elif t=='DebugLogControl':
+            el.tag=w+'ListBox'
+            el.set('Background','Black')
+            el.set('Foreground','#FF13EEA8')
         for k,v in list(el.attrib.items()):
             key=E.QName(k).localname
             if (t=='Frame' and key=='Source') or key in events or key=='AdaptiveUiManager.DisableAutoFit' or (key=='ItemsSource' and any('StaticResource '+key+'}' in v for key in enum_keys)):
