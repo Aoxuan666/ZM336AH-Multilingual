@@ -1,0 +1,29 @@
+﻿<Window x:Class="ZMSYSTEM.Control.QRWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ZMSYSTEM.Control"
+        xmlns:control="clr-namespace:ZMSYSTEM.Control"
+        mc:Ignorable="d"
+        Title="二维码解析" Height="450" Width="800" WindowStartupLocation="CenterScreen" Topmost="True" Loaded="Window_Loaded" Closing="Window_Closing">
+    <Grid>
+        <Grid Margin="0,10,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="0.5*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <Canvas x:Name="canvas" Margin="0,5,0,10"   Background="Black"  Grid.Column="0" Grid.RowSpan="2" >
+                <Image x:Name="img" Panel.ZIndex ="1" Stretch="Fill" Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Canvas}}" Height="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Canvas}}" >
+                </Image>
+            </Canvas>
+            <control:MVPQRCode x:Name="QRmodeSet" Grid.Column="1" ></control:MVPQRCode>
+            <Button x:Name="Btn_LoadImg" Grid.Column="1" Grid.Row="1"  Margin="50,55,246,55"  Height="26" Width="100" Click="Btn_LoadImg_Click" Content="重现加载"/>
+            <Button x:Name="Btn_Decode" Grid.Column="1" Grid.Row="1" Margin="216,55,80,55"   Height="26" Width="100"  Click="Btn_Decode_Click">解码</Button>
+        </Grid>
+    </Grid>
+</Window>

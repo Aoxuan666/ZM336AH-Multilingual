@@ -1,0 +1,50 @@
+﻿<Window x:Class="ZMSYSTEM.Control.ManualWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ZMSYSTEM.Control"
+        mc:Ignorable="d"
+        Title="ManualWindow" Height="660" Width="1000" WindowStyle="None" ResizeMode="NoResize" Background="Beige"
+        xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
+    <Grid>
+        <Viewbox>
+            <Grid  Width="1000" Height="660">
+                <Border x:Name="Border" Margin="10" Background="Beige"    >
+                    <Border.Effect>
+                        <DropShadowEffect ShadowDepth="0" BlurRadius="10" Opacity="0.5"/>
+                    </Border.Effect>
+                    <Grid Margin="20">
+                        <TextBlock x:Name="TB_Context" Margin="10,40,10,149" Text="{lang:Tr '请进行手动换刀操作，点击 主套筒夹 夹紧刀具，然后点击 完成换刀 继续测试！'}" TextAlignment="Center" HorizontalAlignment="Center"  VerticalAlignment="Center" FontSize="48"  Foreground="Gray" Width="920" TextWrapping = "Wrap" Height="411"/>
+                        <Button x:Name="No_Button" VerticalAlignment="Bottom"   Content="{lang:Tr 主套筒夹}"  Tag="No"  Margin="42,0,510,0" Height="64"  Click="No_Button_Click"  Cursor="Hand" RenderTransformOrigin="1.029,0.479" >
+                            <Button.Template>
+                                <ControlTemplate  TargetType="{x:Type Button}">
+                                    <Border Name="Border" Background="White"  BorderBrush="#cccccc"  >
+                                        <Border.Effect>
+                                            <DropShadowEffect ShadowDepth="0" BlurRadius="10" Opacity="0.2"/>
+                                        </Border.Effect>
+                                        <TextBlock TextWrapping="Wrap" TextAlignment="Center" Text="{TemplateBinding Content}"  FontSize="24"    Foreground="Gray"  HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        </TextBlock>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button x:Name="Yes_Button" VerticalAlignment="Bottom"    Content="{lang:Tr 完成换刀}"  Tag="Yes"   Margin="510,0,42,0" Height="64"  Click="Yes_Button_Click" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate  TargetType="{x:Type Button}">
+                                    <Border Name="Border" Background="Green"  >
+                                        <Border.Effect>
+                                            <DropShadowEffect ShadowDepth="0" BlurRadius="10" Opacity="0.2"/>
+                                        </Border.Effect>
+                                        <TextBlock TextWrapping="Wrap" TextAlignment="Center" Text="{TemplateBinding Content}"  FontSize="24"    Foreground="White"  HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        </TextBlock>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</Window>

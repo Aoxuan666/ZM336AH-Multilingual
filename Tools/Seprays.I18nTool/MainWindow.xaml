@@ -1,0 +1,186 @@
+<Window x:Class="Seprays.I18nTool.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ZM336AH 多语言词条自动检索与翻译工具"
+        Height="740" Width="1160"
+        MinHeight="620" MinWidth="960"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF4F6F9"
+        Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="#FF1677FF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="SuccessBtn" TargetType="Button">
+            <Setter Property="Background" Value="#FF1F9D55"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="DefaultBtn" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#FF222222"/>
+            <Setter Property="BorderBrush" Value="#FFCBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="DangerBtn" TargetType="Button">
+            <Setter Property="Background" Value="#FFDC2626"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="140"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部配置与操作栏 -->
+        <Border Grid.Row="0" Background="White" BorderBrush="#FFE2E8F0" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- 第一行：项目路径与引擎选择 -->
+                <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text="项目目录：" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,6,0"/>
+                    <Button x:Name="Btn_Browse" DockPanel.Dock="Right" Content="浏览..." Style="{StaticResource DefaultBtn}" Margin="6,0,0,0" Click="Btn_Browse_Click"/>
+                    <Button x:Name="Btn_EngineConfig" DockPanel.Dock="Right" Content="AI引擎设置" Style="{StaticResource DefaultBtn}" Margin="6,0,0,0" Click="Btn_EngineConfig_Click"/>
+                    <ComboBox x:Name="Cb_Engine" DockPanel.Dock="Right" Width="220" Height="30" VerticalContentAlignment="Center" Margin="6,0,0,0" SelectionChanged="Cb_Engine_SelectionChanged">
+                        <ComboBoxItem Content="免费在线翻译 (Google / MyMemory)"/>
+                        <ComboBoxItem Content="AI大模型 (OpenAI兼容接口)"/>
+                    </ComboBox>
+                    <TextBlock DockPanel.Dock="Right" Text="翻译引擎：" VerticalAlignment="Center" FontWeight="SemiBold" Margin="14,0,4,0"/>
+                    <TextBox x:Name="Tb_ProjectRoot" Height="30" VerticalContentAlignment="Center" Padding="6,0" BorderBrush="#FFCBD5E1"/>
+                </DockPanel>
+
+                <!-- 第二行：主操作按钮与自动选项 -->
+                <DockPanel Grid.Row="1">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                        <Button x:Name="Btn_AutoRun" Content="一键检索并自动翻译" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,0" Click="Btn_AutoRun_Click"/>
+                        <Button x:Name="Btn_ScanOnly" Content="仅检索词条" Style="{StaticResource DefaultBtn}" Margin="0,0,8,0" Click="Btn_ScanOnly_Click"/>
+                        <Button x:Name="Btn_SaveAndSync" Content="保存修改并同步到运行目录" Style="{StaticResource SuccessBtn}" Margin="0,0,8,0" Click="Btn_SaveAndSync_Click"/>
+                        <Button x:Name="Btn_Stop" Content="停止" Style="{StaticResource DangerBtn}" IsEnabled="False" Click="Btn_Stop_Click"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <CheckBox x:Name="Cb_AutoOnStartup" Content="打开后自动检索并翻译" IsChecked="True" Margin="0,0,14,0" VerticalAlignment="Center" Checked="SettingsCheck_Changed" Unchecked="SettingsCheck_Changed"/>
+                        <CheckBox x:Name="Cb_SyncBin" Content="自动同步到 bin\Languages" IsChecked="True" VerticalAlignment="Center" Checked="SettingsCheck_Changed" Unchecked="SettingsCheck_Changed"/>
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Border>
+
+        <!-- 可折叠 AI 引擎配置面板 -->
+        <Border x:Name="Panel_AiConfig" Grid.Row="1" Visibility="Collapsed" Background="#FFF8FAFC" BorderBrush="#FFCBD5E1" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="API地址：" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                <TextBox x:Name="Tb_AiBaseUrl" Grid.Column="1" Height="28" VerticalContentAlignment="Center" Padding="4,0" Margin="0,0,10,0"/>
+                <TextBlock Grid.Column="2" Text="API Key：" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                <PasswordBox x:Name="Pb_AiApiKey" Grid.Column="3" Height="28" VerticalContentAlignment="Center" Padding="4,0" Margin="0,0,10,0"/>
+                <TextBlock Grid.Column="4" Text="模型：" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                <TextBox x:Name="Tb_AiModel" Grid.Column="5" Height="28" VerticalContentAlignment="Center" Padding="4,0" Margin="0,0,10,0"/>
+                <Button Grid.Column="6" Content="保存设置" Style="{StaticResource PrimaryBtn}" Click="Btn_SaveAiConfig_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- 中间主区域：左侧语言包总览 + 右侧词条明细/编辑 -->
+        <Grid Grid.Row="2" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="430"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧：语言包列表 -->
+            <Border Grid.Column="0" Background="White" BorderBrush="#FFE2E8F0" BorderThickness="1" CornerRadius="6" Padding="8">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" x:Name="Tb_PackSummary" Text="语言包总览（点击切换右侧词条）" FontWeight="SemiBold" FontSize="13" Margin="2,0,0,6"/>
+                    <DataGrid x:Name="Dg_Packs" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                              CanUserAddRows="False" GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                              RowHeight="28" SelectionChanged="Dg_Packs_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="代码" Binding="{Binding Code}" Width="62"/>
+                            <DataGridTextColumn Header="语言名称" Binding="{Binding Name}" Width="88"/>
+                            <DataGridTextColumn Header="总数" Binding="{Binding TotalCount}" Width="54"/>
+                            <DataGridTextColumn Header="新增" Binding="{Binding NewKeyCount}" Width="46"/>
+                            <DataGridTextColumn Header="待译" Binding="{Binding UntranslatedCount}" Width="46"/>
+                            <DataGridTextColumn Header="已译" Binding="{Binding TranslatedThisRun}" Width="46"/>
+                            <DataGridTextColumn Header="状态" Binding="{Binding Status}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <!-- 右侧：词条明细与人工微调 -->
+            <Border Grid.Column="2" Background="White" BorderBrush="#FFE2E8F0" BorderThickness="1" CornerRadius="6" Padding="8">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                        <TextBlock x:Name="Tb_DetailTitle" Text="词条明细（双击译文列可手工微调）" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                            <CheckBox x:Name="Cb_FilterNewOrEmpty" Content="仅看新增/未译" IsChecked="False" VerticalAlignment="Center" Margin="0,0,10,0"
+                                      Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+                            <TextBlock Text="搜索：" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                            <TextBox x:Name="Tb_Search" Width="170" Height="26" VerticalContentAlignment="Center" Padding="4,0" TextChanged="Tb_Search_TextChanged"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DataGrid x:Name="Dg_Items" AutoGenerateColumns="False" CanUserAddRows="False"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column" RowHeight="28">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="语言" Binding="{Binding LangCode}" Width="62" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="中文原文" Binding="{Binding Key}" Width="2*" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="译文 (可编辑)" Binding="{Binding Value, UpdateSourceTrigger=LostFocus}" Width="2*"/>
+                            <DataGridTextColumn Header="状态" Binding="{Binding Status}" Width="82" IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- 运行日志 -->
+        <Border Grid.Row="3" Background="#FF0F172A" BorderBrush="#FF334155" BorderThickness="1" CornerRadius="6" Padding="6" Margin="0,0,0,8">
+            <ListBox x:Name="Lb_Log" Background="Transparent" BorderThickness="0" Foreground="#FFCBD5E1"
+                     FontFamily="Consolas, Microsoft YaHei UI" FontSize="12" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+        </Border>
+
+        <!-- 底部进度条与状态栏 -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="Tb_Status" Grid.Column="0" Text="准备就绪" VerticalAlignment="Center" FontSize="13" Foreground="#FF334155"/>
+            <ProgressBar x:Name="Pb_Progress" Grid.Column="1" Height="18" Minimum="0" Maximum="100" Value="0"/>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="﻿TRIAL_PERIOD_REMAINING" xml:space="preserve">
+    <value>Trial Period Remaining: 1 Day</value>
+  </data>
+  <data name="AUTHORIZATION_F1" xml:space="preserve">
+    <value>Authorization (F1)</value>
+  </data>
+  <data name="TOOLS_FIXTURES_F2" xml:space="preserve">
+    <value>Tools/Fixtures (F2)</value>
+  </data>
+  <data name="ALIGNMENT_F3" xml:space="preserve">
+    <value>Alignment (F3)</value>
+  </data>
+  <data name="PROGRAM_F4" xml:space="preserve">
+    <value>Program (F4)</value>
+  </data>
+  <data name="SIMULATION_F5" xml:space="preserve">
+    <value>Simulation (F5)</value>
+  </data>
+  <data name="WORKING_HEIGHT_F6" xml:space="preserve">
+    <value>Working Height (F6)</value>
+  </data>
+  <data name="CENTER_CALIBRATION_F7" xml:space="preserve">
+    <value>Center Calibration (F7)</value>
+  </data>
+  <data name="PARAMETERS_F8" xml:space="preserve">
+    <value>Parameters (F8)</value>
+  </data>
+  <data name="HOMING_F9" xml:space="preserve">
+    <value>Homing (F9)</value>
+  </data>
+  <data name="TRANSFER_CONTROL_F10" xml:space="preserve">
+    <value>Transfer Control (F10)</value>
+  </data>
+  <data name="AUTO_DUST_COLLECTOR" xml:space="preserve">
+    <value>Auto Dust Collector</value>
+  </data>
+  <data name="FORCED_DUST_COLLECTOR" xml:space="preserve">
+    <value>Forced Dust Collector</value>
+  </data>
+  <data name="STATIC_ELIMINATOR" xml:space="preserve">
+    <value>Static Eliminator</value>
+  </data>
+  <data name="DUAL_PROGRAM_DUAL_PALLET" xml:space="preserve">
+    <value>Dual Program Dual Pallet</value>
+  </data>
+  <data name="SINGLE_PROGRAM_DUAL_PALLET" xml:space="preserve">
+    <value>Single Program Dual Pallet</value>
+  </data>
+  <data name="DISPLAY_BARCODE_DATA" xml:space="preserve">
+    <value>Display Barcode Data</value>
+  </data>
+  <data name="VIEW_FULL_PANEL_SCAN" xml:space="preserve">
+    <value>View Full Panel Scan</value>
+  </data>
+  <data name="LEFT_SIDE" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="RIGHT_SIDE" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="VISION_ALIGNMENT" xml:space="preserve">
+    <value>Vision Alignment</value>
+  </data>
+  <data name="FOOL_PROOF_ALIGNMENT" xml:space="preserve">
+    <value>Fool-proof Alignment</value>
+  </data>
+  <data name="TARGET_SIMILARITY" xml:space="preserve">
+    <value>Target Similarity: 0%</value>
+  </data>
+  <data name="NOT_RESET" xml:space="preserve">
+    <value>Not Reset</value>
+  </data>
+  <data name="EFFECTIVE_BLADE_LENGTH" xml:space="preserve">
+    <value>Effective Blade Length/Step Depth:</value>
+  </data>
+  <data name="PRODUCT_ID_LABEL" xml:space="preserve">
+    <value>Product ID:</value>
+  </data>
+  <data name="TOTAL_PRODUCTION" xml:space="preserve">
+    <value>Total Production</value>
+  </data>
+  <data name="PCS_UNIT" xml:space="preserve">
+    <value>PCS</value>
+  </data>
+  <data name="TIME_FORMAT" xml:space="preserve">
+    <value>HH/MM</value>
+  </data>
+  <data name="ACCUMULATED_WORK_TIME" xml:space="preserve">
+    <value>Accumulated Work Time</value>
+  </data>
+  <data name="END_MILL_DIAMETER" xml:space="preserve">
+    <value>End Mill Diameter</value>
+  </data>
+  <data name="END_MILL_1_SEGMENTS" xml:space="preserve">
+    <value>End Mill 1 Segments</value>
+  </data>
+  <data name="SEG_UNIT" xml:space="preserve">
+    <value>Seg</value>
+  </data>
+  <data name="END_MILL_2_SEGMENTS" xml:space="preserve">
+    <value>End Mill 2 Segments</value>
+  </data>
+  <data name="END_MILL_1_CUTTING_DISTANCE" xml:space="preserve">
+    <value>End Mill 1 Total Cutting Distance</value>
+  </data>
+  <data name="END_MILL_2_CUTTING_DISTANCE" xml:space="preserve">
+    <value>End Mill 2 Total Cutting Distance</value>
+  </data>
+  <data name="LEFT_PRODUCTION_STATUS" xml:space="preserve">
+    <value>Left Production Status</value>
+  </data>
+  <data name="PRODUCT_NAME_LABEL" xml:space="preserve">
+    <value>Product Name:</value>
+  </data>
+  <data name="TOTAL_OUTPUT_LABEL" xml:space="preserve">
+    <value>Total Output:</value>
+  </data>
+  <data name="BATCH_OUTPUT_LABEL" xml:space="preserve">
+    <value>Batch Output:</value>
+  </data>
+  <data name="AVERAGE_TIME_LABEL" xml:space="preserve">
+    <value>Average Time:</value>
+  </data>
+  <data name="SEC_UNIT" xml:space="preserve">
+    <value>Sec</value>
+  </data>
+  <data name="UNIT_TIME_LABEL" xml:space="preserve">
+    <value>Unit Time:</value>
+  </data>
+  <data name="RIGHT_PRODUCTION_STATUS" xml:space="preserve">
+    <value>Right Production Status</value>
+  </data>
+  <data name="OFFLINE_STATUS" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="CUT_COUNT_LABEL" xml:space="preserve">
+    <value>Cut Count</value>
+  </data>
+  <data name="LEFT_FILE_LABEL" xml:space="preserve">
+    <value>Left File</value>
+  </data>
+  <data name="VIEW_BUTTON" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="MARK_POINT_LABEL" xml:space="preserve">
+    <value>Mark Point</value>
+  </data>
+  <data name="CLOSE_BUTTON" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="MULTI_MARK_SELECTION" xml:space="preserve">
+    <value>Multi-MARK Group Selection</value>
+  </data>
+  <data name="CUT_ID_LABEL" xml:space="preserve">
+    <value>Cut ID:</value>
+  </data>
+  <data name="SELECT_ALL_BUTTON" xml:space="preserve">
+    <value>Select All</value>
+  </data>
+  <data name="SELECT_CUT_COUNT" xml:space="preserve">
+    <value>Select Cut Count</value>
+  </data>
+  <data name="OK_BUTTON" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="CANCEL_BUTTON" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SPECIFIED_COUNT" xml:space="preserve">
+    <value>Specified Count</value>
+  </data>
+  <data name="ID_LABEL" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="CATEGORY_LABEL" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="SPECIFIED_QUESTION" xml:space="preserve">
+    <value>Specified?</value>
+  </data>
+  <data name="RIGHT_FILE_LABEL" xml:space="preserve">
+    <value>Right File</value>
+  </data>
+  <data name="ENVIRONMENT_SETUP" xml:space="preserve">
+    <value>Environment setup</value>
+  </data>
+  <data name="MILL_WORKING_HEIGHT" xml:space="preserve">
+    <value>Working height(mill)</value>
+  </data>
+  <data name="TOOL_SLOT_1_X" xml:space="preserve">
+    <value>1st Tool Slot X Position</value>
+  </data>
+  <data name="TOOL_SLOT_1_Y" xml:space="preserve">
+    <value>1st Tool Slot Y Position</value>
+  </data>
+  <data name="TOOL_SLOT_2_X" xml:space="preserve">
+    <value>2nd Tool Slot X Position</value>
+  </data>
+  <data name="TOOL_SLOT_2_Y" xml:space="preserve">
+    <value>2nd Tool Slot Y Position</value>
+  </data>
+  <data name="TOOL_SLOT_3_X" xml:space="preserve">
+    <value>3rd Tool Slot X Position</value>
+  </data>
+  <data name="TOOL_SLOT_3_Y" xml:space="preserve">
+    <value>3rd Tool Slot Y Position</value>
+  </data>
+  <data name="TOOL_SLOT_4_X" xml:space="preserve">
+    <value>4th Tool Slot X Position</value>
+  </data>
+  <data name="TOOL_SLOT_4_Y" xml:space="preserve">
+    <value>4th Tool Slot Y Position</value>
+  </data>
+  <data name="TOOL_SLOT_5_X" xml:space="preserve">
+    <value>5th Tool Slot X Position</value>
+  </data>
+  <data name="TOOL_SLOT_5_Y" xml:space="preserve">
+    <value>5th Tool Slot Y Position</value>
+  </data>
+  <data name="TOOL_SLOT_6_X" xml:space="preserve">
+    <value>6th Tool Slot X Position</value>
+  </data>
+  <data name="TOOL_SLOT_6_Y" xml:space="preserve">
+    <value>6th Tool Slot Y Position</value>
+  </data>
+  <data name="LANGUAGE_SETTING" xml:space="preserve">
+    <value>Language:</value>
+  </data>
+  <data name="BLADE_WORKING_HEIGHT" xml:space="preserve">
+    <value>Work Height(Blade)</value>
+  </data>
+  <data name="JOB_SETUP" xml:space="preserve">
+    <value>Job Setup</value>
+  </data>
+  <data name="TEST_MODE" xml:space="preserve">
+    <value>Test Mode</value>
+  </data>
+  <data name="SLOW_APPROACH_SPEED" xml:space="preserve">
+    <value>Slow Approach Speed</value>
+  </data>
+  <data name="GENTLE_RETRACT_SPEED" xml:space="preserve">
+    <value>Gentle Retract Speed</value>
+  </data>
+  <data name="STEP_DEPTH" xml:space="preserve">
+    <value>Step Depth</value>
+  </data>
+  <data name="TOOL_INVENTORY_QTY" xml:space="preserve">
+    <value>Tool Inventory Qty</value>
+  </data>
+  <data name="TOOLS_PER_STATION" xml:space="preserve">
+    <value>Tools per Station</value>
+  </data>
+  <data name="SPINDLE_IDLE_TIME" xml:space="preserve">
+    <value>Spindle Idle Time(s)</value>
+  </data>
+  <data name="TOOL_CHANGE_ALERT" xml:space="preserve">
+    <value>Tool Change Alert:</value>
+  </data>
+  <data name="FORCED_CHANGE" xml:space="preserve">
+    <value>Forced Change</value>
+  </data>
+  <data name="PROMPT_CHANGE" xml:space="preserve">
+    <value>Prompt Change</value>
+  </data>
+  <data name="CHANGE_MODE" xml:space="preserve">
+    <value>Change Mode:</value>
+  </data>
+  <data name="AUTO_CHANGE" xml:space="preserve">
+    <value>Auto Change</value>
+  </data>
+  <data name="MANUAL_CHANGE" xml:space="preserve">
+    <value>Manual Change</value>
+  </data>
+  <data name="TOOL_CHECK" xml:space="preserve">
+    <value>Tool Check:</value>
+  </data>
+  <data name="BREAK_DETECTION" xml:space="preserve">
+    <value>Break Detection</value>
+  </data>
+  <data name="DIAMETER_CHECK" xml:space="preserve">
+    <value>Diameter Check</value>
+  </data>
+  <data name="SAFETY_DOOR_DISABLED" xml:space="preserve">
+    <value>Safety Door Disabled</value>
+  </data>
+  <data name="LIGHT_CURTAIN_DISABLED" xml:space="preserve">
+    <value>Light Curtain Disabled</value>
+  </data>
+  <data name="OFFLINE_MODE" xml:space="preserve">
+    <value>Offline Mode</value>
+  </data>
+  <data name="DUAL_MODE_STATION" xml:space="preserve">
+    <value>Dual-mode Station</value>
+  </data>
+  <data name="SOFTWARE_SETUP" xml:space="preserve">
+    <value>Software Setup</value>
+  </data>
+  <data name="RESOLUTION_CALC" xml:space="preserve">
+    <value>Resolution Calc</value>
+  </data>
+  <data name="TARGET_SETUP" xml:space="preserve">
+    <value>Target Setup</value>
+  </data>
+  <data name="TRANSFER_SETTING" xml:space="preserve">
+    <value>Transfer</value>
+  </data>
+  <data name="LASER_MOUNT_POS" xml:space="preserve">
+    <value>Laser Mount Pos</value>
+  </data>
+  <data name="PATTERN_SETUP" xml:space="preserve">
+    <value>Pattern Setup</value>
+  </data>
+  <data name="ENABLE_FEATURE" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="FOOLPROOF_MARK" xml:space="preserve">
+    <value>Foolproof MARK</value>
+  </data>
+  <data name="SUBSTRATE_ID_READ" xml:space="preserve">
+    <value>Substrate ID Read</value>
+  </data>
+  <data name="BARCODE_MODE" xml:space="preserve">
+    <value>Barcode Mode</value>
+  </data>
+  <data name="CONVEYOR_ID_READ" xml:space="preserve">
+    <value>Conveyor ID Read</value>
+  </data>
+  <data name="TRANSFER_BARCODE" xml:space="preserve">
+    <value>Transfer Barcode</value>
+  </data>
+  <data name="TRANSFER_BARCODE_TRAY" xml:space="preserve">
+    <value>Transfer Barcode(Tray)</value>
+  </data>
+  <data name="END_MILL" xml:space="preserve">
+    <value>End Mill</value>
+  </data>
+  <data name="BLADE_0_DEG" xml:space="preserve">
+    <value>Blade 0°</value>
+  </data>
+  <data name="BLADE_90_DEG" xml:space="preserve">
+    <value>Blade 90°</value>
+  </data>
+  <data name="HARDWARE_SETUP" xml:space="preserve">
+    <value>Hardware Setup</value>
+  </data>
+  <data name="PLATEN_CONTROL" xml:space="preserve">
+    <value>Platen Control</value>
+  </data>
+  <data name="ACCESS_SETUP" xml:space="preserve">
+    <value>Access Setup</value>
+  </data>
+  <data name="USER_SETUP" xml:space="preserve">
+    <value>User Setup</value>
+  </data>
+  <data name="FINGERPRINT_AUTH" xml:space="preserve">
+    <value>Fingerprint Auth</value>
+  </data>
+  <data name="LOGIN_LOG" xml:space="preserve">
+    <value>Login Log</value>
+  </data>
+  <data name="MAINTENANCE_PROGRAM" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="MOTOR_PARAMS" xml:space="preserve">
+    <value>Motor Params</value>
+  </data>
+  <data name="CUTTING_X1_AXIS" xml:space="preserve">
+    <value>Cutting X1 Axis</value>
+  </data>
+  <data name="MOTION_STATUS" xml:space="preserve">
+    <value>Motion Status:</value>
+  </data>
+  <data name="STOPPED_STATE" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="JOG_DISTANCE" xml:space="preserve">
+    <value>Jog Distance:</value>
+  </data>
+  <data name="AXIS_LABEL" xml:space="preserve">
+    <value>Axis:</value>
+  </data>
+  <data name="PULSE_RATIO" xml:space="preserve">
+    <value>Pulse Ratio:</value>
+  </data>
+  <data name="PARAMS_SETUP" xml:space="preserve">
+    <value>[Params Setup]</value>
+  </data>
+  <data name="HOMING_SETUP" xml:space="preserve">
+    <value>[Homing Setup]</value>
+  </data>
+  <data name="START_SPEED" xml:space="preserve">
+    <value>Start Speed:</value>
+  </data>
+  <data name="JOG_SPEED" xml:space="preserve">
+    <value>Jog Speed:</value>
+  </data>
+  <data name="RUN_SPEED" xml:space="preserve">
+    <value>Run Speed:</value>
+  </data>
+  <data name="ACCELERATION" xml:space="preserve">
+    <value>Accel:</value>
+  </data>
+  <data name="DECELERATION" xml:space="preserve">
+    <value>Decel:</value>
+  </data>
+  <data name="NEGATIVE_SOFT_LIMIT" xml:space="preserve">
+    <value>Negative Soft Limit</value>
+  </data>
+  <data name="CREEP_SPEED" xml:space="preserve">
+    <value>Creep Speed:</value>
+  </data>
+  <data name="POSITIVE_SOFT_LIMIT" xml:space="preserve">
+    <value>Positive Soft Limit</value>
+  </data>
+  <data name="LEFT_MILL_DIAMETER_CHECK" xml:space="preserve">
+    <value>Left Mill Diameter Check Pos:</value>
+  </data>
+  <data name="LEFT_MILL_DISCARD_POS" xml:space="preserve">
+    <value>Left Mill Discard Pos:</value>
+  </data>
+  <data name="RIGHT_MILL_DISCARD_POS" xml:space="preserve">
+    <value>Right Mill Discard Pos:</value>
+  </data>
+  <data name="RIGHT_MILL_DIAMETER_CHECK" xml:space="preserve">
+    <value>Right Mill Diameter Check Pos:</value>
+  </data>
+  <data name="SAFE_POSITION" xml:space="preserve">
+    <value>Safe Position:</value>
+  </data>
+  <data name="TOOL_CHANGE_POSITION" xml:space="preserve">
+    <value>Tool Change Position:</value>
+  </data>
+  <data name="CUTTING_X2_AXIS" xml:space="preserve">
+    <value>Cutting X2 Axis</value>
+  </data>
+  <data name="CURRENT_AXIS_POS" xml:space="preserve">
+    <value>Current Axis Pos:</value>
+  </data>
+  <data name="CURRENT_AXIS_SPEED" xml:space="preserve">
+    <value>Current Axis Speed:</value>
+  </data>
+  <data name="JOG_DISTANCE_DUP" xml:space="preserve">
+    <value>Jog Distance:</value>
+  </data>
+  <data name="MILL_DIAMETER_CHECK_SIGNAL" xml:space="preserve">
+    <value>Mill Diameter Detection</value>
+  </data>
+  <data name="CUTTING_Y1_AXIS" xml:space="preserve">
+    <value>Cutting Y1 Axis</value>
+  </data>
+  <data name="JOG_DISTANCE_DUP2" xml:space="preserve">
+    <value>Jog Distance:</value>
+  </data>
+  <data name="MANUAL_SPEED" xml:space="preserve">
+    <value>Manual Speed:</value>
+  </data>
+  <data name="NEGATIVE_SOFT_LIMIT_DUP" xml:space="preserve">
+    <value>Negative Soft Limit</value>
+  </data>
+  <data name="CREEP_SPEED_DUP" xml:space="preserve">
+    <value>Creep Speed:</value>
+  </data>
+  <data name="MILL_DISCARD_POSITION" xml:space="preserve">
+    <value>Mill Discard Position:</value>
+  </data>
+  <data name="MILL_DIAMETER_START_CHECK" xml:space="preserve">
+    <value>Mill Diameter Start Check Pos:</value>
+  </data>
+  <data name="MILL_DIAMETER_END_CHECK" xml:space="preserve">
+    <value>Mill Diameter End Check Pos:</value>
+  </data>
+  <data name="CUTTING_POSITION" xml:space="preserve">
+    <value>Cutting Position:</value>
+  </data>
+  <data name="COVER_OPEN_SAFE_POS" xml:space="preserve">
+    <value>Cover Open Safe Pos:</value>
+  </data>
+  <data name="CUTTING_Y2_AXIS" xml:space="preserve">
+    <value>Cutting Y2 Axis</value>
+  </data>
+  <data name="MODE" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="MES_SETUP" xml:space="preserve">
+    <value>MES Setup</value>
+  </data>
+  <data name="﻿START_POINT_X" xml:space="preserve">
+    <value>Start Point X</value>
+  </data>
+  <data name="START_POINT_Y" xml:space="preserve">
+    <value>Start Point Y</value>
+  </data>
+  <data name="SECOND_POINT_X" xml:space="preserve">
+    <value>Second Point X</value>
+  </data>
+  <data name="SECOND_POINT_Y" xml:space="preserve">
+    <value>Second Point Y</value>
+  </data>
+  <data name="END_POINT_X" xml:space="preserve">
+    <value>End Point X</value>
+  </data>
+  <data name="END_POINT_Y" xml:space="preserve">
+    <value>End Point Y</value>
+  </data>
+  <data name="CUTTING_SPEED" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="Z_RETRACT" xml:space="preserve">
+    <value>Z-Retract</value>
+  </data>
+  <data name="CUTTING_ANGLE" xml:space="preserve">
+    <value>Angle</value>
+  </data>
+  <data name="GO_TO" xml:space="preserve">
+    <value>Go To</value>
+  </data>
+  <data name="MODIFY" xml:space="preserve">
+    <value>Modify</value>
+  </data>
+  <data name="CUTTING_DIRECTION" xml:space="preserve">
+    <value>Direction</value>
+  </data>
+  <data name="MOVE_UP" xml:space="preserve">
+    <value>Move Up</value>
+  </data>
+  <data name="MOVE_DOWN" xml:space="preserve">
+    <value>Move Down</value>
+  </data>
+  <data name="DELETE" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="SLOW_APPROACH" xml:space="preserve">
+    <value>Slow Approach</value>
+  </data>
+  <data name="GENTLE_RETRACT" xml:space="preserve">
+    <value>Gentle Retract</value>
+  </data>
+  <data name="MODIFY_CUTTING_MODE" xml:space="preserve">
+    <value>Modify Cutting Mode</value>
+  </data>
+  <data name="LOGIN_TEST1" xml:space="preserve">
+    <value>Please Enter The Account</value>
+  </data>
+  <data name="LOGIN_TEST2" xml:space="preserve">
+    <value>Please Enter The Password</value>
+  </data>
+  <data name="BATCH_DEL_END_ERR" xml:space="preserve">
+    <value>Batch deletion endpoint error</value>
+  </data>
+  <data name="BATCH_DEL_STA_ERR" xml:space="preserve">
+    <value>Batch delete starting point error</value>
+  </data>
+</root>

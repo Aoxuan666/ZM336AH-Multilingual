@@ -1,0 +1,39 @@
+﻿{
+  "SelectedModel": [
+    {
+      "ModName": "左平台",
+      "TypeNo": 11001
+    },
+    {
+      "ModName": "右平台",
+      "TypeNo": 11002
+    },
+    {
+      "ModName": "左切割机",
+      "TypeNo": 11011
+    },
+    {
+      "ModName": "移载平台",  
+      "TypeNo": 11021
+    }
+  ],
+  "NetScanBarcode": {
+    "IP": "192.168.2.9",
+    "Port": 51236
+  },
+
+  "SupportLanguage": [
+    "中文",
+    "English",
+    "日文",
+    "한국어"
+  ],
+  "LanguageFile": [
+    "zh-CN.xaml",
+    "en-US.xaml",
+    "ja-JP.xaml",
+    "hanWen.xaml"
+  ],	
+   "DefLanguage":0,
+  "WorkMode":1
+}

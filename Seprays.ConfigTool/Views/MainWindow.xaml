@@ -1,0 +1,240 @@
+﻿<hc:Window x:Class="BlankApp1.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:prism="http://prismlibrary.com/"
+        prism:ViewModelLocator.AutoWireViewModel="True"
+        xmlns:base="clr-namespace:BlankApp1"
+        xmlns:local="clr-namespace:BlankApp1"  
+        xmlns:hc="https://handyorg.github.io/handycontrol" xmlns:hc1="http://schemas.microsoft.com/netfx/2009/xaml/presentation"
+        Title="{Binding Title}" Height="500" Width="800" WindowStartupLocation="CenterScreen" 
+        xmlns:lang="clr-namespace:Seprays.ConfigTool.Localization">
+    <hc1:Window.Resources>
+        <local:BoolToBrushConverter x:Key="BoolToBrushConverter"/>
+        <local:BoolToTextConverter x:Key="BoolToTextConverter"/>
+
+        <base:BoolConverter x:Key="BoolConverter"/>
+        <base:LimitModeConverter x:Key="LimitModeConverter"/>
+        <base:PulseOutputModeConverter x:Key="PulseOutputModeConverter"/>
+        <base:EffectiveLevelConverter x:Key="EffectiveLevelConverter"/>
+    </hc1:Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="85*"/>
+            <ColumnDefinition Width="113*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1" >
+            <StackPanel Orientation="Horizontal" Margin="10">
+                <Button Content="{lang:Tr 系统配置}" Command="{Binding SystemCmd}" CommandParameter="Point" hc:IconElement.Geometry="{StaticResource Button.Refreshline}" Style="{StaticResource ButtonInfo}" Width="160" Margin="20,0,30,0"/>
+                <Button Content="{lang:Tr 读取}" Command="{Binding OpenFileCmd}" CommandParameter="Point" hc:IconElement.Geometry="{StaticResource Button.Addline}" Style="{StaticResource ButtonInfo}" Width="80" />
+                <Button Content="{lang:Tr 保存}" Command="{Binding SaveFileCmd}" CommandParameter="Point" hc:IconElement.Geometry="{StaticResource Button.Saveline}" Style="{StaticResource ButtonSuccess}" Margin="20,0,0,0" Width="80" VerticalAlignment="Bottom" />
+            </StackPanel>
+        </StackPanel>
+        <TabControl Grid.Row="1"  Margin="10" Style="{StaticResource TabControlInLine}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" SelectedIndex="1" Grid.ColumnSpan="2" >
+            <TabItem Header="{lang:Tr 硬件配置}" Visibility="Visible">
+
+                <DataGrid ItemsSource="{Binding DeviceConfigList}" AutoGenerateColumns="False"   CanUserSortColumns="False" >
+                    <DataGrid.Columns>
+                        <DataGridTextColumn MinWidth="100" lang:Loc.Header="硬件名称" Binding="{Binding Name}" IsReadOnly="True"/>
+                        <DataGridTextColumn MinWidth="100" lang:Loc.Header="标识" Binding="{Binding ID}"/>
+                        <DataGridComboBoxColumn MinWidth="100" lang:Loc.Header="连接方式" SelectedItemBinding="{Binding Type}">
+                            <DataGridComboBoxColumn.ElementStyle>
+                                <Style TargetType="ComboBox">
+                                    <Setter Property="ItemsSource" Value="{Binding DataContext.ConnectTypeList, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                </Style>
+                            </DataGridComboBoxColumn.ElementStyle>
+                            <DataGridComboBoxColumn.EditingElementStyle>
+                                <Style TargetType="ComboBox">
+                                    <Setter Property="ItemsSource" Value="{Binding DataContext.ConnectTypeList, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                </Style>
+                            </DataGridComboBoxColumn.EditingElementStyle>
+                        </DataGridComboBoxColumn>
+                        <DataGridTextColumn MinWidth="100" lang:Loc.Header="地址" Binding="{Binding Address}"/>
+                        <DataGridCheckBoxColumn MinWidth="100" lang:Loc.Header="使能" Binding="{Binding Enable}"/>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+
+            </TabItem>
+            <TabItem Header="{lang:Tr 轴配置}" Visibility="Visible">
+                <DataGrid ItemsSource="{Binding AxisConfigList}" AutoGenerateColumns="False"   CanUserSortColumns="False"  >
+                    <DataGrid.Columns>
+                        <DataGridTextColumn MinWidth="100" lang:Loc.Header="轴名称" Binding="{Binding Name}" IsReadOnly="True"/>
+                        <DataGridTextColumn MinWidth="100" lang:Loc.Header="轴编号" Binding="{Binding Index}">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Setter Property="Foreground" Value="Black"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding index}" Value="-1">
+                                            <Setter Property="Foreground" Value="Red"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                            <DataGridTextColumn.EditingElementStyle>
+                                <Style TargetType="{x:Type TextBox}">
+                                    <Setter Property="Foreground" Value="Black"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding index}" Value="-1">
+                                            <Setter Property="Foreground" Value="Red"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.EditingElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn MinWidth="100" lang:Loc.Header="轴类型" Binding="{Binding Type}"/>
+                        <DataGridTextColumn MinWidth="100" lang:Loc.Header="脉冲类型" Binding="{Binding PulseMode}"/>
+                        <DataGridTextColumn MinWidth="100" lang:Loc.Header="回零模式" Binding="{Binding HomeModel}"/>
+                        <DataGridCheckBoxColumn MinWidth="100" lang:Loc.Header="使能" Binding="{Binding Enable}"/>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="{lang:Tr IO配置}">
+                <TabControl  Margin="5" Style="{StaticResource TabControlCapsuleSolid}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                    <TabItem Header="{lang:Tr 输入In}">
+                        <DataGrid ItemsSource="{Binding IOConfigList}" AutoGenerateColumns="False"   CanUserSortColumns="False" >
+                            <DataGrid.Columns>
+                                <DataGridTextColumn MinWidth="100" lang:Loc.Header="名称" Binding="{Binding name}" IsReadOnly="True"/>
+                                <DataGridTextColumn MinWidth="100" lang:Loc.Header="索引" Binding="{Binding index}">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="Black"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding index}" Value="-1">
+                                                    <Setter Property="Foreground" Value="Red"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                    <DataGridTextColumn.EditingElementStyle>
+                                        <Style TargetType="TextBox">
+                                            <Setter Property="Foreground" Value="Black"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding index}" Value="-1">
+                                                    <Setter Property="Foreground" Value="Red"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGridTextColumn.EditingElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn MinWidth="100" lang:Loc.Header="IO标识" Binding="{Binding id}"/>
+                                <DataGridTextColumn MinWidth="100" lang:Loc.Header="地址" Binding="{Binding address}"/>
+                                <DataGridComboBoxColumn MinWidth="100" lang:Loc.Header="接口" SelectedItemBinding="{Binding type}">
+                                    <DataGridComboBoxColumn.ElementStyle>
+                                        <Style TargetType="ComboBox">
+                                            <Setter Property="ItemsSource" Value="{Binding DataContext.IOTypeList, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                        </Style>
+                                    </DataGridComboBoxColumn.ElementStyle>
+                                    <DataGridComboBoxColumn.EditingElementStyle>
+                                        <Style TargetType="ComboBox">
+                                            <Setter Property="ItemsSource" Value="{Binding DataContext.IOTypeList, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                        </Style>
+                                    </DataGridComboBoxColumn.EditingElementStyle>
+                                </DataGridComboBoxColumn>
+                                <DataGridTemplateColumn lang:Loc.Header="状态">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Ellipse Width="15" Height="15">
+                                                <Ellipse.Fill>
+                                                    <Binding Path="Status"
+                                                   
+                 Converter="{StaticResource BoolToBrushConverter}"/>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridCheckBoxColumn MinWidth="100" lang:Loc.Header="是否置反" Binding="{Binding reverse}"/>
+                                <DataGridCheckBoxColumn MinWidth="100" lang:Loc.Header="使能" Binding="{Binding enable}"/>
+
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                    <TabItem Header="{lang:Tr 输出Out}">
+                        <DataGrid x:Name="OutIODataGrid" ItemsSource="{Binding OutIOConfigList}"   AutoGenerateColumns="False" CanUserSortColumns="False">
+                            <DataGrid.Columns >
+                                <DataGridTextColumn MinWidth="100" lang:Loc.Header="名称" Binding="{Binding name}" IsReadOnly="True"/>
+                                <DataGridTextColumn MinWidth="100" lang:Loc.Header="索引" Binding="{Binding index}">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="Black"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding index}" Value="-1">
+                                                    <Setter Property="Foreground" Value="Red"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                    <DataGridTextColumn.EditingElementStyle>
+                                        <Style TargetType="TextBox">
+                                            <Setter Property="Foreground" Value="Black"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding index}" Value="-1">
+                                                    <Setter Property="Foreground" Value="Red"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGridTextColumn.EditingElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn MinWidth="100" lang:Loc.Header="IO标识" Binding="{Binding id}"/>
+                                <DataGridTextColumn MinWidth="100" lang:Loc.Header="地址" Binding="{Binding address}"/>
+                                <DataGridComboBoxColumn  MinWidth="100" lang:Loc.Header="接口" SelectedItemBinding="{Binding type}">
+                                    <DataGridComboBoxColumn.ElementStyle>
+                                        <Style TargetType="ComboBox">
+                                            <Setter Property="ItemsSource" Value="{Binding DataContext.IOTypeList, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                        </Style>
+                                    </DataGridComboBoxColumn.ElementStyle>
+                                    <DataGridComboBoxColumn.EditingElementStyle>
+                                        <Style TargetType="ComboBox">
+                                            <Setter Property="ItemsSource" Value="{Binding DataContext.IOTypeList, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                        </Style>
+                                    </DataGridComboBoxColumn.EditingElementStyle>
+                                </DataGridComboBoxColumn>
+                                <DataGridTemplateColumn lang:Loc.Header="状态">
+                                    <DataGridTemplateColumn.CellTemplate>
+
+                                        <DataTemplate>
+                                            <!--<StackPanel Orientation="Horizontal">
+                                        <Button Content="{Binding Status, Converter={StaticResource BoolToTextConverter}}" 
+                                                Background="{Binding Status,Converter={StaticResource BoolToBrushConverter}}"
+                                                Command="{Binding DataContext.SetIOCmd,RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding ElementName=OutIODataGrid, Path=SelectedItem}">
+                                            
+                                        </Button>
+                                        <Ellipse Width="15" Height="15">
+                                            <Ellipse.Fill>
+                                                <Binding Path="Status"
+Converter="{StaticResource BoolToBrushConverter}"/>
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+                                    </StackPanel>-->
+                                            <Button Background="DimGray"
+         Command="{Binding DataContext.SetIOCmd,RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding ElementName=OutIODataGrid, Path=SelectedItem}">
+                                                <Ellipse Width="15" Height="15">
+                                                    <Ellipse.Fill>
+                                                        <Binding Path="Status"
+Converter="{StaticResource BoolToBrushConverter}"/>
+                                                    </Ellipse.Fill>
+                                                </Ellipse>
+                                            </Button>
+
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridCheckBoxColumn MinWidth="100" lang:Loc.Header="使能" Binding="{Binding enable}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                </TabControl>
+            </TabItem>
+
+        </TabControl>
+        <hc:ComboBox x:Name="DeviceType" SelectedIndex="0" HorizontalAlignment="Left" Margin="132,10,0,0" VerticalAlignment="Top" Width="120" RenderTransformOrigin="1.275,0.429" ItemsSource="{Binding DevicesTypeList}" SelectedItem="{Binding DeviceSelectedItem}"/>
+        <Label Content="{lang:Tr 设备类型}" HorizontalAlignment="Left" Margin="25,10,0,0" VerticalAlignment="Top" Width="102"/>
+        <Label Grid.ColumnSpan="2"  x:Name="Label_Title" Content="V1.0.0.0" HorizontalAlignment="Left" Margin="282,10,0,10" VerticalAlignment="Center" Width="100" FontSize="15" Foreground="White"   Background="Green"/>
+
+    </Grid>
+</hc:Window>

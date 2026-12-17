@@ -1,0 +1,672 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TRIAL_PERIOD_REMAINING" xml:space="preserve">
+    <value>您的试用期还有1天</value>
+  </data>
+  <data name="AUTHORIZATION_F1" xml:space="preserve">
+    <value>权限(F1)</value>
+  </data>
+  <data name="TOOLS_FIXTURES_F2" xml:space="preserve">
+    <value>刀具/制具(F2)</value>
+  </data>
+  <data name="ALIGNMENT_F3" xml:space="preserve">
+    <value>对位(F3)</value>
+  </data>
+  <data name="PROGRAM_F4" xml:space="preserve">
+    <value>程式(F4)</value>
+  </data>
+  <data name="SIMULATION_F5" xml:space="preserve">
+    <value>模拟(F5)</value>
+  </data>
+  <data name="WORKING_HEIGHT_F6" xml:space="preserve">
+    <value>作业高度(F6)</value>
+  </data>
+  <data name="CENTER_CALIBRATION_F7" xml:space="preserve">
+    <value>中心校正(F7)</value>
+  </data>
+  <data name="PARAMETERS_F8" xml:space="preserve">
+    <value>参数(F8)</value>
+  </data>
+  <data name="HOMING_F9" xml:space="preserve">
+    <value>复归(F9)</value>
+  </data>
+  <data name="TRANSFER_CONTROL_F10" xml:space="preserve">
+    <value>移载控制(F10)</value>
+  </data>
+  <data name="AUTO_DUST_COLLECTOR" xml:space="preserve">
+    <value>自动集尘机</value>
+  </data>
+  <data name="FORCED_DUST_COLLECTOR" xml:space="preserve">
+    <value>强制集尘机</value>
+  </data>
+  <data name="STATIC_ELIMINATOR" xml:space="preserve">
+    <value>静电消除器</value>
+  </data>
+  <data name="DUAL_PROGRAM_DUAL_PALLET" xml:space="preserve">
+    <value>双程式双台板</value>
+  </data>
+  <data name="SINGLE_PROGRAM_DUAL_PALLET" xml:space="preserve">
+    <value>单程式双台板</value>
+  </data>
+  <data name="DISPLAY_BARCODE_DATA" xml:space="preserve">
+    <value>显示条码读码资料</value>
+  </data>
+  <data name="VIEW_FULL_PANEL_SCAN" xml:space="preserve">
+    <value>检视显示整板扫描图</value>
+  </data>
+  <data name="LEFT_SIDE" xml:space="preserve">
+    <value>左</value>
+  </data>
+  <data name="RIGHT_SIDE" xml:space="preserve">
+    <value>右</value>
+  </data>
+  <data name="VISION_ALIGNMENT" xml:space="preserve">
+    <value>视觉对位</value>
+  </data>
+  <data name="FOOL_PROOF_ALIGNMENT" xml:space="preserve">
+    <value>防呆对位</value>
+  </data>
+  <data name="TARGET_SIMILARITY" xml:space="preserve">
+    <value>靶标相似度：0%</value>
+  </data>
+  <data name="NOT_RESET" xml:space="preserve">
+    <value>尚未复位</value>
+  </data>
+  <data name="EFFECTIVE_BLADE_LENGTH" xml:space="preserve">
+    <value>有效刃长/加深距离：</value>
+  </data>
+  <data name="PRODUCT_ID_LABEL" xml:space="preserve">
+    <value>产品编号：</value>
+  </data>
+  <data name="TOTAL_PRODUCTION" xml:space="preserve">
+    <value>总生产量</value>
+  </data>
+  <data name="PCS_UNIT" xml:space="preserve">
+    <value>件</value>
+  </data>
+  <data name="TIME_FORMAT" xml:space="preserve">
+    <value>时/分</value>
+  </data>
+  <data name="ACCUMULATED_WORK_TIME" xml:space="preserve">
+    <value>累计工时</value>
+  </data>
+  <data name="END_MILL_DIAMETER" xml:space="preserve">
+    <value>铣刀直径</value>
+  </data>
+  <data name="END_MILL_1_SEGMENTS" xml:space="preserve">
+    <value>铣刀1段数</value>
+  </data>
+  <data name="SEG_UNIT" xml:space="preserve">
+    <value>段</value>
+  </data>
+  <data name="END_MILL_2_SEGMENTS" xml:space="preserve">
+    <value>铣刀2段数</value>
+  </data>
+  <data name="END_MILL_1_CUTTING_DISTANCE" xml:space="preserve">
+    <value>铣刀1累计切割距离</value>
+  </data>
+  <data name="END_MILL_2_CUTTING_DISTANCE" xml:space="preserve">
+    <value>铣刀2累计切割距离</value>
+  </data>
+  <data name="LEFT_PRODUCTION_STATUS" xml:space="preserve">
+    <value>左侧生产状态</value>
+  </data>
+  <data name="PRODUCT_NAME_LABEL" xml:space="preserve">
+    <value>产品名称：</value>
+  </data>
+  <data name="TOTAL_OUTPUT_LABEL" xml:space="preserve">
+    <value>累计产量：</value>
+  </data>
+  <data name="BATCH_OUTPUT_LABEL" xml:space="preserve">
+    <value>批次产量：</value>
+  </data>
+  <data name="AVERAGE_TIME_LABEL" xml:space="preserve">
+    <value>平均工时：</value>
+  </data>
+  <data name="SEC_UNIT" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="UNIT_TIME_LABEL" xml:space="preserve">
+    <value>单片工时：</value>
+  </data>
+  <data name="RIGHT_PRODUCTION_STATUS" xml:space="preserve">
+    <value>右侧生产状态</value>
+  </data>
+  <data name="OFFLINE_STATUS" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="CUT_COUNT_LABEL" xml:space="preserve">
+    <value>切割笔数</value>
+  </data>
+  <data name="LEFT_FILE_LABEL" xml:space="preserve">
+    <value>左档案</value>
+  </data>
+  <data name="VIEW_BUTTON" xml:space="preserve">
+    <value>检视</value>
+  </data>
+  <data name="MARK_POINT_LABEL" xml:space="preserve">
+    <value>标记点</value>
+  </data>
+  <data name="CLOSE_BUTTON" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="MULTI_MARK_SELECTION" xml:space="preserve">
+    <value>多MARK组别选择</value>
+  </data>
+  <data name="CUT_ID_LABEL" xml:space="preserve">
+    <value>切割编号:</value>
+  </data>
+  <data name="SELECT_ALL_BUTTON" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="SELECT_CUT_COUNT" xml:space="preserve">
+    <value>选择欲切割笔数</value>
+  </data>
+  <data name="OK_BUTTON" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="CANCEL_BUTTON" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="SPECIFIED_COUNT" xml:space="preserve">
+    <value>指定笔数</value>
+  </data>
+  <data name="ID_LABEL" xml:space="preserve">
+    <value>编号</value>
+  </data>
+  <data name="CATEGORY_LABEL" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="SPECIFIED_QUESTION" xml:space="preserve">
+    <value>是否指定</value>
+  </data>
+  <data name="RIGHT_FILE_LABEL" xml:space="preserve">
+    <value>右档案</value>
+  </data>
+  <data name="ENVIRONMENT_SETUP" xml:space="preserve">
+    <value>环境设定</value>
+  </data>
+  <data name="MILL_WORKING_HEIGHT" xml:space="preserve">
+    <value>工作高度(铣刀)</value>
+  </data>
+  <data name="TOOL_SLOT_1_X" xml:space="preserve">
+    <value>第一刀槽X位置</value>
+  </data>
+  <data name="TOOL_SLOT_1_Y" xml:space="preserve">
+    <value>第一刀槽Y位置</value>
+  </data>
+  <data name="TOOL_SLOT_2_X" xml:space="preserve">
+    <value>第二刀槽X位置</value>
+  </data>
+  <data name="TOOL_SLOT_2_Y" xml:space="preserve">
+    <value>第二刀槽Y位置</value>
+  </data>
+  <data name="TOOL_SLOT_3_X" xml:space="preserve">
+    <value>第三刀槽X位置</value>
+  </data>
+  <data name="TOOL_SLOT_3_Y" xml:space="preserve">
+    <value>第三刀槽Y位置</value>
+  </data>
+  <data name="TOOL_SLOT_4_X" xml:space="preserve">
+    <value>第四刀槽X位置</value>
+  </data>
+  <data name="TOOL_SLOT_4_Y" xml:space="preserve">
+    <value>第四刀槽Y位置</value>
+  </data>
+  <data name="TOOL_SLOT_5_X" xml:space="preserve">
+    <value>第五刀槽X位置</value>
+  </data>
+  <data name="TOOL_SLOT_5_Y" xml:space="preserve">
+    <value>第五刀槽Y位置</value>
+  </data>
+  <data name="TOOL_SLOT_6_X" xml:space="preserve">
+    <value>第六刀槽X位置</value>
+  </data>
+  <data name="TOOL_SLOT_6_Y" xml:space="preserve">
+    <value>第六刀槽Y位置</value>
+  </data>
+  <data name="LANGUAGE_SETTING" xml:space="preserve">
+    <value>语言：</value>
+  </data>
+  <data name="BLADE_WORKING_HEIGHT" xml:space="preserve">
+    <value>工作高度(锯片)</value>
+  </data>
+  <data name="JOB_SETUP" xml:space="preserve">
+    <value>作业设定</value>
+  </data>
+  <data name="TEST_MODE" xml:space="preserve">
+    <value>测试模式</value>
+  </data>
+  <data name="SLOW_APPROACH_SPEED" xml:space="preserve">
+    <value>慢下刀速度</value>
+  </data>
+  <data name="GENTLE_RETRACT_SPEED" xml:space="preserve">
+    <value>缓收刀速度</value>
+  </data>
+  <data name="STEP_DEPTH" xml:space="preserve">
+    <value>加深间距</value>
+  </data>
+  <data name="TOOL_INVENTORY_QTY" xml:space="preserve">
+    <value>刀具库存数量</value>
+  </data>
+  <data name="TOOLS_PER_STATION" xml:space="preserve">
+    <value>单平台刀具数量</value>
+  </data>
+  <data name="SPINDLE_IDLE_TIME" xml:space="preserve">
+    <value>主轴怠速时间(s)</value>
+  </data>
+  <data name="TOOL_CHANGE_ALERT" xml:space="preserve">
+    <value>换刀提示：</value>
+  </data>
+  <data name="FORCED_CHANGE" xml:space="preserve">
+    <value>强制换刀</value>
+  </data>
+  <data name="PROMPT_CHANGE" xml:space="preserve">
+    <value>提示换刀</value>
+  </data>
+  <data name="CHANGE_MODE" xml:space="preserve">
+    <value>换刀模式：</value>
+  </data>
+  <data name="AUTO_CHANGE" xml:space="preserve">
+    <value>自动换刀</value>
+  </data>
+  <data name="MANUAL_CHANGE" xml:space="preserve">
+    <value>手动换刀</value>
+  </data>
+  <data name="TOOL_CHECK" xml:space="preserve">
+    <value>换刀检测：</value>
+  </data>
+  <data name="BREAK_DETECTION" xml:space="preserve">
+    <value>断刀检测</value>
+  </data>
+  <data name="DIAMETER_CHECK" xml:space="preserve">
+    <value>直径检测</value>
+  </data>
+  <data name="SAFETY_DOOR_DISABLED" xml:space="preserve">
+    <value>安全门检知关闭</value>
+  </data>
+  <data name="LIGHT_CURTAIN_DISABLED" xml:space="preserve">
+    <value>安全光栅检知关闭</value>
+  </data>
+  <data name="OFFLINE_MODE" xml:space="preserve">
+    <value>离线模式</value>
+  </data>
+  <data name="DUAL_MODE_STATION" xml:space="preserve">
+    <value>二合一单平台模式</value>
+  </data>
+  <data name="SOFTWARE_SETUP" xml:space="preserve">
+    <value>软体设定</value>
+  </data>
+  <data name="RESOLUTION_CALC" xml:space="preserve">
+    <value>解析度计算</value>
+  </data>
+  <data name="TARGET_SETUP" xml:space="preserve">
+    <value>靶标设定</value>
+  </data>
+  <data name="TRANSFER_SETTING" xml:space="preserve">
+    <value>移载</value>
+  </data>
+  <data name="LASER_MOUNT_POS" xml:space="preserve">
+    <value>镭射安装位置</value>
+  </data>
+  <data name="PATTERN_SETUP" xml:space="preserve">
+    <value>设定样式</value>
+  </data>
+  <data name="ENABLE_FEATURE" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="FOOLPROOF_MARK" xml:space="preserve">
+    <value>防呆MARK</value>
+  </data>
+  <data name="SUBSTRATE_ID_READ" xml:space="preserve">
+    <value>基板履历读码</value>
+  </data>
+  <data name="BARCODE_MODE" xml:space="preserve">
+    <value>条码扫描模式</value>
+  </data>
+  <data name="CONVEYOR_ID_READ" xml:space="preserve">
+    <value>轨道履历读码</value>
+  </data>
+  <data name="TRANSFER_BARCODE" xml:space="preserve">
+    <value>移载条码机</value>
+  </data>
+  <data name="TRANSFER_BARCODE_TRAY" xml:space="preserve">
+    <value>移载条码机(扫Tray)</value>
+  </data>
+  <data name="END_MILL" xml:space="preserve">
+    <value>铣刀</value>
+  </data>
+  <data name="BLADE_0_DEG" xml:space="preserve">
+    <value>锯片0°</value>
+  </data>
+  <data name="BLADE_90_DEG" xml:space="preserve">
+    <value>锯片90°</value>
+  </data>
+  <data name="HARDWARE_SETUP" xml:space="preserve">
+    <value>硬体设定</value>
+  </data>
+  <data name="PLATEN_CONTROL" xml:space="preserve">
+    <value>台板控制</value>
+  </data>
+  <data name="ACCESS_SETUP" xml:space="preserve">
+    <value>权限设定</value>
+  </data>
+  <data name="USER_SETUP" xml:space="preserve">
+    <value>设定账号</value>
+  </data>
+  <data name="FINGERPRINT_AUTH" xml:space="preserve">
+    <value>启用指纹识别模式</value>
+  </data>
+  <data name="LOGIN_LOG" xml:space="preserve">
+    <value>登入记录</value>
+  </data>
+  <data name="MAINTENANCE_PROGRAM" xml:space="preserve">
+    <value>维护程式</value>
+  </data>
+  <data name="MOTOR_PARAMS" xml:space="preserve">
+    <value>马达参数</value>
+  </data>
+  <data name="CUTTING_X1_AXIS" xml:space="preserve">
+    <value>切割X1轴</value>
+  </data>
+  <data name="MOTION_STATUS" xml:space="preserve">
+    <value>运动状态：</value>
+  </data>
+  <data name="STOPPED_STATE" xml:space="preserve">
+    <value>停止中</value>
+  </data>
+  <data name="JOG_DISTANCE" xml:space="preserve">
+    <value>寸动距离：</value>
+  </data>
+  <data name="AXIS_LABEL" xml:space="preserve">
+    <value>轴：</value>
+  </data>
+  <data name="PULSE_RATIO" xml:space="preserve">
+    <value>脉冲当量：</value>
+  </data>
+  <data name="PARAMS_SETUP" xml:space="preserve">
+    <value>【参数设置】</value>
+  </data>
+  <data name="HOMING_SETUP" xml:space="preserve">
+    <value>【复归参数设置】</value>
+  </data>
+  <data name="START_SPEED" xml:space="preserve">
+    <value>起始速度：</value>
+  </data>
+  <data name="JOG_SPEED" xml:space="preserve">
+    <value>手动速度：</value>
+  </data>
+  <data name="RUN_SPEED" xml:space="preserve">
+    <value>运行速度：</value>
+  </data>
+  <data name="ACCELERATION" xml:space="preserve">
+    <value>加速度：</value>
+  </data>
+  <data name="DECELERATION" xml:space="preserve">
+    <value>减速度：</value>
+  </data>
+  <data name="NEGATIVE_SOFT_LIMIT" xml:space="preserve">
+    <value>负软限位</value>
+  </data>
+  <data name="CREEP_SPEED" xml:space="preserve">
+    <value>爬行速度：</value>
+  </data>
+  <data name="POSITIVE_SOFT_LIMIT" xml:space="preserve">
+    <value>正软限位</value>
+  </data>
+  <data name="LEFT_MILL_DIAMETER_CHECK" xml:space="preserve">
+    <value>左铣刀直径检测位置：</value>
+  </data>
+  <data name="LEFT_MILL_DISCARD_POS" xml:space="preserve">
+    <value>左平台铣刀丢弃位置：</value>
+  </data>
+  <data name="RIGHT_MILL_DISCARD_POS" xml:space="preserve">
+    <value>右平台铣刀丢弃位置：</value>
+  </data>
+  <data name="RIGHT_MILL_DIAMETER_CHECK" xml:space="preserve">
+    <value>右铣刀直径检测位置：</value>
+  </data>
+  <data name="SAFE_POSITION" xml:space="preserve">
+    <value>安全位置：</value>
+  </data>
+  <data name="TOOL_CHANGE_POSITION" xml:space="preserve">
+    <value>换刀位置：</value>
+  </data>
+  <data name="CUTTING_X2_AXIS" xml:space="preserve">
+    <value>切割X2轴</value>
+  </data>
+  <data name="CURRENT_AXIS_POS" xml:space="preserve">
+    <value>当前轴坐标：</value>
+  </data>
+  <data name="CURRENT_AXIS_SPEED" xml:space="preserve">
+    <value>当前轴速度：</value>
+  </data>
+  <data name="JOG_DISTANCE_DUP" xml:space="preserve">
+    <value>寸动距离：</value>
+  </data>
+  <data name="MILL_DIAMETER_CHECK_SIGNAL" xml:space="preserve">
+    <value>铣刀直径检测</value>
+  </data>
+  <data name="CUTTING_Y1_AXIS" xml:space="preserve">
+    <value>切割Y1轴</value>
+  </data>
+  <data name="JOG_DISTANCE_DUP2" xml:space="preserve">
+    <value>寸动距离：</value>
+  </data>
+  <data name="MANUAL_SPEED" xml:space="preserve">
+    <value>手动速度：</value>
+  </data>
+  <data name="NEGATIVE_SOFT_LIMIT_DUP" xml:space="preserve">
+    <value>负软限位</value>
+  </data>
+  <data name="CREEP_SPEED_DUP" xml:space="preserve">
+    <value>爬行速度：</value>
+  </data>
+  <data name="MILL_DISCARD_POSITION" xml:space="preserve">
+    <value>铣刀丢弃位置：</value>
+  </data>
+  <data name="MILL_DIAMETER_START_CHECK" xml:space="preserve">
+    <value>铣刀直径起始检测位置：</value>
+  </data>
+  <data name="MILL_DIAMETER_END_CHECK" xml:space="preserve">
+    <value>铣刀直径终止检测位置：</value>
+  </data>
+  <data name="CUTTING_POSITION" xml:space="preserve">
+    <value>切割位置：</value>
+  </data>
+  <data name="COVER_OPEN_SAFE_POS" xml:space="preserve">
+    <value>盖板打开安全位置：</value>
+  </data>
+  <data name="CUTTING_Y2_AXIS" xml:space="preserve">
+    <value>切割Y2轴</value>
+  </data>
+  <data name="MODE" xml:space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="MES_SETUP" xml:space="preserve">
+    <value>MES设定</value>
+  </data>
+  <data name="START_POINT_X" xml:space="preserve">
+    <value>起始点X</value>
+  </data>
+  <data name="START_POINT_Y" xml:space="preserve">
+    <value>起始点Y</value>
+  </data>
+  <data name="SECOND_POINT_X" xml:space="preserve">
+    <value>第二点X</value>
+  </data>
+  <data name="SECOND_POINT_Y" xml:space="preserve">
+    <value>第二点Y</value>
+  </data>
+  <data name="END_POINT_X" xml:space="preserve">
+    <value>终止点X</value>
+  </data>
+  <data name="END_POINT_Y" xml:space="preserve">
+    <value>终止点Y</value>
+  </data>
+  <data name="CUTTING_SPEED" xml:space="preserve">
+    <value>速度</value>
+  </data>
+  <data name="Z_RETRACT" xml:space="preserve">
+    <value>提刀</value>
+  </data>
+  <data name="CUTTING_ANGLE" xml:space="preserve">
+    <value>角度</value>
+  </data>
+  <data name="GO_TO" xml:space="preserve">
+    <value>前往</value>
+  </data>
+  <data name="MODIFY" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="CUTTING_DIRECTION" xml:space="preserve">
+    <value>方向</value>
+  </data>
+  <data name="MOVE_UP" xml:space="preserve">
+    <value>上移</value>
+  </data>
+  <data name="MOVE_DOWN" xml:space="preserve">
+    <value>下移</value>
+  </data>
+  <data name="DELETE" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="SLOW_APPROACH" xml:space="preserve">
+    <value>慢下刀</value>
+  </data>
+  <data name="GENTLE_RETRACT" xml:space="preserve">
+    <value>缓收刀</value>
+  </data>
+  <data name="MODIFY_CUTTING_MODE" xml:space="preserve">
+    <value>修改切削模式</value>
+  </data>
+  <data name="LOGIN_TEST1" xml:space="preserve">
+    <value>请输入账号</value>
+  </data>
+  <data name="LOGIN_TEST2" xml:space="preserve">
+    <value>请输入密码</value>
+  </data>
+  <data name="BATCH_DEL_END_ERR" xml:space="preserve">
+    <value>批量删除结束点错误</value>
+  </data>
+  <data name="BATCH_DEL_STA_ERR" xml:space="preserve">
+    <value>批量删除起始点错误</value>
+  </data>
+</root>

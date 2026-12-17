@@ -1,0 +1,252 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Str1" xml:space="preserve">
+    <value>点到线间距</value>
+  </data>
+  <data name="Str10" xml:space="preserve">
+    <value>左边</value>
+  </data>
+  <data name="Str11" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Str12" xml:space="preserve">
+    <value>寻边定位</value>
+  </data>
+  <data name="Str13" xml:space="preserve">
+    <value>两线交点</value>
+  </data>
+  <data name="Str14" xml:space="preserve">
+    <value>设置边1失败</value>
+  </data>
+  <data name="Str15" xml:space="preserve">
+    <value>找边成功</value>
+  </data>
+  <data name="Str16" xml:space="preserve">
+    <value>请选设定区域</value>
+  </data>
+  <data name="Str17" xml:space="preserve">
+    <value>设置边2失败</value>
+  </data>
+  <data name="Str18" xml:space="preserve">
+    <value>请设定边1区域</value>
+  </data>
+  <data name="Str19" xml:space="preserve">
+    <value>请设定边1</value>
+  </data>
+  <data name="Str2" xml:space="preserve">
+    <value>运行异常</value>
+  </data>
+  <data name="Str20" xml:space="preserve">
+    <value>请设定边2区域</value>
+  </data>
+  <data name="Str21" xml:space="preserve">
+    <value>请设定边2</value>
+  </data>
+  <data name="Str22" xml:space="preserve">
+    <value>板边定位</value>
+  </data>
+  <data name="Str23" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="Str24" xml:space="preserve">
+    <value>设为边1</value>
+  </data>
+  <data name="Str25" xml:space="preserve">
+    <value>设为边2</value>
+  </data>
+  <data name="Str26" xml:space="preserve">
+    <value>工具箱</value>
+  </data>
+  <data name="Str27" xml:space="preserve">
+    <value>板边编辑</value>
+  </data>
+  <data name="Str28" xml:space="preserve">
+    <value>板边1</value>
+  </data>
+  <data name="Str29" xml:space="preserve">
+    <value>板边2</value>
+  </data>
+  <data name="Str3" xml:space="preserve">
+    <value>没有加载图片</value>
+  </data>
+  <data name="Str30" xml:space="preserve">
+    <value>边选择</value>
+  </data>
+  <data name="Str31" xml:space="preserve">
+    <value>所有</value>
+  </data>
+  <data name="Str32" xml:space="preserve">
+    <value>最后1条</value>
+  </data>
+  <data name="Str33" xml:space="preserve">
+    <value>第1条</value>
+  </data>
+  <data name="Str34" xml:space="preserve">
+    <value>卡尺数量：</value>
+  </data>
+  <data name="Str35" xml:space="preserve">
+    <value>卡尺宽度：</value>
+  </data>
+  <data name="Str36" xml:space="preserve">
+    <value>板边定位设定</value>
+  </data>
+  <data name="Str37" xml:space="preserve">
+    <value>检测的边缘数量太少，请重新设置!</value>
+  </data>
+  <data name="Str38" xml:space="preserve">
+    <value>显示结果发生异常</value>
+  </data>
+  <data name="Str39" xml:space="preserve">
+    <value>请正确设置测试图片</value>
+  </data>
+  <data name="Str4" xml:space="preserve">
+    <value>阈值:</value>
+  </data>
+  <data name="Str40" xml:space="preserve">
+    <value>算法发生异常</value>
+  </data>
+  <data name="Str41" xml:space="preserve">
+    <value>直线坐标参数异常</value>
+  </data>
+  <data name="Str42" xml:space="preserve">
+    <value>加载图片</value>
+  </data>
+  <data name="Str43" xml:space="preserve">
+    <value>绘制查找区域</value>
+  </data>
+  <data name="Str44" xml:space="preserve">
+    <value>清除显示</value>
+  </data>
+  <data name="Str5" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="Str6" xml:space="preserve">
+    <value>保存并退出</value>
+  </data>
+  <data name="Str7" xml:space="preserve">
+    <value>下边</value>
+  </data>
+  <data name="Str8" xml:space="preserve">
+    <value>上边</value>
+  </data>
+  <data name="Str9" xml:space="preserve">
+    <value>右边</value>
+  </data>
+</root>

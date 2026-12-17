@@ -1,0 +1,1039 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E6E7802F-5833-4C76-929D-FA324FF73435}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ZMSYSTEM</RootNamespace>
+    <AssemblyName>ZMQX</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Reference Include="ApeFree.CodePlus.Algorithm, Version=0.9.6.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\ApeFree.CodePlus.Algorithm.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper">
+      <HintPath>..\lib\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="EdgeAlignInspect">
+      <HintPath>..\lib\EdgeAlignInspect.dll</HintPath>
+    </Reference>
+    <Reference Include="EdgeAlignInspect.Core">
+      <HintPath>..\lib\EdgeAlignInspect.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=4.5.3.3, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.4.5.3.3\lib\net40\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces">
+      <HintPath>..\lib\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="halcondotnet">
+      <HintPath>..\lib\halcondotnet.dll</HintPath>
+    </Reference>
+    <Reference Include="HandyControl">
+      <HintPath>..\lib\HandyControl.dll</HintPath>
+    </Reference>
+    <Reference Include="IoTClient">
+      <HintPath>..\lib\IoTClient.dll</HintPath>
+    </Reference>
+    <Reference Include="libzkfpcsharp">
+      <HintPath>..\lib\libzkfpcsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.3.0.1\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="MvCameraControl.Net">
+      <HintPath>..\lib\MvCameraControl.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MvCodeReaderSDK.Net, Version=1.5.3.2, Culture=neutral, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\MvCodeReaderSDK.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MvkDotNet64">
+      <HintPath>..\lib\MvkDotNet64.dll</HintPath>
+    </Reference>
+    <Reference Include="MVSDK_Net">
+      <HintPath>..\lib\MVSDK_Net.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\lib\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>..\lib\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationFramework.Aero2" />
+    <Reference Include="Prism, Version=8.0.0.1909, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism.DryIoc.Wpf, Version=8.0.0.1909, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\Prism.DryIoc.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism.Wpf, Version=8.0.0.1909, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\Prism.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="QRCoder">
+      <HintPath>..\lib\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="QrCodeReader">
+      <HintPath>..\lib\QrCodeReader.dll</HintPath>
+    </Reference>
+    <Reference Include="QrCodeReader.Core">
+      <HintPath>..\lib\QrCodeReader.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Seprays.Camera, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\Seprays.Camera.dll</HintPath>
+    </Reference>
+    <Reference Include="Seprays.Core">
+      <HintPath>..\lib\Seprays.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Seprays.ExtendLib, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Seprays.ExtendLib\Seprays.ExtendLib\bin\Seprays.ExtendLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Seprays.MarkVision">
+      <HintPath>..\lib\Seprays.MarkVision.dll</HintPath>
+    </Reference>
+    <Reference Include="Seprays.MES">
+      <HintPath>..\lib\Seprays.MES.dll</HintPath>
+    </Reference>
+    <Reference Include="Seprays.Motion, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\Seprays.Motion.dll</HintPath>
+    </Reference>
+    <Reference Include="Seprays.SoftCore, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\Seprays.SoftCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Seprays.Store">
+      <HintPath>..\lib\Seprays.Store.dll</HintPath>
+    </Reference>
+    <Reference Include="Seprays.Vision, Version=2.0.2.6, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\Seprays.Vision.dll</HintPath>
+    </Reference>
+    <Reference Include="Seprays.VisionCut">
+      <HintPath>..\Seprays.VisionCut\bin\Debug\Seprays.VisionCut.dll</HintPath>
+    </Reference>
+    <Reference Include="SoftwareActivation, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\SoftwareActivation.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.SQLite">
+      <HintPath>..\lib\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Altimetry\LaserAltimetry.cs" />
+    <Compile Include="Altimetry\ZSLaserAltimetry.cs" />
+    <Compile Include="CarrVisionChk\CarrVisionChk.cs" />
+    <Compile Include="Common\BinaryFormatterClass.cs" />
+    <Compile Include="Common\DATAGRID_TYPE.cs" />
+    <Compile Include="Common\Common.cs" />
+    <Compile Include="Common\PublicModelMethod.cs" />
+    <Compile Include="Common\RegexMatch.cs" />
+    <Compile Include="Common\SystemIOHelper.cs" />
+    <Compile Include="Control\DataGridExt.cs" />
+    <Compile Include="Control\LoadingWait.xaml.cs">
+      <DependentUpon>LoadingWait.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Control\ManualCJAxis.xaml.cs">
+      <DependentUpon>ManualCJAxis.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Control\ManualWindow.xaml.cs">
+      <DependentUpon>ManualWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Control\MatchType.cs" />
+    <Compile Include="Control\MVPQRCode.xaml.cs">
+      <DependentUpon>MVPQRCode.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Control\QRWindow.xaml.cs">
+      <DependentUpon>QRWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Control\TextBoxAttachedProperties.cs" />
+    <Compile Include="CPK\Calculation.cs" />
+    <Compile Include="CPK\cpkcal.cs" />
+    <Compile Include="CPK\CPKParam.cs" />
+    <Compile Include="CPK\DataViewModel.cs" />
+    <Compile Include="Font\AvailableSize.cs" />
+    <Compile Include="Font\DynamicFontSize.cs" />
+    <Compile Include="Font\DynamicFontSizeCalculator.cs" />
+    <Compile Include="Font\VisualTreeHelperEx.cs" />
+    <Compile Include="global.cs" />
+    <Compile Include="Language\OperateIniFile.cs" />
+    <Compile Include="Localization\AdaptiveUiManager.cs" />
+    <Compile Include="Localization\Loc.cs" />
+    <Compile Include="Localization\LocProxy.cs" />
+    <Compile Include="Localization\TrExtension.cs" />
+    <Compile Include="Localization\TrBindExtension.cs" />
+    <Compile Include="Machine\MachineManager.cs" />
+    <Compile Include="Mark\MarkTool.cs" />
+    <Compile Include="MES\MesHelper.cs" />
+    <Compile Include="MES\MesHelpFunc.cs" />
+    <Compile Include="MES\ScheduledUploadMachineData.cs" />
+    <Compile Include="Scan\CCD\IDecode.cs" />
+    <Compile Include="Scan\CCD\MVPDecodecs.cs" />
+    <Compile Include="Scan\ScsanBorder.cs" />
+    <Compile Include="Services\AgingService.cs" />
+    <Compile Include="Services\DischargeService.cs" />
+    <Compile Include="Services\FeedService.cs" />
+    <Compile Include="Services\KnifeChangeService.cs" />
+    <Compile Include="Services\PalletizeDischargeService.cs" />
+    <Compile Include="Services\PalletizeFeedService.cs" />
+    <Compile Include="Services\PalletizeService.cs" />
+    <Compile Include="Services\RefluxService.cs" />
+    <Compile Include="Services\SpindleService.cs" />
+    <Compile Include="Services\StepItem.cs" />
+    <Compile Include="Services\ZMTaskDispatchManager.cs" />
+    <Compile Include="Services\LanguageHelper.cs" />
+    <Compile Include="Themes\BulletCheckBox.cs" />
+    <Compile Include="tmp\AccountPage.xaml.cs">
+      <DependentUpon>AccountPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\CutterSetWindow.xaml.cs">
+      <DependentUpon>CutterSetWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\DialogWindow.xaml.cs">
+      <DependentUpon>DialogWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\MainAxis.xaml.cs">
+      <DependentUpon>MainAxis.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\VersionLog.xaml.cs">
+      <DependentUpon>VersionLog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\DeleteWindow.xaml.cs">
+      <DependentUpon>DeleteWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\FingerPage.xaml.cs">
+      <DependentUpon>FingerPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\InfoWindow.xaml.cs">
+      <DependentUpon>InfoWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\InsertWindow.xaml.cs">
+      <DependentUpon>InsertWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\LoadWindow.xaml.cs">
+      <DependentUpon>LoadWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\LoginWindow.xaml.cs">
+      <DependentUpon>LoginWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\MarkStatusWindow.xaml.cs">
+      <DependentUpon>MarkStatusWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Control\MessageWindow.xaml.cs">
+      <DependentUpon>MessageWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\MobileCarrierWindow.xaml.cs">
+      <DependentUpon>MobileCarrierWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\AutomaticToolChangePage.xaml.cs">
+      <DependentUpon>AutomaticToolChangePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\CameraPage.xaml.cs">
+      <DependentUpon>CameraPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\CenterCorrectionPage.xaml.cs">
+      <DependentUpon>CenterCorrectionPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\CutterFixturePage.xaml.cs">
+      <DependentUpon>CutterFixturePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\HomePage.xaml.cs">
+      <DependentUpon>HomePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\MillDiameterDialog2.xaml.cs">
+      <DependentUpon>MillDiameterDialog2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\MillDiameterDialog.xaml.cs">
+      <DependentUpon>MillDiameterDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\MobileCameraPage.xaml.cs">
+      <DependentUpon>MobileCameraPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\ParaPositionPage.xaml.cs">
+      <DependentUpon>ParaPositionPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\ProgramPage.xaml.cs">
+      <DependentUpon>ProgramPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\resolutionComputePage.xaml.cs">
+      <DependentUpon>resolutionComputePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\LaserWorkHeightSetPage.xaml.cs">
+      <DependentUpon>LaserWorkHeightSetPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\ScanCodeBind.xaml.cs">
+      <DependentUpon>ScanCodeBind.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\ScanCodeOpenFile.xaml.cs">
+      <DependentUpon>ScanCodeOpenFile.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\SetBasicMarkStylePage.xaml.cs">
+      <DependentUpon>SetBasicMarkStylePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\SimulatedPage.xaml.cs">
+      <DependentUpon>SimulatedPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Pages\WorkingHeightPage.xaml.cs">
+      <DependentUpon>WorkingHeightPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\ParameterWindow.xaml.cs">
+      <DependentUpon>ParameterWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PathViewWindow.xaml.cs">
+      <DependentUpon>PathViewWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\RightFormPage.xaml.cs">
+      <DependentUpon>RightFormPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\RightPage.xaml.cs">
+      <DependentUpon>RightPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\SetLoginWindow.xaml.cs">
+      <DependentUpon>SetLoginWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="tmp\UpdatePasswordWindow.xaml.cs">
+      <DependentUpon>UpdatePasswordWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ScanParamLibWindow.xaml.cs">
+      <DependentUpon>ScanParamLibWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ScanWindow.xaml.cs">
+      <DependentUpon>ScanWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Waiting.xaml.cs">
+      <DependentUpon>Waiting.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WaitingBox.xaml.cs">
+      <DependentUpon>WaitingBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ZM340Window.xaml.cs">
+      <DependentUpon>ZM340Window.xaml</DependentUpon>
+    </Compile>
+    <Content Include="Languages\en-US.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\vi-VN.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\ru-RU.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\hi-IN.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\th-TH.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\pl-PL.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\ko-KR.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\es-ES.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\fr-FR.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\de-DE.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\pt-BR.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\ja-JP.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Languages\ar-SA.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\Version_Log%28en%29.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\Version_Log%28zh-CN%29.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Page Include="Control\LoadingWait.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Control\ManualCJAxis.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Control\ManualWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Control\MVPQRCode.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Control\QRWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Simple Styles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="tmp\AccountPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="tmp\CutterSetWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="tmp\DialogWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="tmp\MainAxis.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="tmp\VersionLog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\DeleteWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="tmp\FingerPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="tmp\InfoWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\InsertWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="tmp\LoadWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="tmp\LoginWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Font\MainWindowViewModel.cs" />
+    <Compile Include="UI\MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="tmp\MarkStatusWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Control\MessageWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\MobileCarrierWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Pages\AutomaticToolChangePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Pages\CameraPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Pages\CenterCorrectionPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Pages\CutterFixturePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Pages\HomePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Pages\MillDiameterDialog2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Pages\MillDiameterDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Pages\MobileCameraPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Pages\ParaPositionPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Pages\ProgramPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Pages\resolutionComputePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Pages\LaserWorkHeightSetPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Pages\ScanCodeBind.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Pages\ScanCodeOpenFile.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Pages\SetBasicMarkStylePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Pages\SimulatedPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\Pages\WorkingHeightPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="tmp\ParameterWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\PathViewWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="tmp\RightFormPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\RightPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="tmp\SetLoginWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="tmp\UpdatePasswordWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\ScanParamLibWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\ScanWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="UI\Waiting.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\WaitingBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UI\ZM340Window.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Resource Include="Image\定位关闭1.png" />
+    <Resource Include="Image\定位关闭2.png" />
+    <EmbeddedResource Include="Properties\Resources.en.resx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Resource Include="Image\PAUSE按钮不可选状态.png" />
+    <Resource Include="Image\History方框.png" />
+    <Resource Include="Image\History方框红标.png" />
+    <Resource Include="Image\PAUSE按钮常规状态.png" />
+    <Resource Include="Image\PAUSE按钮选中状态.png" />
+    <Resource Include="Image\START按钮不可选状态.png" />
+    <Resource Include="Image\START按钮常规状态.png" />
+    <Resource Include="Image\START按钮选中状态.png" />
+    <Resource Include="Image\STOP按钮不可选状态.png" />
+    <Resource Include="Image\STop按钮常规状态.png" />
+    <Resource Include="Image\STOP按钮选中状态.png" />
+    <Resource Include="Image\三点.png" />
+    <Resource Include="Image\中心矫正不可选状态.png" />
+    <Resource Include="Image\中心矫正常规状态.png" />
+    <Resource Include="Image\中心矫正选中状态.png" />
+    <Resource Include="Image\中间背景条.png" />
+    <Resource Include="Image\作业高度不可选状态.png" />
+    <Resource Include="Image\作业高度常规状态.png" />
+    <Resource Include="Image\作业高度选中状态.png" />
+    <Resource Include="Image\其他设置不可选状态.png" />
+    <Resource Include="Image\其他设置常规状态.png" />
+    <Resource Include="Image\其他设置选中状态.png" />
+    <Resource Include="Image\刀具制具不可选状态.png" />
+    <Resource Include="Image\刀具制具常规状态.png" />
+    <Resource Include="Image\刀具制具选中状态.png" />
+    <Resource Include="Image\切割不可选状态.png" />
+    <Resource Include="Image\切割常规状态.png" />
+    <Resource Include="Image\切割选中状态.png" />
+    <Resource Include="Image\参数不可选状态.png" />
+    <Resource Include="Image\参数常规状态.png" />
+    <Resource Include="Image\参数选中状态.png" />
+    <Resource Include="Image\右侧方框.png" />
+    <Resource Include="Image\复位不可选状态.png" />
+    <Resource Include="Image\复位常规状态.png" />
+    <Resource Include="Image\复位选中状态.png" />
+    <Resource Include="Image\头部.png" />
+    <Resource Include="Image\对位不可选状态.png" />
+    <Resource Include="Image\对位常规状态.png" />
+    <Resource Include="Image\对位选中状态.png" />
+    <Resource Include="Image\左侧方框.png" />
+    <Resource Include="Image\总生产量.png" />
+    <Resource Include="Image\有效刃长.png" />
+    <Resource Include="Image\权限不可选状态.png" />
+    <Resource Include="Image\权限常规状态.png" />
+    <Resource Include="Image\权限选中状态.png" />
+    <Resource Include="Image\档案不可选状态.png" />
+    <Resource Include="Image\档案常规状态.png" />
+    <Resource Include="Image\档案选中状态.png" />
+    <Resource Include="Image\检视+标记点不可选状态.png" />
+    <Resource Include="Image\检视+标记点常规状态.png" />
+    <Resource Include="Image\检视+标记点选中状态.png" />
+    <Resource Include="Image\模拟不可选状态.png" />
+    <Resource Include="Image\模拟常规状态.png" />
+    <Resource Include="Image\模拟选中状态.png" />
+    <Resource Include="Image\段数.png" />
+    <Resource Include="Image\浅色.png" />
+    <Resource Include="Image\点1.png" />
+    <Resource Include="Image\点2.png" />
+    <Resource Include="Image\点3.png" />
+    <Resource Include="Image\点4.png" />
+    <Resource Include="Image\点5.png" />
+    <Resource Include="Image\点6.png" />
+    <Resource Include="Image\点7.png" />
+    <Resource Include="Image\状态栏标.png" />
+    <Resource Include="Image\生产状态背景.png" />
+    <Resource Include="Image\程式不可选状态.png" />
+    <Resource Include="Image\程式常规状态.png" />
+    <Resource Include="Image\程式选中状态.png" />
+    <Resource Include="Image\累计工时.png" />
+    <Resource Include="Image\背景.jpg" />
+    <Resource Include="Image\铣刀直径.png" />
+    <Resource Include="Image\铣刀累计切割距离.png" />
+    <Resource Include="Image\状态栏标选中.png" />
+    <Resource Include="Image\参数动态状态.png" />
+    <Resource Include="Image\刀具制具动态状态.png" />
+    <Resource Include="Image\复位动态状态.png" />
+    <Resource Include="Image\对位动态状态.png" />
+    <Resource Include="Image\程式动态状态.png" />
+    <Resource Include="Image\中心矫正动态状态.png" />
+    <Resource Include="Image\作业高度动态状态.png" />
+    <Resource Include="Image\权限动态状态.png" />
+    <Resource Include="Image\其他设置动态状态.png" />
+    <Resource Include="Image\模拟动态状态.png" />
+    <Resource Include="Image\切割动态状态.png" />
+    <Resource Include="Image\档案动态状态.png" />
+    <Resource Include="Image\检视+标记点动态状态.png" />
+    <Resource Include="Image\信息背景.png" />
+    <Resource Include="Image\总生产量图标.png" />
+    <Resource Include="Image\有效刃长加深距离图标.png" />
+    <Resource Include="Image\段数图标.png" />
+    <Resource Include="Image\累计工时图标.png" />
+    <Resource Include="Image\铣刀直径图标.png" />
+    <Resource Include="Image\边框.png" />
+    <Resource Include="Image\刀具关闭1.png" />
+    <Resource Include="Image\刀具关闭2.png" />
+    <Resource Include="Image\表格1.png" />
+    <Resource Include="Image\表格2.png" />
+    <Resource Include="Image\表格3.png" />
+    <Resource Include="Image\定位背景.jpg" />
+    <Resource Include="Image\右侧大方框.png" />
+    <Resource Include="Image\视觉相似度.png" />
+    <Resource Include="Image\程序背景.jpg" />
+    <Resource Include="Image\切削模式框.png" />
+    <Resource Include="Image\切深控制框.png" />
+    <Resource Include="Image\路径框.png" />
+    <Resource Include="Image\7方框.png" />
+    <Resource Include="Image\7方框1.png" />
+    <Resource Include="Image\7方框2.png" />
+    <Resource Include="Image\程序按钮框.png" />
+    <Resource Include="Image\程序按钮框2.png" />
+    <Resource Include="Image\程序按钮框3.png" />
+    <Resource Include="Image\存档图标.png" />
+    <Resource Include="Image\整版扫描编辑图标.png" />
+    <Resource Include="Image\模拟按钮.png" />
+    <Resource Include="Image\模拟按钮1.png" />
+    <Resource Include="Image\定位关闭3.png" />
+    <Resource Include="Image\上方大方框.png" />
+    <Resource Include="Image\下方大方框.png" />
+    <Resource Include="Image\X右标.png" />
+    <Resource Include="Image\X右标1.png" />
+    <Resource Include="Image\X左标.png" />
+    <Resource Include="Image\X左标1.png" />
+    <Resource Include="Image\Y下标.png" />
+    <Resource Include="Image\Y下标1.png" />
+    <Resource Include="Image\Y标.png" />
+    <Resource Include="Image\Y标1.png" />
+    <Resource Include="Image\Z下标.png" />
+    <Resource Include="Image\Z下标1.png" />
+    <Resource Include="Image\Z标.png" />
+    <Resource Include="Image\Z标1.png" />
+    <Resource Include="Image\饱和度竖条.png" />
+    <Resource Include="Image\饱和度长条.png" />
+    <Resource Include="Image\对比度长条.png" />
+    <Resource Include="Image\明亮度长条.png" />
+    <Resource Include="Image\换刀提示.png" />
+    <Resource Include="Image\表格4.png" />
+    <Resource Include="Image\最小化.png" />
+    <Resource Include="Image\最小化1.png" />
+    <Resource Include="Image\主界面信息背景1.png" />
+    <Resource Include="Image\主界面信息背景2.png" />
+    <Resource Include="Image\主界面信息背景3.png" />
+    <Resource Include="Image\主界面信息背景.png" />
+    <Resource Include="Image\偏移方向.png" />
+    <Resource Include="Image\指纹扫描.png" />
+    <Resource Include="Image\离开.png" />
+    <Resource Include="Image\存储内定值.png" />
+    <Resource Include="Image\套用.png" />
+    <Resource Include="Image\左压板.png" />
+    <Resource Include="Image\右压板.png" />
+    <Resource Include="Image\上.png" />
+    <Resource Include="Image\下.png" />
+    <Resource Include="Image\入料.png" />
+    <Resource Include="Image\出料.png" />
+    <Resource Include="Image\X方向.png" />
+    <Resource Include="Image\Y前.png" />
+    <Resource Include="Image\Y后.png" />
+    <Resource Include="Image\X左.png" />
+    <Resource Include="Image\X右.png" />
+    <Resource Include="Image\Z上.png" />
+    <Resource Include="Image\Z下.png" />
+    <Resource Include="Image\Z方向.png" />
+    <Resource Include="Image\入料吸附.png" />
+    <Resource Include="Image\θ逆时针.png" />
+    <Resource Include="Image\θ顺时针.png" />
+    <Resource Include="Image\θ轴复归.png" />
+    <Resource Include="Image\Add.png" />
+    <Resource Include="Image\Delete.png" />
+    <Resource Include="Image\陈列.png" />
+    <Resource Include="Image\真空检知.png" />
+    <Resource Include="Image\读码.png" />
+    <Resource Include="Image\测高.png" />
+    <Resource Include="Image\测高测量.png" />
+    <Resource Include="Image\学习标准值.png" />
+    <Resource Include="Image\移到工作高度.png" />
+    <Resource Include="Image\计算解析度.png" />
+    <Resource Include="Image\坐标与CCD中心校正.png" />
+    <Resource Include="Image\坐标与CCD中心校正1.png" />
+    <Resource Include="Image\学习标准值1.png" />
+    <Resource Include="Image\测高1.png" />
+    <Resource Include="Image\测高测量1.png" />
+    <Resource Include="Image\移到工作高度1.png" />
+    <Resource Include="Image\计算解析度1.png" />
+    <Resource Include="Image\读码1.png" />
+    <Resource Include="Image\编辑.png" />
+    <Resource Include="Image\screencap-nail-disabled.png" />
+    <Resource Include="Image\screencap-nail-normal.png" />
+    <Resource Include="favicon.ico" />
+    <Resource Include="logo.ico" />
+    <Resource Include="Image\load.png" />
+    <Resource Include="Image\logo2.png" />
+    <Resource Include="Image\Lock不可选.png" />
+    <Resource Include="Image\Lock常规.png" />
+    <Resource Include="Image\Lock选中.png" />
+    <Content Include="NLog.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="NLog.xsd" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Image\10其他设定图标-灰.png" />
+    <Resource Include="Image\10其他设定图标-蓝.png" />
+    <Resource Include="Image\10其他设定图标-黄.png" />
+    <Resource Include="Image\1权限图标-可用2.png" />
+    <Resource Include="Image\1权限图标-灰.png" />
+    <Resource Include="Image\1权限图标-黄2.png" />
+    <Resource Include="Image\2刀具治具图标-可用.png" />
+    <Resource Include="Image\2刀具治具图标-灰.png" />
+    <Resource Include="Image\2刀具治具图标-黄.png" />
+    <Resource Include="Image\3对位图标-灰.png" />
+    <Resource Include="Image\3对位图标-蓝.png" />
+    <Resource Include="Image\3对位图标-黄.png" />
+    <Resource Include="Image\4程式图标-灰.png" />
+    <Resource Include="Image\4程式图标-蓝.png" />
+    <Resource Include="Image\4程式图标-黄.png" />
+    <Resource Include="Image\5模拟图标-灰.png" />
+    <Resource Include="Image\5模拟图标-蓝.png" />
+    <Resource Include="Image\5模拟图标-黄.png" />
+    <Resource Include="Image\6作业高度图标-灰.png" />
+    <Resource Include="Image\6作业高度图标-蓝.png" />
+    <Resource Include="Image\6作业高度图标-黄.png" />
+    <Resource Include="Image\7中心校正图标-灰.png" />
+    <Resource Include="Image\7中心校正图标-蓝.png" />
+    <Resource Include="Image\7中心校正图标-黄.png" />
+    <Resource Include="Image\8参数图标-灰.png" />
+    <Resource Include="Image\8参数图标-蓝.png" />
+    <Resource Include="Image\8参数图标-黄.png" />
+    <Resource Include="Image\9复归图标-灰.png" />
+    <Resource Include="Image\9复归图标-灰2.png" />
+    <Resource Include="Image\9复归图标-蓝.png" />
+    <Resource Include="Image\9复归图标-蓝2.png" />
+    <Resource Include="Image\9复归图标-黄.png" />
+    <Resource Include="Image\9复归图标-黄2.png" />
+    <Resource Include="Image\exit.png" />
+    <Resource Include="Image\logo.png" />
+    <Resource Include="Image\logo_图标1.ico" />
+    <Resource Include="Image\Logo图标.ico" />
+    <Resource Include="Image\user.png" />
+    <Resource Include="Image\user1.png" />
+    <Resource Include="Image\user2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Image\Camera.png" />
+    <Resource Include="Image\X_Left.png" />
+    <Resource Include="Image\X_Right.png" />
+    <Resource Include="Image\Y_Button.png" />
+    <Resource Include="Image\Y_Top.png" />
+    <Resource Include="Image\Z_Down.png" />
+    <Resource Include="Image\Z_Up.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Image\路径3.png" />
+    <Resource Include="Image\路径6.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Image\Btn_Normal.png" />
+    <Resource Include="Image\Btn_Press.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Image\PathTypeImage1.png" />
+    <Resource Include="Image\PathTypeImage2.png" />
+    <Resource Include="Image\PathTypeImage31.png" />
+    <Resource Include="Image\PathTypeImage32.png" />
+    <Resource Include="Image\PathTypeImage4.png" />
+    <Resource Include="Image\PathTypeImage5.png" />
+    <Resource Include="Image\PathTypeImage61.png" />
+    <Resource Include="Image\PathTypeImage62.png" />
+    <Resource Include="Image\PathTypeImage63.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Image\scan.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Image\save.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Image\Login1.png" />
+    <Resource Include="Image\Login2.png" />
+    <Resource Include="Image\Login3.png" />
+    <Resource Include="Image\Login4.png" />
+    <Resource Include="Image\Login5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Image\Login6.png" />
+    <Resource Include="Image\Login7.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Seprays.Apparatus\Seprays.Apparatus\Seprays.Apparatus.csproj">
+      <Project>{1ae5aa5d-03b8-46d9-a588-271edb6fa9bd}</Project>
+      <Name>Seprays.Apparatus</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Seprays.Cutting\Seprays.Cutting.csproj">
+      <Project>{CC9B18CA-AB8B-4FEB-A175-AC367B5CD474}</Project>
+      <Name>Seprays.Cutting</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Seprays.EdgeFound\Seprays.EdgeFound.csproj">
+      <Project>{D5ABFACE-E39D-4358-8DEC-853C5337014F}</Project>
+      <Name>Seprays.EdgeFound</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Seprays.Model\Seprays.Model.csproj">
+      <Project>{AF934A20-A586-40CC-A66F-F2B105EEE3F9}</Project>
+      <Name>Seprays.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Seprays.Palletize\Seprays.Palletize.csproj">
+      <Project>{35DB190F-6612-4D6E-B465-4D3874223658}</Project>
+      <Name>Seprays.Palletize</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Seprays.Platform\Seprays.Platform.csproj">
+      <Project>{1386cfeb-1ffa-4e8c-b253-b0C858A611E6}</Project>
+      <Name>Seprays.Platform</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 和 x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

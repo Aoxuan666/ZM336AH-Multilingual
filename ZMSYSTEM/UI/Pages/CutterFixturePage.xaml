@@ -1,0 +1,493 @@
+﻿<Page x:Class="ZMSYSTEM.UI.Pages.CutterFixturePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ZMSYSTEM.UI.Pages"
+      xmlns:ap="clr-namespace:ZMSYSTEM.Font"
+      mc:Ignorable="d" 
+      d:DesignHeight="465" d:DesignWidth="365"  Background="#FF043779"  Loaded="Page_Loaded" Unloaded="Page_Unloaded"  
+      Title="CutterFixturePage"
+        xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
+    <Page.Resources>
+        <Style x:Key="FocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="2" SnapsToDevicePixels="true" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" StrokeThickness="1" StrokeDashArray="1 2"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <SolidColorBrush x:Key="Button.Static.Background" Color="#FFDDDDDD"/>
+        <SolidColorBrush x:Key="Button.Static.Border" Color="#FF707070"/>
+        <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#FFBEE6FD"/>
+        <SolidColorBrush x:Key="Button.MouseOver.Border" Color="#FF3C7FB1"/>
+        <SolidColorBrush x:Key="Button.Pressed.Background" Color="#FFC4E5F6"/>
+        <SolidColorBrush x:Key="Button.Pressed.Border" Color="#FF2C628B"/>
+        <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
+        <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5"/>
+        <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383"/>
+        <Style x:Key="ButtonStyle1" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" SnapsToDevicePixels="true">
+                            <Border.Background>
+                                <ImageBrush ImageSource="/ZMQX;component/Image/刀具关闭1.png"/>
+                            </Border.Background>
+                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsDefaulted" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{x:Null}"/>
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/刀具关闭2.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Disabled.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
+                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButtonStyle2" TargetType="{x:Type Button}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="border" Margin="0" Background="#FFDDDDDD" BorderThickness="1" BorderBrush="#FF707070">
+                                <Grid Margin="0">
+                                    <TextBlock x:Name="textBlock" Width="64.836" VerticalAlignment="Top" Text="{lang:Tr 主轴筒夹1}" TextWrapping="Wrap" Margin="49.538,7.802,0,0" Height="20" HorizontalAlignment="Left"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True"/>
+                            <Trigger Property="IsDefaulted" Value="True"/>
+                            <Trigger Property="IsMouseOver" Value="True"/>
+                            <Trigger Property="IsPressed" Value="True"/>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" TargetName="border" Value="#FFF4F4F4"/>
+                                <Setter Property="Foreground" TargetName="textBlock" Value="#FF989898"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButtonStyle3" TargetType="{x:Type Button}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="border" Margin="0" BorderThickness="0" BorderBrush="{x:Null}">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="/ZMQX;component/Image/表格1.png"/>
+                                </Border.Background>
+                                <Grid Margin="0">
+                                    <TextBlock x:Name="textBlock" Width="auto" VerticalAlignment="Top" Text="{lang:Tr 主轴筒夹1}" TextWrapping="Wrap" Margin="0,10,0,0" Height="35" HorizontalAlignment="Center" Foreground="White"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True"/>
+                            <Trigger Property="IsDefaulted" Value="True"/>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格3.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True"/>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" TargetName="textBlock" Value="#FF989898"/>
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格4.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButtonStyle4" TargetType="{x:Type Button}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="border" Margin="0" BorderThickness="0" BorderBrush="{x:Null}">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="/ZMQX;component/Image/表格2.png"/>
+                                </Border.Background>
+                                <Grid Margin="0">
+                                    <TextBlock x:Name="textBlock" Width="64.836" VerticalAlignment="Top" Text="{lang:Tr 主轴筒夹1}" TextWrapping="Wrap" Margin="49.538,7.802,0,0" Height="20" HorizontalAlignment="Left" Foreground="White"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True"/>
+                            <Trigger Property="IsDefaulted" Value="True"/>
+                            <Trigger Property="IsMouseOver" Value="True"/>
+                            <Trigger Property="IsPressed" Value="True"/>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" TargetName="textBlock" Value="#FF989898"/>
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格4.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButtonStyle5" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" SnapsToDevicePixels="true">
+                            <Border.Background>
+                                <ImageBrush ImageSource="/ZMQX;component/Image/表格1.png"/>
+                            </Border.Background>
+                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsDefaulted" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{x:Null}"/>
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格3.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
+                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格4.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButtonStyle6" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" SnapsToDevicePixels="true">
+                            <Border.Background>
+                                <ImageBrush ImageSource="/ZMQX;component/Image/表格1.png"/>
+                            </Border.Background>
+                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsDefaulted" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{x:Null}"/>
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格3.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
+                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格4.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButtonStyle7" TargetType="{x:Type Button}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" SnapsToDevicePixels="true">
+                            <Border.Background>
+                                <ImageBrush ImageSource="/ZMQX;component/Image/表格1.png"/>
+                            </Border.Background>
+                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsDefaulted" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{x:Null}"/>
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格3.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
+                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/表格4.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButtonStyle8" TargetType="{x:Type Button}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="border" Margin="0" Background="#FFDDDDDD" BorderThickness="1" BorderBrush="#FF707070">
+                                <Grid Margin="0">
+                                    <TextBlock x:Name="textBlock" Width="82.569" VerticalAlignment="Top" Text="{lang:Tr 主轴筒夹1}" TextWrapping="Wrap" Margin="17.394,4.666,0,0" Height="20" HorizontalAlignment="Left" FontSize="16"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True"/>
+                            <Trigger Property="IsDefaulted" Value="True"/>
+                            <Trigger Property="IsMouseOver" Value="True"/>
+                            <Trigger Property="IsPressed" Value="True"/>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" TargetName="border" Value="#FFF4F4F4"/>
+                                <Setter Property="Foreground" TargetName="textBlock" Value="#FF989898"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButtonStyle9" TargetType="{x:Type Button}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="border" Margin="0" Background="White" BorderThickness="1,1,0,0" BorderBrush="#FF707070">
+                                <Grid Margin="0">
+                                    <TextBlock x:Name="textBlock" Width="82.569" VerticalAlignment="Top" Text="{lang:Tr 主轴筒夹1}" TextWrapping="Wrap" Margin="17.394,4.666,0,0" Height="20" HorizontalAlignment="Left" FontSize="16"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True"/>
+                            <Trigger Property="IsDefaulted" Value="True"/>
+                            <Trigger Property="IsMouseOver" Value="True"/>
+                            <Trigger Property="IsPressed" Value="True"/>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" TargetName="border" Value="#FFF4F4F4"/>
+                                <Setter Property="Foreground" TargetName="textBlock" Value="#FF989898"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButtonStyle15" TargetType="{x:Type Button}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="border" BorderThickness="0" Background="{x:Null}">
+                                <Grid x:Name="grid" Margin="0">
+                                    <Grid.Background>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/刀具制具常规状态.png"/>
+                                    </Grid.Background>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="1*"/>
+                                        <RowDefinition Height="0.5*"/>
+                                    </Grid.RowDefinitions>
+                                    <Label x:Name="label" VerticalContentAlignment="Top" Grid.Row="1" Margin="0,-4,0,0" HorizontalContentAlignment="Center" Content="{TemplateBinding Content}"/>
+                                    <Image x:Name="image" Width="46" Stretch="Uniform" Margin="26.778,0.099,27.222,0.099" Height="46"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True"/>
+                            <Trigger Property="IsDefaulted" Value="True"/>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" TargetName="border" Value="{x:Null}"/>
+                                <Setter Property="Background" TargetName="grid">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/刀具制具动态状态.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <!--<Setter Property="Source" TargetName="image" Value="/ZMQX;component/Image/2刀具治具图标-黄.png"/>-->
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" TargetName="border" Value="{x:Null}"/>
+                                <!--<Setter Property="Source" TargetName="image" Value="/ZMQX;component/Image/2刀具治具图标-可用.png"/>-->
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" TargetName="label" Value="#FF787878"/>
+                                <Setter Property="Background" TargetName="grid">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/刀具制具不可选状态.png"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <!--<Setter Property="Source" TargetName="image" Value="/ZMQX;component/Image/2刀具治具图标-灰.png"/>-->
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Page.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/ZMQX;component/Image/边框.png"/>
+        </Grid.Background>
+        <Border BorderThickness="1" Margin="0,0,0,0">
+            <Grid Width="{Binding ActualWidth,RelativeSource={RelativeSource AncestorType=Border}}" Height="{Binding ActualHeight,RelativeSource={RelativeSource AncestorType=Border}}" HorizontalAlignment="Center">
+                <CheckBox x:Name="Cb_Spline1" Content="{lang:Tr 主轴1}" HorizontalAlignment="Center" Height="16" Margin="-60,54,0,0" VerticalAlignment="Top" Width="100" Foreground="#FFACFAFE" FontSize="14" Checked="Cb_Spline1_Checked" Visibility="Visible"/>
+                <CheckBox x:Name="Cb_Spline2" Content="{lang:Tr 主轴2}" HorizontalAlignment="Center" Height="16" Margin="150,54,0,0" VerticalAlignment="Top" Width="100" Foreground="#FFACFAFE" FontSize="14" Checked="Cb_Spline2_Checked" Visibility="Visible"/>
+                <Button x:Name="Btn_CutterFixture2"  Content="{lang:Tr 换刀}" HorizontalAlignment="Center" Height="35" Margin="82,159,82,0" VerticalAlignment="Top" Width="201" Style="{DynamicResource ButtonStyle5}" Foreground="White" Click="Btn_CutterFixture2_Click"/>
+                <Button x:Name="Btn_CutterFixture3" Content="{lang:Tr 刀具设定}" HorizontalAlignment="Center" Height="35" Margin="82,217,82,0" VerticalAlignment="Top" Width="201" Click="Btn_CutterFixture3_Click" Style="{DynamicResource ButtonStyle6}" Foreground="White" />
+                <Button x:Name="Btn_CutterFixture4" Content="{lang:Tr 主轴转速设定}" HorizontalAlignment="Center" Height="35" Margin="82,273,82,0" VerticalAlignment="Top" Width="201" Style="{DynamicResource ButtonStyle7}" Foreground="White"  Click="Btn_CutterFixture4_Click"/>
+                <Button x:Name="Btn_CutterFixture5" Content="{lang:Tr '治具设定(Ctrl+c)'}" HorizontalAlignment="Center" Height="35" Margin="0,296,0,0" VerticalAlignment="Top" Width="201" Style="{DynamicResource ButtonStyle7}" Foreground="White" Visibility="Hidden" />
+                <Grid Height="31.071" Margin="0,1.929,0,0" VerticalAlignment="Top" Background="#4C206ED4">
+                    <Button x:Name="Btn_Close" Content="" VerticalAlignment="Top" Height="17" HorizontalAlignment="Right" Width="17" FontSize="16" Foreground="Red" Click="Button_Click" Style="{DynamicResource ButtonStyle1}" Margin="0,5.499,8.782,0"/>
+                    <RadioButton x:Name="Rb_1Mill" Content="{lang:Tr 铣刀}" HorizontalAlignment="Left" Height="16"  Margin="84,5,0,0" VerticalAlignment="Top" Width="80" GroupName="Plat"  Foreground="White"  Checked="Rb_1Mill_Checked" Unchecked="Rb_1Mill_Unchecked"/>
+                    <RadioButton x:Name="Rb_2Saw" Content="{lang:Tr 锯片}" HorizontalAlignment="Left" Height="16" Margin="212,5,0,0" VerticalAlignment="Top" Width="80"  GroupName="Plat"  Foreground="White" Checked="Rb_2Saw_Checked" Unchecked="Rb_2Saw_Unchecked"/>
+                </Grid>
+                <Button x:Name="Btn_CutterFixture1" Content="{lang:Tr 主轴筒夹1}" HorizontalAlignment="Center" Height="35" Margin="82,102,82,0" Style="{DynamicResource ButtonStyle3}" VerticalAlignment="Top" Width="201" Click="Btn_CutterFixture1_Click"/>
+                <Button x:Name="Btn_CutterFixture6" Content="{lang:Tr 锯片转速设定}" HorizontalAlignment="Center" Height="35" Margin="82,333,82,0" VerticalAlignment="Top" Width="201" Style="{DynamicResource ButtonStyle7}" Foreground="White"  Click="Btn_CutterFixture6_Click"/>
+
+                <!--<TextBlock HorizontalAlignment="Left" Height="20" Margin="61,351,0,0" TextWrapping="Wrap" Text="{DynamicResource Monitor_IO}" VerticalAlignment="Top" Width="75" Foreground="White" RenderTransformOrigin="-1.943,1.8"/>
+                <TextBox x:Name="Tb_testIO"  HorizontalAlignment="Left" Height="25" Margin="143,350,0,0" TextWrapping="Wrap" Text="87" VerticalAlignment="Top" Width="70"  Grid.Column="1" />
+                <TextBox x:Name="Tb_testTime" HorizontalAlignment="Left" Height="25" Margin="241,350,0,0" TextWrapping="Wrap" Text="5000" VerticalAlignment="Top" Width="70"/>
+                <TextBlock HorizontalAlignment="Left" FontSize="15" Foreground="White" Height="20" Margin="316,350,0,0" TextWrapping="Wrap" Text="ms" VerticalAlignment="Top" Width="37"  RenderTransformOrigin="-1.943,1.8"/>
+                <TextBlock x:Name="Tb_testCount" HorizontalAlignment="Left" FontSize="15" Foreground="White" Height="20" Margin="61,380,0,0" TextWrapping="Wrap" Text="{DynamicResource IO_Changes_Count}" VerticalAlignment="Top" Width="250"  RenderTransformOrigin="-1.943,1.8"/>-->
+                <!--<Button x:Name="Btn_test3" Content="{DynamicResource Start_Monitoring}"  Height="38" HorizontalAlignment="Left" Margin="10,415,0,0" VerticalAlignment="Top" Width="70" FontSize="15" Click="Btn_test1_Click"/>
+                <Button x:Name="Btn_test4" Content="{DynamicResource End_Monitoring}"  Height="38"  HorizontalAlignment="Left" Margin="85,415,0,0" VerticalAlignment="Top" Width="72" FontSize="15" Click="Btn_test2_Click"/>
+                <Button x:Name="Btn_test4_Copy" Content="清空计数"  Height="38"  HorizontalAlignment="Left" Margin="165,415,0,0" VerticalAlignment="Top" Width="72" FontSize="15" Click="Btn_test3_Click"/>-->
+
+
+            </Grid>
+        </Border>
+        <Popup x:Name="SpindlePopup">
+            <Grid x:Name="SpindlePopupGrid" Background="#FF043779" Height="161" Width="365">
+                <TextBlock HorizontalAlignment="Left" Height="27" Foreground="White" Margin="10,33,0,0" TextWrapping="Wrap" Text="{lang:Tr 运行转速：}" VerticalAlignment="Top" Width="84" FontSize="12"/>
+                <TextBox x:Name="Tb_SpindleSpeed"  HorizontalAlignment="Left" Height="27"  Margin="100,30 ,0,0" TextWrapping="Wrap" Text="37000" VerticalAlignment="Top" Width="60" FontSize="16" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_SpindleSpeed_TextChanged"/>
+                <Button x:Name="Btn_SpindleSet" Content="{lang:Tr 设置转速}"  Foreground="White"  HorizontalAlignment="Left" Height="35" Margin="181,25,0,0" Style="{DynamicResource ButtonStyle7}" VerticalAlignment="Top" Width="73" RenderTransformOrigin="0.802,0.49" Click="Btn_SpindleSet_Click" />
+                <CheckBox x:Name="Cb_SpindleRun" Content="{lang:Tr 主轴运转}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="259,30,-21,0"  Foreground="White" Checked="Cb_SpindleRun_Checked"  Unchecked="Cb_SpindleRun_Unchecked" Height="27" Width="127"/>
+                <TextBlock HorizontalAlignment="Left" Height="27" Foreground="White" Margin="10,93,0,0" TextWrapping="Wrap" Text="{lang:Tr 当前转速：}" VerticalAlignment="Top" Width="84" FontSize="12"/>
+                <TextBox x:Name="Tb_CurrentSpeed" HorizontalAlignment="Left" Height="27"  Margin="100,90 ,0,0" TextWrapping="Wrap" Text="0" VerticalAlignment="Top" Width="60" FontSize="16"/>
+                <Button x:Name="Btn_SpindleGet" Content="{lang:Tr 获取转速}"   Foreground="White"  HorizontalAlignment="Left" Height="35" Margin="181,85,0,0" Style="{DynamicResource ButtonStyle7}" VerticalAlignment="Top" Width="73" RenderTransformOrigin="0.802,0.49"  Click="Btn_SpindleGet_Click"/>
+
+            </Grid>
+        </Popup>
+        <Popup x:Name="SawPopup">
+            <Grid x:Name="SawPopupGrid" Background="#FF043779" Height="161" Width="365">
+                <TextBlock HorizontalAlignment="Left" Height="27" Foreground="White" Margin="14,33,0,0" TextWrapping="Wrap"  Text="{lang:Tr 运行速度：}"   VerticalAlignment="Top" Width="70" FontSize="14"/>
+                <TextBox x:Name="Tb_SawSpeed"  HorizontalAlignment="Left" Height="27"  Margin="94,30,0,0" TextWrapping="Wrap" Text="37000" VerticalAlignment="Top" Width="87" FontSize="16" PreviewTextInput="Tb_PreviewTextInput1" TextChanged="Tb_SawSpeed_TextChanged"/>
+                <Button x:Name="Btn_SawSet" Content="{lang:Tr 设置转速}"  Foreground="White"  HorizontalAlignment="Left" Height="35" Margin="186,25,0,0" Style="{DynamicResource ButtonStyle7}" VerticalAlignment="Top" Width="73" RenderTransformOrigin="0.802,0.49" Click="Btn_SawSet_Click" />
+                <CheckBox x:Name="Cb_SawRun" Content="{lang:Tr 主轴运转}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="264,35,-20,0"  Foreground="White" Checked="Cb_SawRun_Checked"  Unchecked="Cb_SawRun_Unchecked" Height="22" Width="121"/>
+                <TextBlock HorizontalAlignment="Left" Height="27" Foreground="White" Margin="16,93,0,0" TextWrapping="Wrap" Text="{lang:Tr '当前转速:'}" VerticalAlignment="Top" Width="70" FontSize="14"/>
+                <TextBox x:Name="Tb_SawCurrentSpeed" HorizontalAlignment="Left" Height="27"  Margin="94,90,0,0" TextWrapping="Wrap" Text="0" VerticalAlignment="Top" Width="85" FontSize="16"/>
+                <Button x:Name="Btn_SawGet" Content="{lang:Tr 获取转速}"   Foreground="White"  HorizontalAlignment="Left" Height="35" Margin="186,85,0,0" Style="{DynamicResource ButtonStyle7}" VerticalAlignment="Top" Width="73" RenderTransformOrigin="0.802,0.49"  Click="Btn_SawGet_Click"/>
+
+                <!--<Button x:Name="Btn_test5" Content="开始测试"  Height="38" Margin="240,85,0,0" VerticalAlignment="Top" Width="85" FontSize="15" Click="Btn_test5_Click"/>-->
+
+            </Grid>
+        </Popup>
+        <Popup x:Name="ToolChangePopup">
+            <Grid x:Name="ToolChangePopupGrid" Background="#FFFFFE00" Height="180" Width="600">
+                <Image HorizontalAlignment="Left" Height="175" Margin="21.963,2.36,0,0" VerticalAlignment="Top" Width="145" Source="/ZMQX;component/Image/换刀提示.png"/>
+                <TextBlock x:Name="lb_CutterTitle" HorizontalAlignment="Left" Height="27.45" Margin="267.451,39.216,0,0" TextWrapping="Wrap" Text="{lang:Tr 更换铣刀？}" VerticalAlignment="Top" Width="123.137" FontSize="18"/>
+                <TextBlock x:Name="Tb_CutterDiameter" HorizontalAlignment="Left" Height="27.45" Margin="267.451,71.36,0,0" TextWrapping="Wrap" Text="{lang:Tr 铣刀直径}" VerticalAlignment="Top" Width="165.49" FontSize="18"/>
+                <Button x:Name="Btn_ToolChangeOk" Content="{lang:Tr 确定}" HorizontalAlignment="Left" Height="31.372" Margin="256.471,124.706,0,0" VerticalAlignment="Top" Width="79.215" FontSize="16" Click="Btn_ToolChangeOk_Click"/>
+                <Button x:Name="Btn_ToolChangeCancel" Content="{lang:Tr 取消}" HorizontalAlignment="Left" Height="31.372" Margin="353.726,124.706,0,0" VerticalAlignment="Top" Width="79.215" FontSize="16" Click="Btn_ToolChangeCancel_Click"/>
+            </Grid>
+        </Popup>
+        <Popup x:Name="ToolChangeCheckPopup">
+            <Grid x:Name="ToolChangeCheckPopupGrid" Background="#FFFFFE00" Height="180" Width="600">
+                <Image HorizontalAlignment="Left" Height="175" Margin="21.963,2.36,0,0" VerticalAlignment="Top" Width="145" Source="/ZMQX;component/Image/换刀提示.png"/>
+                <TextBlock HorizontalAlignment="Left" Height="27.45" Margin="184.347,48.624,0,0" TextWrapping="Wrap" Text="{lang:Tr 更换铣刀后，按下『确定』钮结束！}" VerticalAlignment="Top" Width="389.019" FontSize="18"/>
+                <Button x:Name="Btn_ToolChangeCheckOk" Content="{lang:Tr 确定}" HorizontalAlignment="Left" Height="31.372" Margin="223.543,124.706,0,0" VerticalAlignment="Top" Width="79.215" FontSize="16" Click="Btn_ToolChangeCheckOk_Click"/>
+                <Button x:Name="Btn_MainShaftColletChuck" Content="{lang:Tr 主轴筒夹1}" HorizontalAlignment="Left" Height="31.372" Margin="322.942,124.706,0,0" Style="{DynamicResource ButtonStyle8}" VerticalAlignment="Top" Width="107.451" Click="Btn_MainShaftColletChuck_Click"/>
+            </Grid>
+        </Popup>
+    </Grid>
+
+</Page>

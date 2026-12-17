@@ -1,0 +1,43 @@
+﻿<UserControl x:Class="ZMSYSTEM.Control.MVPQRCode"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ZMSYSTEM.Control"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:enumSpace1="clr-namespace:Seprays.Apparatus.Enum;assembly=Seprays.Apparatus"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="450" Background="White">
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="PolarityEnum" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="enumSpace1:PolarityType" />
+            </ObjectDataProvider.MethodParameters>
+
+        </ObjectDataProvider>
+    </UserControl.Resources>
+    <Grid >
+        
+        <Border BorderBrush="LightGray" BorderThickness="1">
+            <Grid Margin="0,10,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="0.5*"/>
+                    <RowDefinition Height="0.5*"/>
+                    <RowDefinition Height="0.5*"/>
+                    <RowDefinition Height="1.5*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Grid.Row="2" Text="极性" FontSize="15" Margin="15,10,5,6" HorizontalAlignment="Right" ></TextBlock>
+                <ComboBox x:Name="Cb_Polarity" Grid.Column="1" Grid.Row="2" Margin="5,10,0,6" ItemsSource="{Binding Source={StaticResource PolarityEnum}}"  DataContextChanged="Cb_Polarity_DataContextChanged" ></ComboBox>
+                <TextBlock Grid.Column="0" Grid.Row="0" Text="二维码最大宽度" FontSize="15" Margin="5,10,5,6"  HorizontalAlignment="Right" ></TextBlock>
+                <TextBlock Grid.Column="0" Grid.Row="1" Text="最大解码数量" FontSize="15" Margin="5,12,5,6"  HorizontalAlignment="Right" ></TextBlock>
+                <TextBox x:Name="Tb_DecodeNum" Grid.Column="1" Grid.Row="1" Text="1" FontSize="16" Margin="5,10,0,6" TextChanged="Tb_DecodeNum_TextChanged"></TextBox>
+                <TextBox x:Name="Tb_CodeMaxWidth" Grid.Column="1" Grid.Row="0" Text="700" FontSize="16" Margin="5,10,0,6" TextChanged="Tb_CodeMaxWidth_TextChanged"></TextBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

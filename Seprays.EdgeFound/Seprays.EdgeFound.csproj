@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{D5ABFACE-E39D-4358-8DEC-853C5337014F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Seprays.EdgeFound</RootNamespace>
+    <AssemblyName>Seprays.EdgeFound</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>
+    </DocumentationFile>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="halcondotnet">
+      <HintPath>..\lib\halcondotnet.dll</HintPath>
+    </Reference>
+    <Reference Include="SmartWindow">
+      <HintPath>..\lib\SmartWindow.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CaliperParameters.cs" />
+    <Compile Include="CloneObject.cs" />
+    <Compile Include="disp_message.cs" />
+    <Compile Include="DPL\DistancePointLineTool.cs" />
+    <Compile Include="DPL\DPL_Frm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DPL\DPL_Frm.Designer.cs">
+      <DependentUpon>DPL_Frm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DPL\EdgeSearchForOffset.cs" />
+    <Compile Include="DPL\EdgeSearchPar.cs" />
+    <Compile Include="DPL\EdgeSearchProcess.cs" />
+    <Compile Include="DPL\FitLine.cs" />
+    <Compile Include="EdgeFoundLang.cs" />
+    <Compile Include="EdgeLineFit.cs" />
+    <Compile Include="EdgeRoiSetting.cs" />
+    <Compile Include="FitLineTool.cs" />
+    <Compile Include="gen_arrow_contour_xld.cs" />
+    <Compile Include="Language.cs" />
+    <Compile Include="WinFormsLocalizer.cs" />
+    <Compile Include="Resources\Resource.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\ResourceEn.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ResourceEn.resx</DependentUpon>
+    </Compile>
+    <Compile Include="SFE\IntersectionLinesTool.cs" />
+    <Compile Include="lineLenEx.cs" />
+    <Compile Include="SFE\PositionOnBoard.cs" />
+    <Compile Include="SFE\PositionOnBoardProcess.cs" />
+    <Compile Include="SFE\PositionOnBoardPar.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="pts_to_best_line.cs" />
+    <Compile Include="rake.cs" />
+    <Compile Include="SFE\SFE_Frm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SFE\SFE_Frm.Designer.cs">
+      <DependentUpon>SFE_Frm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="show_message.cs" />
+    <Compile Include="spoke.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="DPL\DPL_Frm.resx">
+      <DependentUpon>DPL_Frm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Resource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ResourceEn.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ResourceEn.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SFE\SFE_Frm.resx">
+      <DependentUpon>SFE_Frm.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\线段.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\圆弧.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Rectange1.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

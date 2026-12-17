@@ -1,0 +1,17 @@
+﻿<Window x:Class="ZMSYSTEM.UI.MessageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ZMSYSTEM.UI"
+        mc:Ignorable="d"
+        Title="MessageWindow" Height="200" Width="300" WindowStyle="None" ResizeMode="NoResize" Background="#FFB9CB03" Topmost="True"
+        xmlns:lang="clr-namespace:ZMSYSTEM.Localization">
+    <Grid>
+        <TextBlock x:Name="lblMsg" Margin="69,60,49,56" TextWrapping="Wrap" Text="{lang:Tr 请确认是否修改相机焦距}" FontSize="16"/>
+        <Button x:Name="Btn_Ok" Content="{lang:Tr 确定}" HorizontalAlignment="Left" Height="28" Margin="89,162,0,0" VerticalAlignment="Top" Width="47" Click="Btn_Ok_Click"/>
+        <Button x:Name="Btn_Cancel" Content="{lang:Tr 取消}" HorizontalAlignment="Left" Height="28" Margin="167,162,0,0" VerticalAlignment="Top" Width="47" Click="Btn_Cancel_Click"/>
+        <TextBlock x:Name="lblTitle" HorizontalAlignment="Left" Height="18" Margin="10,5,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="113"/>
+
+    </Grid>
+</Window>

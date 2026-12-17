@@ -1,0 +1,288 @@
+<Page x:Class="ZMSYSTEM.UI.Pages.LaserWorkHeightSetPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:lang="clr-namespace:ZMSYSTEM.Localization"
+      mc:Ignorable="d"
+      d:DesignHeight="360" d:DesignWidth="500"
+      Background="#FF043779"
+      Title="LaserWorkHeightSetPage"
+      Loaded="Page_Loaded"
+      Unloaded="Page_Unloaded">
+    <Page.Resources>
+        <Style x:Key="LaserBtnStyle" TargetType="Button">
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Foreground" Value="#FF4AB144"/>
+            <Setter Property="BorderBrush" Value="#FF28C8EA"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF033E6A" Offset="0"/>
+                        <GradientStop Color="#FF0E5073" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Border"
+                                CornerRadius="2"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}">
+                            <ContentPresenter x:Name="contentPresenter"
+                                              Margin="4,1"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Border" Property="Background" Value="#FF1A2A42"/>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#FF556677"/>
+                                <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="#FF8899AA"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="#FF045699" Offset="0"/>
+                                            <GradientStop Color="#FF057DBD" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#FF4CE8FF"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ZUpBtnStyle" TargetType="{x:Type Button}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" Background="#FFEEEEEE" BorderThickness="1,1,2,2" BorderBrush="#FF787878">
+                            <Image Source="/ZMQX;component/Image/Z_Up.png" Height="42" Width="46"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" TargetName="border" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ZDownBtnStyle" TargetType="{x:Type Button}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" Background="#FFEEEEEE" BorderThickness="1,1,2,2" BorderBrush="#FF787878">
+                            <Image Source="/ZMQX;component/Image/Z_Down.png" Height="42" Width="46"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" TargetName="border" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#FF062552"/>
+            <Setter Property="BorderBrush" Value="#FF28C8EA"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="24"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Width="500" Height="360">
+        <Border BorderBrush="#FF28C8EA" BorderThickness="1" Background="#FF031B41" Margin="4">
+            <Grid Margin="6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="32"/>
+                </Grid.RowDefinitions>
+
+                <!-- 标题栏 -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{lang:Tr 激光作业高度设定}" Foreground="#FF28C8EA" FontSize="14" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Border Grid.Column="1" BorderBrush="#FF28C8EA" BorderThickness="1" CornerRadius="2" Padding="6,1" Margin="0,2,8,2" Background="#FF062552" VerticalAlignment="Center">
+                        <TextBlock x:Name="Tb_CurrentPlatform" Text="{lang:Tr 左平台}" Foreground="#FFFFE066" FontSize="12" VerticalAlignment="Center"/>
+                    </Border>
+                    <Button x:Name="Btn_Close" Grid.Column="2" Content="X" Width="26" Height="24" Foreground="Red" FontWeight="Bold"
+                            Style="{StaticResource LaserBtnStyle}" Click="Btn_Close_Click"/>
+                </Grid>
+
+                <!-- 1. 测高解析度计算 -->
+                <Border Grid.Row="1" BorderBrush="#FF1B5D8C" BorderThickness="1" CornerRadius="2" Padding="6,4" Margin="0,3,0,2" Background="#FF04214D">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="95"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="52"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.ColumnSpan="6" Text="{lang:Tr 1.测高解析度计算}" Foreground="#FF7EE8FA" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{lang:Tr 解析度：}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                        <TextBox x:Name="Tb_LaserResolution" Grid.Row="1" Grid.Column="1" IsReadOnly="True" Text="0.000000" Style="{StaticResource DarkTextBoxStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="mm/AD" Foreground="#FFB8D4E8" FontSize="11" VerticalAlignment="Center" Margin="3,0,8,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="3" Text="{lang:Tr 稳定(ms)：}" Foreground="White" FontSize="11" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                        <TextBox x:Name="Tb_LaserStabTime" Grid.Row="1" Grid.Column="4" Text="300" Style="{StaticResource DarkTextBoxStyle}" PreviewTextInput="Tb_Integer_PreviewTextInput"/>
+                        <Button x:Name="Btn_CalResolution" Grid.Row="1" Grid.Column="5" Content="{lang:Tr 计算测高解析度}" Height="26" Margin="8,0,0,0"
+                                Style="{StaticResource LaserBtnStyle}" Click="Btn_CalResolution_Click"/>
+                    </Grid>
+                </Border>
+
+                <!-- 2. 当前平台测量高度基准值(激光) -->
+                <Border Grid.Row="2" BorderBrush="#FF1B5D8C" BorderThickness="1" CornerRadius="2" Padding="6,4" Margin="0,2,0,2" Background="#FF04214D">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="72"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="74"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="64"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <DockPanel Grid.Row="0" Grid.ColumnSpan="7" Margin="0,0,0,3">
+                            <TextBlock Text="{lang:Tr '2.当前平台测量高度基准值(激光)'}" Foreground="#FF7EE8FA" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <CheckBox x:Name="Cb_UseCcdOffset" Content="{lang:Tr CCD自动偏移至激光}" Foreground="White" FontSize="11" IsChecked="True"
+                                      HorizontalAlignment="Right" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                        </DockPanel>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{lang:Tr 基准AD：}" Foreground="White" FontSize="11" VerticalAlignment="Center" Margin="0,0,2,0"/>
+                        <TextBox x:Name="Tb_BaseLaserAD" Grid.Row="1" Grid.Column="1" IsReadOnly="True" Text="0" Style="{StaticResource DarkTextBoxStyle}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="{lang:Tr 激光值(mm)：}" Foreground="White" FontSize="11" VerticalAlignment="Center" Margin="6,0,2,0"/>
+                        <TextBox x:Name="Tb_BaseLaserMm" Grid.Row="1" Grid.Column="3" IsReadOnly="True" Text="0.000" Style="{StaticResource DarkTextBoxStyle}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="4" Text="{lang:Tr 测量Z：}" Foreground="White" FontSize="11" VerticalAlignment="Center" Margin="6,0,2,0"/>
+                        <TextBox x:Name="Tb_BaseLaserZ" Grid.Row="1" Grid.Column="5" IsReadOnly="True" Text="0.000" Style="{StaticResource DarkTextBoxStyle}"/>
+
+                        <Button x:Name="Btn_MeasureLaserBase" Grid.Row="2" Grid.ColumnSpan="7" Content="{lang:Tr 测量当前平台激光高度基准值}" Height="26" Margin="0,4,0,0"
+                                Style="{StaticResource LaserBtnStyle}" Click="Btn_MeasureLaserBase_Click"/>
+                    </Grid>
+                </Border>
+
+                <!-- 3. 测量铣刀高度 -->
+                <Border Grid.Row="3" BorderBrush="#FF1B5D8C" BorderThickness="1" CornerRadius="2" Padding="6,4" Margin="0,2,0,2" Background="#FF04214D">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="85"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <DockPanel Grid.Row="0" Grid.ColumnSpan="4" Margin="0,0,0,3">
+                            <TextBlock Text="{lang:Tr 3.测量基准铣刀高度}" Foreground="#FF7EE8FA" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <CheckBox x:Name="Cb_PrincipalAxis" Content="{lang:Tr 主轴运转}" Foreground="White" FontSize="11"
+                                      HorizontalAlignment="Right" VerticalAlignment="Center"
+                                      Checked="Cb_PrincipalAxis_Checked" Unchecked="Cb_PrincipalAxis_Unchecked"/>
+                        </DockPanel>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{lang:Tr 基准铣刀高度：}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                        <TextBox x:Name="Tb_BaseCutterZ" Grid.Row="1" Grid.Column="1" IsReadOnly="True" Text="0.000" Style="{StaticResource DarkTextBoxStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="mm" Foreground="#FFB8D4E8" FontSize="12" VerticalAlignment="Center" Margin="4,0,10,0"/>
+                        <Button x:Name="Btn_PosCheckCutter" Grid.Row="1" Grid.Column="3" Content="{lang:Tr 测量铣刀高度}" Height="26"
+                                Style="{StaticResource LaserBtnStyle}" Click="Btn_PosCheckCutter_Click"/>
+                    </Grid>
+                </Border>
+
+                <!-- 状态日志框 -->
+                <ListBox x:Name="Lb_StatusLog" Grid.Row="4" Margin="0,3,0,3" Background="#FF02112B" Foreground="#FF9CF0FF"
+                         BorderBrush="#FF1B5D8C" FontSize="11" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+
+                <!-- 底部操作栏 -->
+                <Grid Grid.Row="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="115"/>
+                        <ColumnDefinition Width="85"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="Tb_ReadyStatus" Grid.Column="0" Text="{lang:Tr 请先将平台移入工作位进行标定}" Foreground="#FFFFD166" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Button x:Name="Btn_SaveReturn" Grid.Column="1" Content="{lang:Tr 保存并返回}" Height="28" Margin="6,0,0,0"
+                            Style="{StaticResource LaserBtnStyle}" Click="Btn_SaveReturn_Click"/>
+                    <Button x:Name="Btn_Cancel" Grid.Column="2" Content="{lang:Tr 放弃}" Height="28" Margin="6,0,0,0" Foreground="#FFFF6B6B"
+                            Style="{StaticResource LaserBtnStyle}" Click="Btn_Close_Click"/>
+                </Grid>
+
+                <!-- Z轴微调弹窗（复用作业高度界面测量铣刀高度流程） -->
+                <Popup x:Name="PosCheckPopup" Placement="Right" HorizontalOffset="5" StaysOpen="True">
+                    <Grid x:Name="PosCheckPopupGrid" Background="#FF1C3A6E" Height="225" Width="165">
+                        <Border BorderBrush="#FF28C8EA" BorderThickness="1"/>
+                        <TextBlock HorizontalAlignment="Left" Height="18" Margin="38,4,0,0" Text="(0.01-10.00)" VerticalAlignment="Top" Width="82" Foreground="#FFF0FB06" FontSize="11"/>
+                        <TextBlock HorizontalAlignment="Left" Height="18" Margin="6,26,0,0" Text="{lang:Tr 间距}" VerticalAlignment="Top" Width="32" Foreground="#FFF0FB06" FontSize="11"/>
+                        <ComboBox x:Name="Cb_Step_PosCheck" HorizontalAlignment="Left" Height="22" Margin="40,24,0,0" VerticalAlignment="Top" Width="76" IsEditable="True" SelectedIndex="0">
+                            <ComboBoxItem Content="0.01"/>
+                            <ComboBoxItem Content="0.02"/>
+                            <ComboBoxItem Content="0.05"/>
+                            <ComboBoxItem Content="0.1"/>
+                            <ComboBoxItem Content="0.2"/>
+                            <ComboBoxItem Content="0.5"/>
+                            <ComboBoxItem Content="1"/>
+                            <ComboBoxItem Content="2"/>
+                            <ComboBoxItem Content="5"/>
+                            <ComboBoxItem Content="10"/>
+                            <ComboBoxItem Content="20"/>
+                            <ComboBoxItem Content="50"/>
+                            <ComboBoxItem Content="100"/>
+                            <ComboBoxItem Content="200"/>
+                        </ComboBox>
+                        <Button x:Name="Btn_PosCheckPopupClose" Content="X" VerticalAlignment="Top" Height="28" HorizontalAlignment="Right" Width="28" FontSize="14" Foreground="Red"
+                                Click="Btn_PosCheckPopupClose_Click" Margin="0,2,2,0"/>
+                        <Button x:Name="Bt_ZUp_PosCheck" Height="46" Margin="56,56,0,0" Style="{StaticResource ZUpBtnStyle}" VerticalAlignment="Top" HorizontalAlignment="Left" Width="52"
+                                PreviewMouseDown="Bt_ZUp_PosCheck_PreviewMouseDown" PreviewMouseUp="Bt_ZUp_PosCheck_PreviewMouseUp"/>
+                        <Button x:Name="Bt_ZDown_PosCheck" Height="46" Margin="56,112,0,0" Style="{StaticResource ZDownBtnStyle}" VerticalAlignment="Top" HorizontalAlignment="Left" Width="52"
+                                PreviewMouseDown="Bt_ZDown_PosCheck_PreviewMouseDown" PreviewMouseUp="Bt_ZDown_PosCheck_PreviewMouseUp"/>
+                        <Button x:Name="Btn_CutterHeightSet" Content="{lang:Tr 确认铣刀高度}" HorizontalAlignment="Center" Height="36" Margin="0,174,0,0" VerticalAlignment="Top" Width="125"
+                                Style="{StaticResource LaserBtnStyle}" Click="Btn_CutterHeightSet_Click"/>
+                    </Grid>
+                </Popup>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
