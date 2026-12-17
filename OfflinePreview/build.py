@@ -20,7 +20,7 @@ for src in sorted(f for d in ('UI','Control','tmp') for f in (root/d).rglob('*.x
     for k in list(view.attrib):
         if E.QName(k).localname not in ('Name','FontSize','Background','BorderBrush','BorderThickness','FontFamily','UseLayoutRounding','Ignorable'):
             del view.attrib[k]
-    if src.stem not in ('ProgramPage','MainWindow','ParameterWindow','MobileCarrierWindow','ZM340Window','ScanWindow','WaitingBox'):
+    if src.stem not in ('ProgramPage','MainWindow','MobileCarrierWindow','ZM340Window','ScanWindow','WaitingBox'):
         old=E.parse(str(src)).getroot()
         for dim in ('Width','Height'):
             size=old.get(dim,old.get('{http://schemas.microsoft.com/expression/blend/2008}Design'+dim,''))

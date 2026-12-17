@@ -5729,6 +5729,12 @@ namespace ZMSYSTEM.UI
         #endregion
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            var wa = SystemParameters.WorkArea;
+            if (Width > wa.Width - 16) Width = Math.Max(800, wa.Width - 16);
+            if (Height > wa.Height - 16) Height = Math.Max(560, wa.Height - 16);
+            Left = wa.Left + (wa.Width - Width) / 2;
+            Top = wa.Top + (wa.Height - Height) / 2;
+
             _isLoadingLanguage = true;
             try
             {
