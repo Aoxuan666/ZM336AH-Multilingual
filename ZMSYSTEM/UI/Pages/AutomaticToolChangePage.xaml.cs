@@ -16,6 +16,7 @@ using System.Windows.Input;
 using Seprays.Model;
 using Seprays.Core.Control;
 using Seprays.Core.Tools;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM.UI.Pages
 {
@@ -482,11 +483,11 @@ namespace ZMSYSTEM.UI.Pages
                     try
                     {
                         Common.Common.SaveSystemData();
-                        System.Windows.MessageBox.Show(Lang.T("保存成功！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存成功！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                     }
                     catch
                     {
-                        System.Windows.MessageBox.Show(Lang.T("保存失败！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存失败！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                     }
                 }
                 else
@@ -794,7 +795,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 10:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第一刀槽坐标资料吗？\r\n请确认是否位于第一刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第一刀槽坐标资料吗？\r\n请确认是否位于第一刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -814,7 +815,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 11:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第二刀槽坐标资料吗？\r\n请确认是否位于第二刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第二刀槽坐标资料吗？\r\n请确认是否位于第二刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -834,7 +835,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 12:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第三刀槽坐标资料吗？\r\n请确认是否位于第三刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第三刀槽坐标资料吗？\r\n请确认是否位于第三刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -854,7 +855,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 13:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第四刀槽坐标资料吗？\r\n请确认是否位于第四刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第四刀槽坐标资料吗？\r\n请确认是否位于第四刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -874,7 +875,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 14:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第五刀槽坐标资料吗？\r\n请确认是否位于第五刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第五刀槽坐标资料吗？\r\n请确认是否位于第五刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -894,7 +895,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 15:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第六刀槽坐标资料吗？\r\n请确认是否位于第六刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第六刀槽坐标资料吗？\r\n请确认是否位于第六刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -1091,7 +1092,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 10:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第一刀槽坐标资料吗？\r\n请确认是否位于第一刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第一刀槽坐标资料吗？\r\n请确认是否位于第一刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -1154,7 +1155,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 11:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第二刀槽坐标资料吗？\r\n请确认是否位于第二刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第二刀槽坐标资料吗？\r\n请确认是否位于第二刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -1215,7 +1216,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 12:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第三刀槽坐标资料吗？\r\n请确认是否位于第三刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第三刀槽坐标资料吗？\r\n请确认是否位于第三刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -1276,7 +1277,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 13:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第四刀槽坐标资料吗？\r\n请确认是否位于第四刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第四刀槽坐标资料吗？\r\n请确认是否位于第四刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -1337,7 +1338,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 14:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第五刀槽坐标资料吗？\r\n请确认是否位于第五刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第五刀槽坐标资料吗？\r\n请确认是否位于第五刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -1399,7 +1400,7 @@ namespace ZMSYSTEM.UI.Pages
                     case 15:
                         try
                         {
-                            if (System.Windows.MessageBox.Show(Lang.T("确定要设置第六刀槽坐标资料吗？\r\n请确认是否位于第六刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
+                            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("确定要设置第六刀槽坐标资料吗？\r\n请确认是否位于第六刀槽位置！"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.No)
                             {
                                 return;
                             }
@@ -1517,7 +1518,7 @@ namespace ZMSYSTEM.UI.Pages
             {
                 global.logger.Info(Lang.T("UserSetSave左台版保存失败") + ex);
             }
-            System.Windows.MessageBox.Show(Lang.T("保存成功！ 提示"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存成功！ 提示"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
 
             Seprays.Core.Control.MessageWindow.ShowDialog(Lang.T("台板及切割轴即将回待机位，请注意!"), MessageButton.Yes, MessageLevel.Error);
 
@@ -1549,7 +1550,7 @@ namespace ZMSYSTEM.UI.Pages
                 if (global.systemParameter.BaseCutterPos[CutterIndex].X == 0 &&
                     global.systemParameter.BaseCutterPos[CutterIndex].Y == 0)
                 {
-                    System.Windows.MessageBox.Show(Lang.T("请先设定靶标位置\r\n靶标位置未确定！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("请先设定靶标位置\r\n靶标位置未确定！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                     return;
                 }
                 bool runstate = false;
@@ -1583,7 +1584,7 @@ namespace ZMSYSTEM.UI.Pages
                             }
                             else
                             {
-                                System.Windows.MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                 return;
                             }
                         }

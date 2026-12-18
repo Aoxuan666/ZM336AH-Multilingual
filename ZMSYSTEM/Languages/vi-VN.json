@@ -3,7 +3,7 @@
     "code": "vi-VN",
     "name": "Vietnamese",
     "nativeName": "Tiếng Việt",
-    "version": "3.2.1.5",
+    "version": "3.2.1.6",
     "fontFamily": "Segoe UI",
     "fontScale": 0.92,
     "aliases": [
@@ -2792,7 +2792,7 @@
     "权限设定存档": "Lưu cài đặt quyền",
     "权限超时": "Hết thời gian quyền",
     "条码": "Mã vạch",
-    "条码:": "-->Mã vạch:",
+    "条码:": "Mã vạch:",
     "条码NG不排出": "Không loại bo NG mã vạch",
     "条码上传路径": "Đường dẫn tải mã vạch",
     "条码不能为空": "Mã vạch không được để trống",
@@ -4180,6 +4180,16 @@
     "马达参数": "Thông số động cơ",
     "高度=": "Chiều cao=",
     "默认速度回零失败 方法:LookForOrigin 异常描述:": "Về gốc tốc độ mặc định thất bại Phương thức: LookForOrigin Mô tả lỗi:",
-    "鼠标双击显示版本日志": "Nhấp đúp chuột để xem nhật ký phiên bản"
+    "鼠标双击显示版本日志": "Nhấp đúp chuột để xem nhật ký phiên bản",
+    "重试": "Thử lại",
+    "中止": "Hủy bỏ",
+    "忽略": "Bỏ qua",
+    "MessageBox|确定": "OK",
+    "MessageBox|取消": "Hủy",
+    "MessageBox|是": "Có",
+    "MessageBox|否": "Không",
+    "MessageBox|重试": "Thử lại",
+    "MessageBox|中止": "Hủy bỏ",
+    "MessageBox|忽略": "Bỏ qua"
   }
 }

@@ -278,6 +278,7 @@
     <Compile Include="Language\OperateIniFile.cs" />
     <Compile Include="Localization\AdaptiveUiManager.cs" />
     <Compile Include="Localization\Loc.cs" />
+    <Compile Include="Localization\LocalizedMessageBox.cs" />
     <Compile Include="Localization\LocProxy.cs" />
     <Compile Include="Localization\TrExtension.cs" />
     <Compile Include="Localization\TrBindExtension.cs" />
@@ -430,44 +431,83 @@
       <DependentUpon>ZM340Window.xaml</DependentUpon>
     </Compile>
     <Content Include="Languages\en-US.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\vi-VN.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\ru-RU.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\hi-IN.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\th-TH.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\pl-PL.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\ko-KR.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\es-ES.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\fr-FR.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\de-DE.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\pt-BR.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\ja-JP.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Languages\ar-SA.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="Languages\en-US.json">
+      <LogicalName>ZMSYSTEM.Languages.en-US.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\vi-VN.json">
+      <LogicalName>ZMSYSTEM.Languages.vi-VN.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\ru-RU.json">
+      <LogicalName>ZMSYSTEM.Languages.ru-RU.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\hi-IN.json">
+      <LogicalName>ZMSYSTEM.Languages.hi-IN.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\th-TH.json">
+      <LogicalName>ZMSYSTEM.Languages.th-TH.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\pl-PL.json">
+      <LogicalName>ZMSYSTEM.Languages.pl-PL.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\ko-KR.json">
+      <LogicalName>ZMSYSTEM.Languages.ko-KR.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\es-ES.json">
+      <LogicalName>ZMSYSTEM.Languages.es-ES.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\fr-FR.json">
+      <LogicalName>ZMSYSTEM.Languages.fr-FR.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\de-DE.json">
+      <LogicalName>ZMSYSTEM.Languages.de-DE.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\pt-BR.json">
+      <LogicalName>ZMSYSTEM.Languages.pt-BR.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\ja-JP.json">
+      <LogicalName>ZMSYSTEM.Languages.ja-JP.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Languages\ar-SA.json">
+      <LogicalName>ZMSYSTEM.Languages.ar-SA.json</LogicalName>
+    </EmbeddedResource>
     <Content Include="Config\Version_Log%28en%29.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

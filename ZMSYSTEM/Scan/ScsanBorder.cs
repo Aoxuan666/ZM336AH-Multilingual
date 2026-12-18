@@ -847,7 +847,7 @@ namespace ZMSYSTEM.Scan
                         code = Lang.T("当前扫描点无二维码数据");
                     }
                     //barcode = code;
-                    System.Windows.MessageBox.Show(Lang.T("二维码解析结果：") + code);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("二维码解析结果：") + code);
                 }
                 else
                 {

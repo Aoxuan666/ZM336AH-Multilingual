@@ -15,6 +15,7 @@ using System.Windows.Markup;
 using ZMSYSTEM.Language;
 using ZMSYSTEM.UI;
 //using Seprays.Store;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM
 {
@@ -97,7 +98,8 @@ namespace ZMSYSTEM
             }
 
             string languagesDir = Path.Combine(baseDir, "Languages");
-            Lang.Initialize(languagesDir, currentLanguage);
+            Lang.Initialize(languagesDir, currentLanguage, typeof(App).Assembly);
+            NativeDialogLocalizer.InstallOnCurrentThread();
             ZMSYSTEM.Localization.AdaptiveUiManager.Initialize();
             global.IndexLanguage = Lang.IsDefaultChinese ? 0 : 1;
             Lang.LanguageChanged += _ =>

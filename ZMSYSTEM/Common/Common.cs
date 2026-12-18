@@ -38,6 +38,7 @@ using WpfPixelFormat = System.Windows.Media.PixelFormat;      // struct：WPF �
 using EdgeAlignInspect;
 using ZMSYSTEM.Control;
 using System.Windows.Input;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM.Common
 {
@@ -1480,7 +1481,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1489,7 +1490,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1501,7 +1502,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1510,7 +1511,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1523,7 +1524,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1532,7 +1533,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1544,7 +1545,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1560,7 +1561,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1579,7 +1580,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1615,7 +1616,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1624,7 +1625,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1636,7 +1637,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1645,7 +1646,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1658,7 +1659,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1667,7 +1668,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1679,7 +1680,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1695,7 +1696,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1714,7 +1715,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1757,7 +1758,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1766,7 +1767,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1778,7 +1779,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1787,7 +1788,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1800,7 +1801,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1809,7 +1810,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1821,7 +1822,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1837,7 +1838,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1856,7 +1857,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1892,7 +1893,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1901,7 +1902,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1913,7 +1914,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1922,7 +1923,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1935,7 +1936,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1944,7 +1945,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                         }));
                                         return false;
                                     }
@@ -1956,7 +1957,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1972,7 +1973,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -1991,7 +1992,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据. 或使用鼠标右键\r\n单击下方表格对应的切削记录，选择修改信息"), Lang.T("信息"));
                                     }));
                                     return false;
                                 }
@@ -3989,11 +3990,11 @@ namespace ZMSYSTEM.Common
 
         public static void ShowMessageBox(int err)
         {
-            System.Windows.MessageBox.Show(GetErrDescription(err), Lang.T("错误"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+            ZMSYSTEM.Localization.LocalizedMessageBox.Show(GetErrDescription(err), Lang.T("错误"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
         }
         public static void ShowMessageBox(string msg)
         {
-            System.Windows.MessageBox.Show(msg, Lang.T("错误"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+            ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg, Lang.T("错误"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
         }
 
 
@@ -4125,7 +4126,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4134,7 +4135,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4146,7 +4147,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4155,7 +4156,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4168,7 +4169,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4177,7 +4178,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4189,7 +4190,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                     }));
                                     return false;
                                 }
@@ -4205,7 +4206,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                     }));
                                     return false;
                                 }
@@ -4224,7 +4225,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.leftParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                     }));
                                     return false;
                                 }
@@ -4260,7 +4261,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4269,7 +4270,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4281,7 +4282,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4290,7 +4291,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4303,7 +4304,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4312,7 +4313,7 @@ namespace ZMSYSTEM.Common
                                         Application.Current.Dispatcher.Invoke(new Action(() =>
                                         {
                                             WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                            System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                         }));
                                         return false;
                                     }
@@ -4324,7 +4325,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                     }));
                                     return false;
                                 }
@@ -4340,7 +4341,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                     }));
                                     return false;
                                 }
@@ -4359,7 +4360,7 @@ namespace ZMSYSTEM.Common
                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                     {
                                         WriteMessage(false, ThisFile, "CheckPathDataOnlyPrompt", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"));
-                                        System.Windows.MessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("编号:") + global.rightParameter.dt.Rows[i][0].ToString() + Lang.T("请完善切削笔记录数据"), Lang.T("信息"), System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error, System.Windows.MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                                     }));
                                     return false;
                                 }

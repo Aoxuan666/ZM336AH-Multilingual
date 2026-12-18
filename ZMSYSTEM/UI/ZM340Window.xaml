@@ -2615,12 +2615,12 @@
                                             <TextBox x:Name="tx_GrayImageCount" Grid.Row="1"/>
                                         </Grid >
 
-                                        <Grid Grid.Column="4">
+                                        <Grid Grid.Column="4" Grid.ColumnSpan="2" Margin="0,0,8,0">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="*" />
                                                 <RowDefinition Height="*" />
                                             </Grid.RowDefinitions>
-                                            <Label Content="{lang:Tr 'CCD对位稳定时间(ms)'}" Grid.Column="3" Grid.ColumnSpan="4" />
+                                            <Label Content="{lang:Tr 'CCD对位稳定时间(ms)'}" Padding="2,0" VerticalContentAlignment="Bottom" HorizontalContentAlignment="Left"/>
                                             <TextBox x:Name="CCD_Timer" Grid.Row="1"/>
                                         </Grid >
                                     </Grid>
@@ -2632,22 +2632,22 @@
                                         </Grid.ColumnDefinitions>
                                         <GroupBox  Header="{lang:Tr 测量台板}"  Grid.Column="0" Foreground="Black">
                                             <Grid>
-                                                <StackPanel  Orientation="Horizontal" >
-                                                    <RadioButton Unchecked="Rb_CPK_Left_Unchecked" Checked="Rb_CPK_Left_Checked"  x:Name="rb_CPK_Left" Content="{lang:Tr 左}"  HorizontalAlignment="Center"  VerticalAlignment="Center" IsChecked="True" GroupName="Group1"/>
-                                                </StackPanel>
-                                                <StackPanel  Orientation="Vertical"  VerticalAlignment="Center">
-                                                    <RadioButton x:Name="rb_CPK_Right" Content="{lang:Tr 右}" HorizontalAlignment="Center"  VerticalAlignment="Center" GroupName="Group1"/>
-                                                </StackPanel>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <RadioButton Grid.Column="0" Unchecked="Rb_CPK_Left_Unchecked" Checked="Rb_CPK_Left_Checked"  x:Name="rb_CPK_Left" Content="{lang:Tr 左}" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="True" GroupName="Group1"/>
+                                                <RadioButton Grid.Column="1" x:Name="rb_CPK_Right" Content="{lang:Tr 右}" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group1"/>
                                             </Grid>
                                         </GroupBox>
                                         <GroupBox Header="{lang:Tr 测量方式}" Grid.Column="2" Foreground="Black" >
                                             <Grid>
-                                                <StackPanel  Orientation="Horizontal" >
-                                                    <RadioButton x:Name="rb_CPK" Content="CPK" HorizontalAlignment="Center"  VerticalAlignment="Center" IsChecked="True" GroupName="Group2"/>
-                                                </StackPanel>
-                                                <StackPanel  Orientation="Vertical"  VerticalAlignment="Center">
-                                                    <RadioButton x:Name="rb_CMK" Content="CMK" HorizontalAlignment="Center"  VerticalAlignment="Center" GroupName="Group2"/>
-                                                </StackPanel>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <RadioButton Grid.Column="0" x:Name="rb_CPK" Content="CPK" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="True" GroupName="Group2"/>
+                                                <RadioButton Grid.Column="1" x:Name="rb_CMK" Content="CMK" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group2"/>
                                             </Grid>
                                         </GroupBox>
 
@@ -2659,15 +2659,9 @@
                                             <ColumnDefinition Width="1*"/>
                                         </Grid.ColumnDefinitions>
 
-                                        <StackPanel  Orientation="Horizontal"  Grid.Column="0">
-                                            <RadioButton x:Name="rb_EntryFactory" Content="{lang:Tr 入厂}" HorizontalAlignment="Center"  VerticalAlignment="Center" IsChecked="True" GroupName="Group3"/>
-                                        </StackPanel>
-                                        <StackPanel  Orientation="Horizontal"  Grid.Column="1">
-                                            <RadioButton x:Name="rb_GeneralInvestigation" Content="{lang:Tr 普查}" HorizontalAlignment="Center"  VerticalAlignment="Center"  GroupName="Group3"/>
-                                        </StackPanel>
-                                        <StackPanel  Orientation="Horizontal"  Grid.Column="2">
-                                            <RadioButton x:Name="rb_Maintain" Content="{lang:Tr 维修}" HorizontalAlignment="Center"  VerticalAlignment="Center"  GroupName="Group3"/>
-                                        </StackPanel>
+                                        <RadioButton Grid.Column="0" x:Name="rb_EntryFactory" Content="{lang:Tr 入厂}" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="True" GroupName="Group3"/>
+                                        <RadioButton Grid.Column="1" x:Name="rb_GeneralInvestigation" Content="{lang:Tr 普查}" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group3"/>
+                                        <RadioButton Grid.Column="2" x:Name="rb_Maintain" Content="{lang:Tr 维修}" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group3"/>
 
                                     </Grid>
 

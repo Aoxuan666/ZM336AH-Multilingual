@@ -2861,7 +2861,7 @@
     <s:String x:Key="SPINDLE_SERVICE_START">-->Spindle management service started</s:String>
     <s:String x:Key="RUN1">-->Run:</s:String>
     <s:String x:Key="SINGLE_STEP">Single Step Move</s:String>
-    <s:String x:Key="PROGRAM">-->program:</s:String>
+    <s:String x:Key="PROGRAM">Program</s:String>
     <s:String x:Key="RIGHT_CUTTING_START">-->Right cutting task started</s:String>
     <s:String x:Key="CUTTING_TASK_ABORT">-->Run:-->Cutting task aborted, correct cutting records</s:String>
     <s:String x:Key="BOARD_SEPARATION_START">-->Run:-->Board separation task started</s:String>

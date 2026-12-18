@@ -27,6 +27,7 @@ using ZMSYSTEM.MES;
 using Seprays.Core.Log;
 using EdgeAlignInspect;
 using Seprays.EdgeFound;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM.Services
 {

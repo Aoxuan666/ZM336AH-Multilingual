@@ -46,6 +46,7 @@ using ColorConverter = System.Windows.Media.ColorConverter;
 using Seprays.Apparatus.Model;
 using EdgeAlignInspect;
 using Seprays.MarkVision;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM.UI
 {
@@ -608,7 +609,7 @@ namespace ZMSYSTEM.UI
                     // 关真空
                     err = (int)SystemErr.Err_Palletize_VacuumFeeding_Failed;
                     string msg = Lang.T("保存移栽档案数据异常，请确认！") + Common.Common.GetErrDescription(err);
-                    System.Windows.MessageBox.Show(msg);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                     return;
                 }
                 // 关真空
@@ -626,7 +627,7 @@ namespace ZMSYSTEM.UI
                 if (!ret)
                 {
                     string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(err);
-                    System.Windows.MessageBox.Show(msg);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                     return;
                 }
 
@@ -2976,7 +2977,7 @@ namespace ZMSYSTEM.UI
                 if (CarrVisionCheck.IsSelected)
                 {
                     SaveCarrVisionChkPar();
-                    System.Windows.MessageBox.Show(Lang.T("保存成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
 
                     return;
                 }
@@ -3755,7 +3756,7 @@ namespace ZMSYSTEM.UI
 
                 Common.Common.SaveProductData(true);
 
-                System.Windows.MessageBox.Show(Lang.T("保存成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
 
                 global.systemParameter.PCBWidth = Convert.ToSingle(Tb_PCBWidth.Text);
                 global.systemParameter.OutPCBWidth = Convert.ToSingle(Tb_OutPCBWidth.Text);
@@ -4505,7 +4506,7 @@ namespace ZMSYSTEM.UI
                 }
             }
             catch { }
-            System.Windows.MessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
 
             return;
         ERR:
@@ -4875,7 +4876,7 @@ namespace ZMSYSTEM.UI
 
             }
 
-            System.Windows.MessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
 
             return;
         ERR:
@@ -5130,7 +5131,7 @@ namespace ZMSYSTEM.UI
                 if (!ret)
                 {
                     string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(liftErr);
-                    System.Windows.MessageBox.Show(msg);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                     return false;
                 }
 
@@ -5268,7 +5269,7 @@ namespace ZMSYSTEM.UI
                         if (!ret)
                         {
                             string msg = Lang.T("移载出料气缸下降失败,异常信息：") + Common.Common.GetErrDescription(err);
-                            System.Windows.MessageBox.Show(msg);
+                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                             return;
                         }
                     }
@@ -6233,7 +6234,7 @@ namespace ZMSYSTEM.UI
             if (!ret)
             {
                 string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(err);
-                System.Windows.MessageBox.Show(msg);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                 return;
             }
             Btn_PcbOutDown.Background = new SolidColorBrush(Color.FromRgb(120, 120, 120));
@@ -6251,7 +6252,7 @@ namespace ZMSYSTEM.UI
             float pos = Convert.ToSingle(Tb_Curpos_MZ1.Text);
             if (pos != 0)
             {
-                System.Windows.MessageBox.Show(Lang.T("请先将移载Z轴回零"));
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("请先将移载Z轴回零"));
                 return;
             }
             err = 0;
@@ -6259,7 +6260,7 @@ namespace ZMSYSTEM.UI
             if (!ret)
             {
                 string msg = Lang.T("移载出料气缸下降失败,异常信息：") + Common.Common.GetErrDescription(err);
-                System.Windows.MessageBox.Show(msg);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                 return;
             }
             Btn_PcbOutDown.Background = new SolidColorBrush(Color.FromRgb(255, 255, 120));
@@ -6298,7 +6299,7 @@ namespace ZMSYSTEM.UI
             if (!ret)
             {
                 string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(err);
-                System.Windows.MessageBox.Show(msg);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                 return false;
             }
 
@@ -6523,12 +6524,12 @@ namespace ZMSYSTEM.UI
                     global.systemParameter.PcbClampPos_OY = Convert.ToSingle(Tb_OutPCBWidth.Text) - Convert.ToSingle(Tb_LeanAgainstDst.Text);
                 }
 
-                System.Windows.MessageBox.Show(Lang.T("储存内定值成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK/*, MessageBoxOptions.DefaultDesktopOnly*/);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("储存内定值成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK/*, MessageBoxOptions.DefaultDesktopOnly*/);
             }
             catch (Exception ex)
             {
 
-                System.Windows.MessageBox.Show(Lang.T("储存内定值失败，失败明细：") + ex.Message);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("储存内定值失败，失败明细：") + ex.Message);
             }
             finally
             {
@@ -6547,7 +6548,7 @@ namespace ZMSYSTEM.UI
             if (!ret)
             {
                 string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(err);
-                System.Windows.MessageBox.Show(msg);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                 return;
             }
             ret = global.palletize.SwitchPalletizeIn(true, ref err);
@@ -6798,6 +6799,14 @@ namespace ZMSYSTEM.UI
             }
         }
 
+        private static string LocalizeDefaultCpkText(string saved, string fallback, string defaultZhKey)
+        {
+            string val = string.IsNullOrEmpty(saved) ? fallback : saved;
+            if (string.IsNullOrWhiteSpace(val) || string.Equals(val.Trim(), defaultZhKey, StringComparison.Ordinal))
+                return Lang.T(defaultZhKey);
+            return val;
+        }
+
         private void Rb_CPK_Left_Unchecked(object sender, RoutedEventArgs e)
         {
             try
@@ -6812,9 +6821,7 @@ namespace ZMSYSTEM.UI
                         ? dataViewModel.cpkParam.Precision
                         : global.systemParameter.RPrecision;
 
-                    tx_CompanyName.Text = string.IsNullOrEmpty(global.systemParameter.CompanyName)
-                        ? dataViewModel.cpkParam.CompanyName
-                        : global.systemParameter.CompanyName;
+                    tx_CompanyName.Text = LocalizeDefaultCpkText(global.systemParameter.CompanyName, dataViewModel.cpkParam.CompanyName, "东莞市智茂自动化设备有限公司");
 
                     tx_CpkAssessmentCriteria.Text = string.IsNullOrEmpty(global.systemParameter.RCpkAssessmentCriteria)
                         ? dataViewModel.cpkParam.CpkAssessmentCriteria
@@ -6828,13 +6835,9 @@ namespace ZMSYSTEM.UI
                         ? dataViewModel.cpkParam.CCD_Timer
                         : global.systemParameter.RCCD_Timer;
 
-                    tx_Character.Text = string.IsNullOrEmpty(global.systemParameter.Character)
-                        ? dataViewModel.cpkParam.Character
-                        : global.systemParameter.Character;
+                    tx_Character.Text = LocalizeDefaultCpkText(global.systemParameter.Character, dataViewModel.cpkParam.Character, "对位两点轴间距");
 
-                    tx_IndustryTitle.Text = string.IsNullOrEmpty(global.systemParameter.IndustryTitle)
-                        ? dataViewModel.cpkParam.IndustryTitle
-                        : global.systemParameter.IndustryTitle;
+                    tx_IndustryTitle.Text = LocalizeDefaultCpkText(global.systemParameter.IndustryTitle, dataViewModel.cpkParam.IndustryTitle, "生产部门");
 
                     tx_ApprovingAuthority.Text = string.IsNullOrEmpty(global.systemParameter.ApprovingAuthority)
                         ? dataViewModel.cpkParam.ApprovingAuthority
@@ -6880,9 +6883,7 @@ namespace ZMSYSTEM.UI
                         ? dataViewModel.cpkParam.Precision
                         : global.systemParameter.LPrecision;
 
-                    tx_CompanyName.Text = string.IsNullOrEmpty(global.systemParameter.CompanyName)
-                        ? dataViewModel.cpkParam.CompanyName
-                        : global.systemParameter.CompanyName;
+                    tx_CompanyName.Text = LocalizeDefaultCpkText(global.systemParameter.CompanyName, dataViewModel.cpkParam.CompanyName, "东莞市智茂自动化设备有限公司");
 
                     tx_CpkAssessmentCriteria.Text = string.IsNullOrEmpty(global.systemParameter.LCpkAssessmentCriteria)
                         ? dataViewModel.cpkParam.CpkAssessmentCriteria
@@ -6896,13 +6897,9 @@ namespace ZMSYSTEM.UI
                         ? dataViewModel.cpkParam.CCD_Timer
                         : global.systemParameter.LCCD_Timer;
 
-                    tx_Character.Text = string.IsNullOrEmpty(global.systemParameter.Character)
-                        ? dataViewModel.cpkParam.Character
-                        : global.systemParameter.Character;
+                    tx_Character.Text = LocalizeDefaultCpkText(global.systemParameter.Character, dataViewModel.cpkParam.Character, "对位两点轴间距");
 
-                    tx_IndustryTitle.Text = string.IsNullOrEmpty(global.systemParameter.IndustryTitle)
-                        ? dataViewModel.cpkParam.IndustryTitle
-                        : global.systemParameter.IndustryTitle;
+                    tx_IndustryTitle.Text = LocalizeDefaultCpkText(global.systemParameter.IndustryTitle, dataViewModel.cpkParam.IndustryTitle, "生产部门");
 
                     tx_ApprovingAuthority.Text = string.IsNullOrEmpty(global.systemParameter.ApprovingAuthority)
                         ? dataViewModel.cpkParam.ApprovingAuthority
@@ -9091,7 +9088,7 @@ namespace ZMSYSTEM.UI
                 {
                     CpkFlowData(false);
                 }
-                System.Windows.MessageBox.Show(Lang.T("保存成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
 
             }
             catch (Exception ex) 
@@ -9413,7 +9410,7 @@ namespace ZMSYSTEM.UI
 
             }
 
-            System.Windows.MessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
 
             return;
             ERR:
@@ -9447,7 +9444,7 @@ namespace ZMSYSTEM.UI
 
             }
 
-            System.Windows.MessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
 
             return;
             ERR:
@@ -9625,7 +9622,7 @@ namespace ZMSYSTEM.UI
             }
             else
             {
-                MessageBoxResult result =System.Windows.MessageBox.Show(Lang.T("阵列将清除除第一个基准点数据外的其他位置数据"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+                MessageBoxResult result =ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("阵列将清除除第一个基准点数据外的其他位置数据"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
 
                 if (result == MessageBoxResult.No)
                 {

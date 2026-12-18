@@ -15,6 +15,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using ZMSYSTEM.Common;
 using ZMSYSTEM.Control;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM.UI.Pages
 {

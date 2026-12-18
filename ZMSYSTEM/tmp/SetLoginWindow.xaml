@@ -128,7 +128,7 @@
                             </Style>
                         </DataGrid.RowStyle>
                         <DataGrid.Columns>
-                            <DataGridTemplateColumn Width="58*" IsReadOnly="True">
+                            <DataGridTemplateColumn Width="44" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border BorderBrush="#FFB4B4B4" BorderThickness="1,1,0,0">
@@ -137,11 +137,13 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Binding="{Binding UserName}" Width="100" Foreground="White" FontSize="14" IsReadOnly="True">
+                            <DataGridTextColumn Binding="{Binding UserName}" Width="1.15*" Foreground="White" FontSize="14" IsReadOnly="True">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="{x:Type TextBlock}">
                                         <Setter Property="Background" Value="{x:Null}"/>
-                                        <Setter Property="VerticalAlignment" Value="Center"></Setter>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="Padding" Value="4,0"/>
+                                        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
                                         <Style.Triggers>
                                             <Trigger Property="Text" Value="Completed">
                                                 <Setter Property="Background" Value="GreenYellow"/>
@@ -150,11 +152,13 @@
                                     </Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding RightName}"  Width="100*" Foreground="White" FontSize="14" IsReadOnly="True">
+                            <DataGridTextColumn Binding="{Binding RightName}" Width="1.1*" Foreground="White" FontSize="14" IsReadOnly="True">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="{x:Type TextBlock}">
                                         <Setter Property="Background" Value="{x:Null}"/>
-                                        <Setter Property="VerticalAlignment" Value="Center"></Setter>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="Padding" Value="4,0"/>
+                                        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
                                         <Style.Triggers>
                                             <Trigger Property="Text" Value="Completed">
                                                 <Setter Property="Background" Value="GreenYellow"/>

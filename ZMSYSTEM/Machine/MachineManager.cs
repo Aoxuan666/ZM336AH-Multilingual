@@ -2603,7 +2603,7 @@ namespace ZMSYSTEM.Machine
         {
             return Lang.Error(err);
         }
-        private string GetMaChineStateDescription(int index)
+        public string GetMaChineStateDescription(int index)
         {
             if (Enum.IsDefined(typeof(MachineState), index))
                 return Lang.Enum((MachineState)index);

@@ -3,7 +3,7 @@
     "code": "fr-FR",
     "name": "French",
     "nativeName": "Français",
-    "version": "3.2.1.5",
+    "version": "3.2.1.6",
     "fontFamily": "Segoe UI",
     "fontScale": 0.9,
     "aliases": [
@@ -4178,6 +4178,16 @@
     "马达参数": "Paramètres moteur",
     "高度=": "Hauteur=",
     "默认速度回零失败 方法:LookForOrigin 异常描述:": "Échec Origine vitesse par défaut Méthode : LookForOrigin Détails :",
-    "鼠标双击显示版本日志": "Double-clic pour journal versions"
+    "鼠标双击显示版本日志": "Double-clic pour journal versions",
+    "重试": "Réessayer",
+    "中止": "Abandonner",
+    "忽略": "Ignorer",
+    "MessageBox|确定": "OK",
+    "MessageBox|取消": "Annuler",
+    "MessageBox|是": "Oui",
+    "MessageBox|否": "Non",
+    "MessageBox|重试": "Réessayer",
+    "MessageBox|中止": "Abandonner",
+    "MessageBox|忽略": "Ignorer"
   }
 }

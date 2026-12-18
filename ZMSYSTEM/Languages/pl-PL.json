@@ -3,7 +3,7 @@
     "code": "pl-PL",
     "name": "Polish",
     "nativeName": "Polski",
-    "version": "3.2.1.5",
+    "version": "3.2.1.6",
     "fontFamily": "Segoe UI",
     "fontScale": 0.9,
     "aliases": [
@@ -4178,6 +4178,16 @@
     "马达参数": "Parametry silnika",
     "高度=": "Wysokość=",
     "默认速度回零失败 方法:LookForOrigin 异常描述:": "Błąd bazowania z domyślną prędkością Metoda: LookForOrigin Opis:",
-    "鼠标双击显示版本日志": "Kliknij dwukrotnie, aby wyświetlić dziennik wersji"
+    "鼠标双击显示版本日志": "Kliknij dwukrotnie, aby wyświetlić dziennik wersji",
+    "重试": "Ponów próbę",
+    "中止": "Przerwij",
+    "忽略": "Ignoruj",
+    "MessageBox|确定": "OK",
+    "MessageBox|取消": "Anuluj",
+    "MessageBox|是": "Tak",
+    "MessageBox|否": "Nie",
+    "MessageBox|重试": "Ponów próbę",
+    "MessageBox|中止": "Przerwij",
+    "MessageBox|忽略": "Ignoruj"
   }
 }

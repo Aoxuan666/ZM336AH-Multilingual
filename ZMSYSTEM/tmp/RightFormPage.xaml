@@ -56,34 +56,40 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="150">
+                <DataGridTemplateColumn Width="*" MinWidth="280">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Border BorderBrush="#FFB4B4B4" BorderThickness="0,0,0,0">
-                                <Label VerticalContentAlignment="Center" Content="{Binding Info}" Background="#FF008181" FontSize="14" Foreground="White" />
+                            <Border BorderBrush="#FFB4B4B4" BorderThickness="0,0,0,0" Background="#FF008181" Padding="6,0">
+                                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Info}" FontSize="14" Foreground="White" lang:AdaptiveUiManager.DisableAutoFit="True"/>
+                                </Viewbox>
                             </Border>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="80">
+                <DataGridTemplateColumn Width="115">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Border BorderBrush="#FFB4B4B4" Background="{Binding CheckBackground}" BorderThickness="0,0,0,0">
                                 <Grid>
                                     <CheckBox x:Name="Cb_RightCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding GCCheck, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding CbVisibility0}"/>
-                                    <Label VerticalContentAlignment="Center" Content="{lang:Tr 工程人员}" FontSize="14" Foreground="White" Visibility="{Binding LbVisibility0}"/>
+                                    <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4,0" Visibility="{Binding LbVisibility0}">
+                                        <TextBlock Text="{lang:Tr 工程人员}" FontSize="14" Foreground="White" lang:AdaptiveUiManager.DisableAutoFit="True"/>
+                                    </Viewbox>
                                 </Grid>
                             </Border>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="80">
+                <DataGridTemplateColumn Width="115">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Border BorderBrush="#FFB4B4B4" Background="{Binding CheckBackground}" BorderThickness="0,0,0,0">
                                 <Grid>
                                     <CheckBox x:Name="Cb_RightCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding CZCheck, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding CbVisibility}"/>
-                                    <Label VerticalContentAlignment="Center" Content="{lang:Tr 操作人员}" FontSize="14" Foreground="White" Visibility="{Binding LbVisibility}"/>
+                                    <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4,0" Visibility="{Binding LbVisibility}">
+                                        <TextBlock Text="{lang:Tr 操作人员}" FontSize="14" Foreground="White" lang:AdaptiveUiManager.DisableAutoFit="True"/>
+                                    </Viewbox>
                                 </Grid>
                             </Border>
                         </DataTemplate>

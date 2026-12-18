@@ -23,6 +23,7 @@ using System.Diagnostics;
 using Seprays.Core.Tools;
 using Seprays.Model;
 using Seprays.Core.Control;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM.UI.Pages
 {

@@ -438,9 +438,9 @@
                                 <Border.Background>
                                     <ImageBrush ImageSource="/ZMQX;component/Image/模拟按钮.png"/>
                                 </Border.Background>
-                                <StackPanel>
-                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Top" Text="{lang:Tr 开始}" TextWrapping="Wrap" Margin="20,6,20,0" Height="18" Foreground="#FF00B7C7" FontSize="14"/>
-                                    <TextBlock x:Name="textBlock1" HorizontalAlignment="Center" Text="(Ctrl+a)" TextWrapping="Wrap" Margin="10,0" Height="18" Foreground="#FF00B7C7"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 开始}" TextWrapping="NoWrap" Margin="6,0,6,0" Foreground="#FF00B7C7" FontSize="13.5"/>
+                                    <TextBlock x:Name="textBlock1" HorizontalAlignment="Center" Text="(Ctrl+a)" TextWrapping="NoWrap" Margin="6,0" Foreground="#FF00B7C7" FontSize="11"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -471,9 +471,9 @@
                                 <Border.Background>
                                     <ImageBrush ImageSource="/ZMQX;component/Image/模拟按钮1.png"/>
                                 </Border.Background>
-                                <StackPanel>
-                                    <TextBlock x:Name="textBlock" VerticalAlignment="Top" Text="{lang:Tr 开始}" TextWrapping="Wrap" Margin="20,6,20,0" Height="18" Foreground="Magenta" FontSize="14"/>
-                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+a)" TextWrapping="Wrap" Margin="4,0" HorizontalAlignment="Center" TextAlignment="Center" Height="18" Foreground="Magenta"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 开始}" TextWrapping="NoWrap" Margin="6,0,6,0" Foreground="Magenta" FontSize="13.5"/>
+                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+a)" TextWrapping="NoWrap" Margin="6,0" HorizontalAlignment="Center" TextAlignment="Center" Foreground="Magenta" FontSize="11"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -504,9 +504,9 @@
                                 <Border.Background>
                                     <ImageBrush ImageSource="/ZMQX;component/Image/模拟按钮.png"/>
                                 </Border.Background>
-                                <StackPanel>
-                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Top" Text="{lang:Tr 暂停}" TextWrapping="Wrap" Margin="20,6,20,0" Height="18" Foreground="#FF00B7C7" FontSize="14"/>
-                                    <TextBlock x:Name="textBlock1" HorizontalAlignment="Center" Text="(Ctrl+b)" TextWrapping="Wrap" Margin="10,0" Height="18" Foreground="#FF00B7C7">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 暂停}" TextWrapping="NoWrap" Margin="6,0,6,0" Foreground="#FF00B7C7" FontSize="13.5"/>
+                                    <TextBlock x:Name="textBlock1" HorizontalAlignment="Center" Text="(Ctrl+b)" TextWrapping="NoWrap" Margin="6,0" Foreground="#FF00B7C7" FontSize="11">
                                         <TextBlock.Background>
                                             <ImageBrush/>
                                         </TextBlock.Background>
@@ -541,9 +541,9 @@
                                 <Border.Background>
                                     <ImageBrush ImageSource="/ZMQX;component/Image/模拟按钮1.png"/>
                                 </Border.Background>
-                                <StackPanel>
-                                    <TextBlock x:Name="textBlock" VerticalAlignment="Top" Text="{lang:Tr 暂停}" TextWrapping="Wrap" Margin="20,6,20,0" Height="18" Foreground="Magenta" FontSize="14"/>
-                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+b)" TextWrapping="Wrap" Margin="4,0" HorizontalAlignment="Center" TextAlignment="Center" Height="18" Foreground="Magenta"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 暂停}" TextWrapping="NoWrap" Margin="6,0,6,0" Foreground="Magenta" FontSize="13.5"/>
+                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+b)" TextWrapping="NoWrap" Margin="6,0" HorizontalAlignment="Center" TextAlignment="Center" Foreground="Magenta" FontSize="11"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -574,9 +574,9 @@
                                 <Border.Background>
                                     <ImageBrush ImageSource="/ZMQX;component/Image/模拟按钮.png"/>
                                 </Border.Background>
-                                <StackPanel>
-                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Top" Text="{lang:Tr 停止}" TextWrapping="Wrap" Margin="20,6,20,0" Height="18" Foreground="#FF00B7C7" FontSize="14"/>
-                                    <TextBlock x:Name="textBlock1" HorizontalAlignment="Center" Text="(Ctrl+c)" TextWrapping="Wrap" Margin="10,0" Height="18" Foreground="#FF00B7C7"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 停止}" TextWrapping="NoWrap" Margin="6,0,6,0" Foreground="#FF00B7C7" FontSize="13.5"/>
+                                    <TextBlock x:Name="textBlock1" HorizontalAlignment="Center" Text="(Ctrl+c)" TextWrapping="NoWrap" Margin="6,0" Foreground="#FF00B7C7" FontSize="11"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -607,9 +607,9 @@
                                 <Border.Background>
                                     <ImageBrush ImageSource="/ZMQX;component/Image/模拟按钮1.png"/>
                                 </Border.Background>
-                                <StackPanel>
-                                    <TextBlock x:Name="textBlock" VerticalAlignment="Top" Text="{lang:Tr 停止}" TextWrapping="Wrap" Margin="20,6,20,0" Height="18" Foreground="Magenta" FontSize="14"/>
-                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+c)" TextWrapping="Wrap" Margin="4,0" HorizontalAlignment="Center" TextAlignment="Center" Height="18" Foreground="Magenta"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="textBlock" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{lang:Tr 停止}" TextWrapping="NoWrap" Margin="6,0,6,0" Foreground="Magenta" FontSize="13.5"/>
+                                    <TextBlock x:Name="textBlock1" Text="(Ctrl+c)" TextWrapping="NoWrap" Margin="6,0" HorizontalAlignment="Center" TextAlignment="Center" Foreground="Magenta" FontSize="11"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -2693,11 +2693,11 @@
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="0.6*"></RowDefinition>
-                        <RowDefinition Height="1.2*"></RowDefinition>
-                        <RowDefinition Height="1.7*"></RowDefinition>
-                        <RowDefinition Height="1.2*"></RowDefinition>
-                        <RowDefinition Height="2.5*"></RowDefinition>
-                        <RowDefinition Height="5*"></RowDefinition>
+                        <RowDefinition Height="1.05*"></RowDefinition>
+                        <RowDefinition Height="1.75*"></RowDefinition>
+                        <RowDefinition Height="1.25*"></RowDefinition>
+                        <RowDefinition Height="2.15*"></RowDefinition>
+                        <RowDefinition Height="4.4*"></RowDefinition>
                     </Grid.RowDefinitions>
                     <Grid Grid.Row="0">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -2720,30 +2720,30 @@
                             </Grid>
                         </GroupBox>
                     </Grid>
-                    <Grid Grid.Row="2" Margin="18,6,18,0">
+                    <Grid Grid.Row="2" Margin="18,3,18,0">
                         <GroupBox Header="{lang:Tr '操作:'}" Foreground="White" BorderBrush="#FF216FD4" BorderThickness="0.5">
-                            <Grid Margin="30,0,30,0">
+                            <Grid Margin="20,2,20,2">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="1*"></ColumnDefinition>
                                     <ColumnDefinition Width="1*"></ColumnDefinition>
                                     <ColumnDefinition Width="1*"></ColumnDefinition>
                                 </Grid.ColumnDefinitions>
-                                <Button x:Name="Btn_Start" Content="{lang:Tr 开始}" Grid.Column="0" HorizontalAlignment="Stretch" Height="48" Margin="6,4" Style="{DynamicResource ButtonStyle14}" VerticalAlignment="Center" Click="Btn_Start_Click"/>
-                                <Button x:Name="Btn_Pause" Content="{lang:Tr 暂停}" Grid.Column="1" HorizontalAlignment="Stretch" Height="48" Margin="6,4" Style="{DynamicResource ButtonStyle16}" VerticalAlignment="Center" Click="Btn_Pause_Click"/>
-                                <Button x:Name="Btn_Stop" Content="{lang:Tr 停止}" Grid.Column="2" HorizontalAlignment="Stretch" Height="48" Margin="6,4" Style="{DynamicResource ButtonStyle18}" VerticalAlignment="Center" Click="Btn_Stop_Click"/>
+                                <Button x:Name="Btn_Start" Content="{lang:Tr 开始}" Grid.Column="0" HorizontalAlignment="Stretch" MinHeight="38" MaxHeight="50" Margin="6,2" Style="{DynamicResource ButtonStyle14}" VerticalAlignment="Stretch" Click="Btn_Start_Click"/>
+                                <Button x:Name="Btn_Pause" Content="{lang:Tr 暂停}" Grid.Column="1" HorizontalAlignment="Stretch" MinHeight="38" MaxHeight="50" Margin="6,2" Style="{DynamicResource ButtonStyle16}" VerticalAlignment="Stretch" Click="Btn_Pause_Click"/>
+                                <Button x:Name="Btn_Stop" Content="{lang:Tr 停止}" Grid.Column="2" HorizontalAlignment="Stretch" MinHeight="38" MaxHeight="50" Margin="6,2" Style="{DynamicResource ButtonStyle18}" VerticalAlignment="Stretch" Click="Btn_Stop_Click"/>
                             </Grid>
                         </GroupBox>
                     </Grid>
-                    <Grid Grid.Row="3" Margin="18,6,18,0">
+                    <Grid Grid.Row="3" Margin="18,3,18,0">
                         <GroupBox Header="{lang:Tr 运行}" Foreground="White" BorderBrush="#FF216FD4" BorderThickness="0.5">
-                            <Grid Margin="12,2" VerticalAlignment="Center">
+                            <Grid Margin="12,1" VerticalAlignment="Center">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,10,0"><TextBlock Text="{lang:Tr 模拟停顿时间}" Foreground="White" FontSize="14"/></Viewbox>
-                                <TextBox x:Name="Tb_StopTime" Grid.Column="1" CaretBrush="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="24" Width="54" Margin="0,0,6,0" Text="0.5" PreviewTextInput="Tb_StopTime_PreviewTextInput" TextChanged="Tb_StopTime_TextChanged" Background="{x:Null}" Foreground="White" FontSize="14"/>
+                                <TextBox x:Name="Tb_StopTime" Grid.Column="1" CaretBrush="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="22" Width="54" Margin="0,0,6,0" Text="0.5" PreviewTextInput="Tb_StopTime_PreviewTextInput" TextChanged="Tb_StopTime_TextChanged" Background="{x:Null}" Foreground="White" FontSize="13.5"/>
                                 <TextBlock Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Text="sec" Foreground="White" FontSize="14"/>
                             </Grid>
                         </GroupBox>
@@ -2788,33 +2788,30 @@
                         </GroupBox>
                     </Grid>
                     <Grid Grid.Row="5" >
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="auto"></RowDefinition>
-                        </Grid.RowDefinitions>
-                        <Grid Grid.Row="0" Margin="18,6,18,8">
+                        <Grid Margin="18,4,18,6">
                             <GroupBox Header="{lang:Tr 程式}" Foreground="White" BorderBrush="#FF216FD4" BorderThickness="0.5">
-                                <Grid Margin="10,4">
+                                <Grid Margin="10,2">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="1*"/>
                                         <ColumnDefinition Width="1*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="1*"></RowDefinition>
-                                        <RowDefinition Height="0.5*"></RowDefinition>
+                                        <RowDefinition Height="1.2*"></RowDefinition>
+                                        <RowDefinition Height="0.3*"></RowDefinition>
                                         <RowDefinition Height="1*"></RowDefinition>
                                     </Grid.RowDefinitions>
-                                    <Button x:Name="Btn_Program5"  Grid.Row="0" Grid.Column="0" Content="{lang:Tr 检视}" Margin="5" Style="{DynamicResource ButtonStyle22}" Click="Btn_Program5_Click" MinHeight="50" Height="auto" VerticalAlignment="Top"/>
-                                    <Button x:Name="Btn_Program6"  Grid.Row="0" Grid.Column="1" Content="{lang:Tr 修正}" Margin="5" Style="{DynamicResource ButtonStyle24}" Click="Btn_Program6_Click" MinHeight="50" Height="auto" VerticalAlignment="Top"/>
-                                    <Button x:Name="Btn_Program7"  Grid.Row="0" Grid.Column="2" Content="{lang:Tr 偏移}" Margin="5" Style="{DynamicResource ButtonStyle26}" Click="Btn_Program7_Click" MinHeight="50" Height="auto" VerticalAlignment="Top"/>
+                                    <Button x:Name="Btn_Program5"  Grid.Row="0" Grid.Column="0" Content="{lang:Tr 检视}" Margin="5,3" Style="{DynamicResource ButtonStyle22}" Click="Btn_Program5_Click" MinHeight="44" MaxHeight="56" VerticalAlignment="Center"/>
+                                    <Button x:Name="Btn_Program6"  Grid.Row="0" Grid.Column="1" Content="{lang:Tr 修正}" Margin="5,3" Style="{DynamicResource ButtonStyle24}" Click="Btn_Program6_Click" MinHeight="44" MaxHeight="56" VerticalAlignment="Center"/>
+                                    <Button x:Name="Btn_Program7"  Grid.Row="0" Grid.Column="2" Content="{lang:Tr 偏移}" Margin="5,3" Style="{DynamicResource ButtonStyle26}" Click="Btn_Program7_Click" MinHeight="44" MaxHeight="56" VerticalAlignment="Center"/>
                                     <Grid x:Name="MuchMarkGrid" Grid.Row="1" Grid.Column="0"  Grid.ColumnSpan="3"  Visibility="Hidden">
-                                        <TextBlock x:Name="Tb_MarkGroupSelect" HorizontalAlignment="Left" MinHeight="20" Height="auto" Margin="10,7,0,0" TextWrapping="Wrap" Text="{lang:Tr 多MARK组别选择}" VerticalAlignment="Top" MinWidth="100" Width="auto" FontSize="14" Foreground="White"/>
-                                        <ComboBox x:Name="Cb_MarkGroupSelect"  HorizontalAlignment="Left" MinHeight="20" Height="auto" Width="100" Margin="160,5,14,0" Style="{StaticResource ComboBoxStyle}" VerticalAlignment="Top" SelectedIndex="0" SelectionChanged="Cb_MarkGroupSelect_SelectionChanged" BorderBrush="#FF26C9EC" Background="{x:Null}">
+                                        <TextBlock x:Name="Tb_MarkGroupSelect" HorizontalAlignment="Left" MinHeight="20" Height="auto" Margin="10,2,0,0" TextWrapping="Wrap" Text="{lang:Tr 多MARK组别选择}" VerticalAlignment="Center" MinWidth="100" Width="auto" FontSize="14" Foreground="White"/>
+                                        <ComboBox x:Name="Cb_MarkGroupSelect"  HorizontalAlignment="Left" MinHeight="20" Height="auto" Width="100" Margin="160,2,14,0" Style="{StaticResource ComboBoxStyle}" VerticalAlignment="Center" SelectedIndex="0" SelectionChanged="Cb_MarkGroupSelect_SelectionChanged" BorderBrush="#FF26C9EC" Background="{x:Null}">
                                             <ComboBoxItem Content="1"/>
                                             <ComboBoxItem Content="2"/>
                                         </ComboBox>
                                     </Grid>
-                                    <Button x:Name="Bt_Save" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Content="{lang:Tr 存档}" Margin="0,8,0,6" Style="{DynamicResource ButtonStyle30}" Click="Bt_Save_Click" Height="42" VerticalAlignment="Center" HorizontalAlignment="Center" Width="156" FontSize="14"/>
+                                    <Button x:Name="Bt_Save" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Content="{lang:Tr 存档}" Margin="0,2,0,4" Style="{DynamicResource ButtonStyle30}" Click="Bt_Save_Click" Height="36" VerticalAlignment="Center" HorizontalAlignment="Center" Width="156" FontSize="14"/>
                                     <Popup x:Name="ShiftingPopup" Margin="0,0,78.125,-322.336">
                                         <Grid x:Name="ShiftingPopupGrid" Height="280" Width="300" Background="#FFD197F1">
                                             <Border BorderBrush="#FF787878" BorderThickness="1" Margin="0">

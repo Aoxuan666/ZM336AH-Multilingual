@@ -31,6 +31,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using Seprays.Core.Control;
 using Seprays.Model.Enum;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM.UI
 {

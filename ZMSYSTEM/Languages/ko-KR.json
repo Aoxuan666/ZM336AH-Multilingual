@@ -3,7 +3,7 @@
     "code": "ko-KR",
     "name": "Korean",
     "nativeName": "한국어",
-    "version": "3.2.1.5",
+    "version": "3.2.1.6",
     "fontFamily": "Malgun Gothic",
     "fontScale": 0.95,
     "aliases": [
@@ -4179,6 +4179,16 @@
     "马达参数": "모터 파라미터",
     "高度=": "높이=",
     "默认速度回零失败 方法:LookForOrigin 异常描述:": "기본 속도 원점 복귀 실패 메서드: LookForOrigin 오류 설명:",
-    "鼠标双击显示版本日志": "더블클릭하여 버전 로그 표시"
+    "鼠标双击显示版本日志": "더블클릭하여 버전 로그 표시",
+    "重试": "다시 시도",
+    "中止": "중단",
+    "忽略": "무시",
+    "MessageBox|确定": "확인",
+    "MessageBox|取消": "취소",
+    "MessageBox|是": "예",
+    "MessageBox|否": "아니오",
+    "MessageBox|重试": "다시 시도",
+    "MessageBox|中止": "중단",
+    "MessageBox|忽略": "무시"
   }
 }

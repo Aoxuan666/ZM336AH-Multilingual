@@ -175,6 +175,7 @@ namespace ZMSYSTEM.UI
             global.systemParameter.ShutdownNormal = true;
             InitMainUI();
             InspectionAuthorization();
+            Lang.LanguageChanged += OnGlobalLanguageChanged;
 
             //if(global.systemParameter.bUseWind )
             //{
@@ -212,6 +213,59 @@ namespace ZMSYSTEM.UI
 
 
         }
+        private void OnGlobalLanguageChanged(LanguageMeta meta)
+        {
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                try
+                {
+                    if (global.Machine != null)
+                    {
+                        Label_Status.Content = global.Machine.GetMaChineStateDescription((int)global.Machine.currMachineState);
+                    }
+                    RefreshOfflineModeLabel();
+                    if (!global.systemParameter.InitialWindown || string.IsNullOrWhiteSpace(global.systemParameter.CompanyName))
+                    {
+                        Label_Title.Content = Lang.T("东莞市智茂自动化设备有限公司");
+                    }
+                    (this.Label_Status.DataContext as MainWindowViewModel)?.RaiseSizeChanged();
+                    (this.Label_OffLine.DataContext as MainWindowViewModel)?.RaiseSizeChanged();
+                }
+                catch { }
+            }));
+        }
+
+        private void RefreshOfflineModeLabel()
+        {
+            if (global.systemParameter == null) return;
+            if (global.systemParameter.PassMode)
+            {
+                Label_OffLine.Content = Lang.T("过板模式");
+            }
+            else if (global.systemParameter.ManualMode && global.systemParameter.TestMode)
+            {
+                Label_OffLine.Content = Lang.T("离线-测试模式");
+            }
+            else if (!global.systemParameter.ManualMode && global.systemParameter.TestMode)
+            {
+                Label_OffLine.Content = Lang.T("在线-测试模式");
+            }
+            else if (global.systemParameter.ManualMode)
+            {
+                Label_OffLine.Content = Lang.T("离线");
+            }
+            else
+            {
+                Label_OffLine.Content = Lang.T("在线");
+            }
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            Lang.LanguageChanged -= OnGlobalLanguageChanged;
+            base.OnClosed(e);
+        }
+
         private static bool TryParseAuthDate(string rawDate, out DateTime parsedDate, out string formattedDate)
         {
            parsedDate = DateTime.MinValue;
@@ -262,7 +316,7 @@ public void InspectionAuthorization()
                         if (Core.HasUserUpdateTime())
                         {
                             //
-                            System.Windows.MessageBox.Show(Lang.T("您修改了电脑时间需要重新激活软件"));
+                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("您修改了电脑时间需要重新激活软件"));
                             ActivationDetails act = new ActivationDetails();
                             bool? result = act.ShowDialog();
                             if (result != true)
@@ -390,16 +444,16 @@ public void InspectionAuthorization()
             this.Btn_Property4.DataContext = new MainWindowViewModel(this.Btn_Property4, this.Btn_Property4.FontFamily, this.Btn_Property4.FontStyle, this.Btn_Property4.FontWeight, this.Btn_Property4.FontStretch, this.Btn_Property4.Content.ToString(), 1.0, 0.4);
             this.Tb_Property1.DataContext = new MainWindowViewModel(this.Tb_Property1, this.Tb_Property1.FontFamily, this.Tb_Property1.FontStyle, this.Tb_Property1.FontWeight, this.Tb_Property1.FontStretch, this.Tb_Property1.Text, 1.0, 0.8);
             this.Tb_Property2.DataContext = new MainWindowViewModel(this.Tb_Property2, this.Tb_Property2.FontFamily, this.Tb_Property2.FontStyle, this.Tb_Property2.FontWeight, this.Tb_Property2.FontStretch, this.Tb_Property2.Text, 1.0, 0.8);
-            this.Tb_Property3.DataContext = new MainWindowViewModel(this.Tb_Property3, this.Tb_Property3.FontFamily, this.Tb_Property3.FontStyle, this.Tb_Property3.FontWeight, this.Tb_Property3.FontStretch, this.Tb_Property3.Text, 1.0, 0.5);
-            this.Tb_Property4.DataContext = new MainWindowViewModel(this.Tb_Property4, this.Tb_Property4.FontFamily, this.Tb_Property4.FontStyle, this.Tb_Property4.FontWeight, this.Tb_Property4.FontStretch, this.Tb_Property4.Text, 1.0, 0.5);
+            this.Tb_Property3.DataContext = new MainWindowViewModel(this.LeftPropertyGrid, this.Tb_Property3.FontFamily, this.Tb_Property3.FontStyle, this.Tb_Property3.FontWeight, this.Tb_Property3.FontStretch, this.Tb_Property3.Text, 0.26, 0.36);
+            this.Tb_Property4.DataContext = new MainWindowViewModel(this.LeftPropertyGrid, this.Tb_Property4.FontFamily, this.Tb_Property4.FontStyle, this.Tb_Property4.FontWeight, this.Tb_Property4.FontStretch, this.Tb_Property4.Text, 0.34, 0.36);
             this.Btn_Property5.DataContext = new MainWindowViewModel(this.Btn_Property5, this.Btn_Property5.FontFamily, this.Btn_Property5.FontStyle, this.Btn_Property5.FontWeight, this.Btn_Property5.FontStretch, this.Btn_Property5.Content.ToString(), 1.0, 0.23);
             this.Btn_Property6.DataContext = new MainWindowViewModel(this.Btn_Property6, this.Btn_Property6.FontFamily, this.Btn_Property6.FontStyle, this.Btn_Property6.FontWeight, this.Btn_Property6.FontStretch, this.Btn_Property6.Content.ToString(), 1.0, 0.23);
             this.Btn_Property7.DataContext = new MainWindowViewModel(this.Btn_Property7, this.Btn_Property7.FontFamily, this.Btn_Property7.FontStyle, this.Btn_Property7.FontWeight, this.Btn_Property7.FontStretch, this.Btn_Property7.Content.ToString(), 1.0, 0.4);
             this.Btn_Property8.DataContext = new MainWindowViewModel(this.Btn_Property8, this.Btn_Property8.FontFamily, this.Btn_Property8.FontStyle, this.Btn_Property8.FontWeight, this.Btn_Property8.FontStretch, this.Btn_Property8.Content.ToString(), 1.0, 0.4);
             this.Tb_Property5.DataContext = new MainWindowViewModel(this.Tb_Property5, this.Tb_Property5.FontFamily, this.Tb_Property5.FontStyle, this.Tb_Property5.FontWeight, this.Tb_Property5.FontStretch, this.Tb_Property5.Text, 1.0, 0.8);
             this.Tb_Property6.DataContext = new MainWindowViewModel(this.Tb_Property6, this.Tb_Property6.FontFamily, this.Tb_Property6.FontStyle, this.Tb_Property6.FontWeight, this.Tb_Property6.FontStretch, this.Tb_Property6.Text, 1.0, 0.8);
-            this.Tb_Property7.DataContext = new MainWindowViewModel(this.Tb_Property7, this.Tb_Property7.FontFamily, this.Tb_Property7.FontStyle, this.Tb_Property7.FontWeight, this.Tb_Property7.FontStretch, this.Tb_Property7.Text, 1.0, 0.5);
-            this.Tb_Property8.DataContext = new MainWindowViewModel(this.Tb_Property8, this.Tb_Property8.FontFamily, this.Tb_Property8.FontStyle, this.Tb_Property8.FontWeight, this.Tb_Property8.FontStretch, this.Tb_Property8.Text, 1.0, 0.5);
+            this.Tb_Property7.DataContext = new MainWindowViewModel(this.RightProperty, this.Tb_Property7.FontFamily, this.Tb_Property7.FontStyle, this.Tb_Property7.FontWeight, this.Tb_Property7.FontStretch, this.Tb_Property7.Text, 0.26, 0.36);
+            this.Tb_Property8.DataContext = new MainWindowViewModel(this.RightProperty, this.Tb_Property8.FontFamily, this.Tb_Property8.FontStyle, this.Tb_Property8.FontWeight, this.Tb_Property8.FontStretch, this.Tb_Property8.Text, 0.34, 0.36);
             this.ListBox_Message.DataContext = new MainWindowViewModel(this.ListBox_Message, this.ListBox_Message.FontFamily, this.ListBox_Message.FontStyle, this.ListBox_Message.FontWeight, this.ListBox_Message.FontStretch, "2023/04/17 18:45:54-->Program Open", 1.0, 0.06);
             this.LeftDataGrid.DataContext = new MainWindowViewModel(this.LeftDataGrid, this.LeftDataGrid.FontFamily, this.LeftDataGrid.FontStyle, this.LeftDataGrid.FontWeight, this.LeftDataGrid.FontStretch, Lang.T("表格模"), 1.0, 0.07);
             this.RightDataGrid.DataContext = new MainWindowViewModel(this.RightDataGrid, this.RightDataGrid.FontFamily, this.RightDataGrid.FontStyle, this.RightDataGrid.FontWeight, this.RightDataGrid.FontStretch, Lang.T("表格模"), 1.0, 0.07);
@@ -694,11 +748,11 @@ public void InspectionAuthorization()
 
             if (global.Machine.currMachineState == MachineState.RUN || global.Machine.currMachineState == MachineState.OPERATE)
             {
-                System.Windows.MessageBox.Show(Lang.T("运行中或操作中不允许关闭软件"), Lang.T("警告"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("运行中或操作中不允许关闭软件"), Lang.T("警告"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            if (System.Windows.MessageBox.Show(Lang.T("是否关闭程序"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+            if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否关闭程序"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
             {
                 try
                 {
@@ -3386,25 +3440,25 @@ public void InspectionAuthorization()
                     bool ret = global.motion.InterpolationMove(axislist.Length, axislist, poslist, true, ref err);
                     if (!ret)
                     {
-                        System.Windows.MessageBox.Show(Lang.T("移动到目标位置失败!"), Lang.T("警告"));
+                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("移动到目标位置失败!"), Lang.T("警告"));
                         return;
                     }
                     ret = global.motion.WaitAxis(axislist, poslist, 0.1f, ref err);
                     if (!ret)
                     {
-                        System.Windows.MessageBox.Show(Lang.T("移动到目标位置失败!"), Lang.T("警告"));
+                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("移动到目标位置失败!"), Lang.T("警告"));
                         return;
                     }
                     if (!global.CurrCut.MoveToCameraFocalDistance(true, false, ref err))
                     {
-                        System.Windows.MessageBox.Show(Lang.T("移动到焦点位置失败!"), Lang.T("警告"));
+                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("移动到焦点位置失败!"), Lang.T("警告"));
                         return;
                     }
 
                 }
                 else
                 {
-                    System.Windows.MessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("控制器链接失败，请检测IP地址!"), Lang.T("警告"));
                 }
             });
         }
@@ -4285,7 +4339,7 @@ public void InspectionAuthorization()
                         {
                             global.leftParameter = lParamCopy;
                             string msg = Lang.T("已取消操作，铣刀直径未同步修改");
-                            System.Windows.MessageBox.Show(msg);
+                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                             global.systemParameter.LeftProjPath = projPath;
                             global.systemParameter.LeftProjName = projName;
                             return;
@@ -4347,7 +4401,7 @@ public void InspectionAuthorization()
                         }
                         else
                         {
-                            if (MessageBoxResult.OK == System.Windows.MessageBox.Show(Lang.T("未查找到标准规则命名的右档案，将新建右档案请确认！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.None, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly))
+                            if (MessageBoxResult.OK == ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("未查找到标准规则命名的右档案，将新建右档案请确认！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.None, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly))
                             {
                                 global.systemParameter.RightProjPath = path;
                                 global.systemParameter.RightProjName = name;
@@ -4558,7 +4612,7 @@ public void InspectionAuthorization()
                 Common.Common.SaveProductData(true);
                 this.LeftDataGrid.ItemsSource = global.leftParameter.dt.DefaultView;
                 this.LeftDataGrid.UpdateLayout();
-                System.Windows.MessageBox.Show(Lang.T("保存成功！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存成功！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information);
                 LeftArchivePopup.IsOpen = false;
                 Common.Common.SaveSystemData();
                 Btn_Property2_Click(null, null);
@@ -4566,7 +4620,7 @@ public void InspectionAuthorization()
             }
             catch
             {
-                System.Windows.MessageBox.Show(Lang.T("保存失败！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存失败！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4740,7 +4794,7 @@ public void InspectionAuthorization()
                         {
                             global.rightParameter = rParamCopy;
                             string msg = Lang.T("已取消操作，铣刀直径未同步修改");
-                            System.Windows.MessageBox.Show(msg);
+                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                             global.systemParameter.RightProjPath = projPath;
                             global.systemParameter.RightProjName = projName;
                             return;
@@ -4855,7 +4909,7 @@ public void InspectionAuthorization()
                 Common.Common.SaveProductData(false);
                 this.RightDataGrid.ItemsSource = global.rightParameter.dt.DefaultView;
                 this.RightDataGrid.UpdateLayout();
-                System.Windows.MessageBox.Show(Lang.T("保存成功！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存成功！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information);
                 RightArchivePopup.IsOpen = false;
                 Common.Common.SaveSystemData();
                 Btn_Property6_Click(null, null);
@@ -4863,7 +4917,7 @@ public void InspectionAuthorization()
             }
             catch
             {
-                System.Windows.MessageBox.Show(Lang.T("保存失败！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存失败！ 提示"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5049,7 +5103,7 @@ public void InspectionAuthorization()
                         }
                         if (global.motion.Handle == (IntPtr)0)
                         {
-                            System.Windows.MessageBox.Show(Lang.T("运动控制器通讯失败"));
+                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("运动控制器通讯失败"));
                             global.IsBtnStart = false;
                             return;
                         }
@@ -8005,7 +8059,7 @@ public void InspectionAuthorization()
             {
                 if (Convert.ToInt32(Tb_RightStart1.Text) > Convert.ToInt32(Tb_RightEnd1.Text))
                 {
-                    System.Windows.MessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                     return;
                 }
                 for (int i = Convert.ToInt32(Tb_RightStart1.Text) - 1; i < Convert.ToInt32(Tb_RightEnd1.Text); i++)
@@ -8110,7 +8164,7 @@ public void InspectionAuthorization()
         {
             try
             {
-                if (System.Windows.MessageBox.Show(Lang.T("路径是否反向？"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.Yes)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("路径是否反向？"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.Yes)
                 {
                     float tempX = Convert.ToSingle(global.rightParameter.dt.Rows[rowIndexM][3]);
                     float tempY = Convert.ToSingle(global.rightParameter.dt.Rows[rowIndexM][4]);
@@ -8279,7 +8333,7 @@ public void InspectionAuthorization()
             {
                 if (Convert.ToInt32(Tb_RightStart2.Text) > Convert.ToInt32(Tb_RightEnd2.Text))
                 {
-                    System.Windows.MessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                     return;
                 }
                 for (int i = Convert.ToInt32(Tb_RightStart2.Text) - 1; i < Convert.ToInt32(Tb_RightEnd2.Text); i++)
@@ -8374,7 +8428,7 @@ public void InspectionAuthorization()
             {
                 if (Convert.ToInt32(Tb_RightStart3.Text) > Convert.ToInt32(Tb_RightEnd3.Text))
                 {
-                    System.Windows.MessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                     return;
                 }
                 for (int i = Convert.ToInt32(Tb_RightStart3.Text) - 1; i < Convert.ToInt32(Tb_RightEnd3.Text); i++)
@@ -8772,7 +8826,7 @@ public void InspectionAuthorization()
         {
             try
             {
-                if (System.Windows.MessageBox.Show(Lang.T("路径是否反向？"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.Yes)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("路径是否反向？"), Lang.T("提示"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.Yes)
                 {
                     float tempX = Convert.ToSingle(global.leftParameter.dt.Rows[rowIndexM][3]);
                     float tempY = Convert.ToSingle(global.leftParameter.dt.Rows[rowIndexM][4]);
@@ -9559,7 +9613,7 @@ public void InspectionAuthorization()
             {
                 if (Convert.ToInt32(Tb_LeftStart1.Text) > Convert.ToInt32(Tb_LeftEnd1.Text))
                 {
-                    System.Windows.MessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                     return;
                 }
                 for (int i = Convert.ToInt32(Tb_LeftStart1.Text) - 1; i < Convert.ToInt32(Tb_LeftEnd1.Text); i++)
@@ -9763,7 +9817,7 @@ public void InspectionAuthorization()
             {
                 if (Convert.ToInt32(Tb_LeftStart2.Text) > Convert.ToInt32(Tb_LeftEnd2.Text))
                 {
-                    System.Windows.MessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                     return;
                 }
                 for (int i = Convert.ToInt32(Tb_LeftStart2.Text) - 1; i < Convert.ToInt32(Tb_LeftEnd2.Text); i++)
@@ -9858,7 +9912,7 @@ public void InspectionAuthorization()
             {
                 if (Convert.ToInt32(Tb_LeftStart3.Text) > Convert.ToInt32(Tb_LeftEnd3.Text))
                 {
-                    System.Windows.MessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("起始编号不能大于结束编号"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly);
                     return;
                 }
                 for (int i = Convert.ToInt32(Tb_LeftStart3.Text) - 1; i < Convert.ToInt32(Tb_LeftEnd3.Text); i++)
@@ -9985,7 +10039,7 @@ public void InspectionAuthorization()
             if (global.RunFlag) return;
             if (e.ChangedButton == MouseButton.Left)
             {
-                if (System.Windows.MessageBox.Show(Lang.T("是否重置总生产量"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否重置总生产量"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
                 {
                     global.systemParameter.CumulativeProduction = 0;
                     Lb_MW_CumulativeProduction.Content = global.systemParameter.CumulativeProduction.ToString();
@@ -9999,7 +10053,7 @@ public void InspectionAuthorization()
             if (global.RunFlag) return;
             if (e.ChangedButton == MouseButton.Left)
             {
-                if (System.Windows.MessageBox.Show(Lang.T("是否重置累计工时"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否重置累计工时"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
                 {
                     global.systemParameter.WorkHours = 0;
                     TimeSpan spWorkMin = TimeSpan.FromMinutes(global.systemParameter.WorkHours);
@@ -10014,7 +10068,7 @@ public void InspectionAuthorization()
             if (global.RunFlag) return;
             if (e.ChangedButton == MouseButton.Left)
             {
-                if (System.Windows.MessageBox.Show(Lang.T("是否重置左平台累计产量"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否重置左平台累计产量"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
                 {
                     global.leftParameter.CumulativeProduction = 0;
                     Lb_MW_LeftCumulativeProduction.Content = global.leftParameter.CumulativeProduction.ToString();
@@ -10028,7 +10082,7 @@ public void InspectionAuthorization()
             if (global.RunFlag) return;
             if (e.ChangedButton == MouseButton.Left)
             {
-                if (System.Windows.MessageBox.Show(Lang.T("是否重置右平台累计产量"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否重置右平台累计产量"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
                 {
                     global.rightParameter.CumulativeProduction = 0;
                     Lb_MW_RightCumulativeProduction.Content = global.rightParameter.CumulativeProduction.ToString();
@@ -10042,7 +10096,7 @@ public void InspectionAuthorization()
             if (global.RunFlag) return;
             if (e.ChangedButton == MouseButton.Left)
             {
-                if (System.Windows.MessageBox.Show(Lang.T("是否重置左平台批次产量"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否重置左平台批次产量"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
                 {
                     global.leftParameter.BatchYield = 0;
                     Lb_MW_LeftBatchYield.Content = global.leftParameter.BatchYield.ToString();
@@ -10056,7 +10110,7 @@ public void InspectionAuthorization()
             if (global.RunFlag) return;
             if (e.ChangedButton == MouseButton.Left)
             {
-                if (System.Windows.MessageBox.Show(Lang.T("是否重置左平台批次产量"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否重置左平台批次产量"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
                 {
                     global.rightParameter.BatchYield = 0;
                     Lb_MW_RightBatchYield.Content = global.rightParameter.BatchYield.ToString();
@@ -10071,7 +10125,7 @@ public void InspectionAuthorization()
             if (global.RunFlag) return;
             if (e.ChangedButton == MouseButton.Left)
             {
-                if (System.Windows.MessageBox.Show(Lang.T("是否重置左平台平均工时"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否重置左平台平均工时"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
                 {
                     global.leftParameter.AverageWorkHours = 0;
                     Lb_MW_LeftAverageWorkHours.Content = global.leftParameter.AverageWorkHours.ToString();
@@ -10085,7 +10139,7 @@ public void InspectionAuthorization()
             if (global.RunFlag) return;
             if (e.ChangedButton == MouseButton.Left)
             {
-                if (System.Windows.MessageBox.Show(Lang.T("是否重置左平台平均工时"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否重置左平台平均工时"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
                 {
                     global.rightParameter.AverageWorkHours = 0;
                     Lb_MW_RightAverageWorkHours.Content = global.rightParameter.AverageWorkHours.ToString();
@@ -10099,7 +10153,7 @@ public void InspectionAuthorization()
             if (global.RunFlag) return;
             if (e.ChangedButton == MouseButton.Left)
             {
-                if (System.Windows.MessageBox.Show(Lang.T("是否重置左平台单片工时"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否重置左平台单片工时"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
                 {
                     global.leftParameter.PieceTime = 0;
                     Lb_MW_LeftPieceTime.Content = global.leftParameter.PieceTime.ToString();
@@ -10113,7 +10167,7 @@ public void InspectionAuthorization()
             if (global.RunFlag) return;
             if (e.ChangedButton == MouseButton.Left)
             {
-                if (System.Windows.MessageBox.Show(Lang.T("是否重置右平台单片工时"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
+                if (ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("是否重置右平台单片工时"), Lang.T("提示"), MessageBoxButton.OKCancel, MessageBoxImage.Information, MessageBoxResult.OK, System.Windows.MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.OK)
                 {
                     global.rightParameter.PieceTime = 0;
                     Lb_MW_RightPieceTime.Content = global.rightParameter.PieceTime.ToString();
@@ -10408,7 +10462,7 @@ public void InspectionAuthorization()
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("当前处于急停模式，请先复位"));
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("当前处于急停模式，请先复位"));
             }
             Common.Common.CloseAllPopups();
         }
@@ -10921,7 +10975,7 @@ public void InspectionAuthorization()
 
 
                     //}
-                    if (MessageBoxResult.Yes == System.Windows.MessageBox.Show(Lang.T("档案复制完成，是否保存?"), "Save", MessageBoxButton.YesNo, MessageBoxImage.None, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly))
+                    if (MessageBoxResult.Yes == ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("档案复制完成，是否保存?"), "Save", MessageBoxButton.YesNo, MessageBoxImage.None, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly))
                     {
                         Common.Common.SaveProductData(false);
                         RefreshDataGridFun();
@@ -11032,7 +11086,7 @@ public void InspectionAuthorization()
                     global.leftParameter.SearchRectangle2 = global.rightParameter.SearchRectangle2;
                     global.leftParameter.CircleRadius1 = global.rightParameter.CircleRadius1;
                     global.leftParameter.CircleRadius2 = global.rightParameter.CircleRadius2;
-                    if (MessageBoxResult.Yes == System.Windows.MessageBox.Show(Lang.T("档案复制完成，是否保存?"), "Save", MessageBoxButton.YesNo, MessageBoxImage.None, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly))
+                    if (MessageBoxResult.Yes == ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("档案复制完成，是否保存?"), "Save", MessageBoxButton.YesNo, MessageBoxImage.None, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly))
                     {
                         Common.Common.SaveProductData(true);
                         RefreshDataGridFun();
@@ -11274,7 +11328,7 @@ public void InspectionAuthorization()
                     }
                     else
                     {
-                        if (MessageBoxResult.OK == System.Windows.MessageBox.Show(Lang.T("未查找到标准规则命名的右档案，将新建右档案请确认！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.None, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly))
+                        if (MessageBoxResult.OK == ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("未查找到标准规则命名的右档案，将新建右档案请确认！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.None, MessageBoxResult.Yes, System.Windows.MessageBoxOptions.DefaultDesktopOnly))
                         {
                             global.systemParameter.RightProjPath = path;
                             global.systemParameter.RightProjName = name;

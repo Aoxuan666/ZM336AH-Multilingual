@@ -139,7 +139,7 @@ namespace ZMSYSTEM.Control
             Bitmap bitmap = (Bitmap)pic.Clone();
             string code =  dec.DecQRCode(bitmap, QR);
             //Common.Common.ShowMessageBox("二维码解析结果："+code);
-            System.Windows.MessageBox.Show(Lang.T("二维码解析结果：")+ code.ToString(), Lang.T("提示"), MessageBoxButton.OK,MessageBoxImage.Information, MessageBoxResult.OK,System.Windows.MessageBoxOptions.DefaultDesktopOnly);
+            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("二维码解析结果：")+ code.ToString(), Lang.T("提示"), MessageBoxButton.OK,MessageBoxImage.Information, MessageBoxResult.OK,System.Windows.MessageBoxOptions.DefaultDesktopOnly);
 
         }
         public static Bitmap BitmapSourceToBitmap(BitmapSource source)

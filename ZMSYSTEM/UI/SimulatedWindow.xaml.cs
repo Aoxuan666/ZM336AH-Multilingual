@@ -31,6 +31,7 @@ using ZMSYSTEM.Services;
 using Seprays.Motion;
 using Seprays.Core;
 using ZMSYSTEM.Common;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 
 namespace ZMSYSTEM.UI

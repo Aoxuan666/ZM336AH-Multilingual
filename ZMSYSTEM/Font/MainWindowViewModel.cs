@@ -65,6 +65,10 @@ namespace ZMSYSTEM.Font
             FontStyle fontStyle, FontWeight fontWeight,
             FontStretch fontStretch, double fontSize)
         {
+            if (string.IsNullOrEmpty(text))
+            {
+                return new Size(0, fontSize);
+            }
             Typeface typeface = new Typeface(fontFamily, fontStyle, fontWeight, fontStretch);
             GlyphTypeface glyphTypeface;
 
@@ -83,7 +87,11 @@ namespace ZMSYSTEM.Font
             {
                 if (text[n] == '\n')
                     break;
-                ushort glyphIndex = glyphTypeface.CharacterToGlyphMap[text[n]];
+                ushort glyphIndex;
+                if (!glyphTypeface.CharacterToGlyphMap.TryGetValue(text[n], out glyphIndex))
+                {
+                    return MeasureTextSize(text, fontFamily, fontStyle, fontWeight, fontStretch, fontSize);
+                }
 
 
                 double width = glyphTypeface.AdvanceWidths[glyphIndex] * fontSize;
@@ -105,7 +113,7 @@ namespace ZMSYSTEM.Font
             return new Size(totalWidth, height);
         }
 
-        private static int minFontSize = 1;
+        private static int minFontSize = 8;
         private static int maxFontSize = 500;
         /// <summary>
         /// Limits the size of the control font.
@@ -123,6 +131,10 @@ namespace ZMSYSTEM.Font
             FontStretch fontStretch,
             double width, double height)
         {
+            if (width <= 1 || height <= 1)
+            {
+                return 12;
+            }
             for (int i = minFontSize; i <= maxFontSize; i++)
             {
                 Size size = MeasureText(text, fontFamily, fontStyle,

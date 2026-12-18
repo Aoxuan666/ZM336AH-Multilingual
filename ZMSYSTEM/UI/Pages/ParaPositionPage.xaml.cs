@@ -38,6 +38,7 @@ using ZMSYSTEM.UI;
 using Seprays.EdgeFound;
 using Seprays.Core.Tools;
 using Seprays.MarkVision;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 namespace ZMSYSTEM.UI.Pages
 {
     /// <summary>

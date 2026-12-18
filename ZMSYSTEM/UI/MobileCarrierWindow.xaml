@@ -4003,12 +4003,12 @@
                                             <TextBox  x:Name="tx_MeasureCount" Grid.Row="1" Text="{Binding cpkParam.MeasureCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                         </Grid>
 
-                                        <Grid Grid.Column="4">
+                                        <Grid Grid.Column="4" Grid.ColumnSpan="2" Margin="0,0,8,0">
                                             <Grid.RowDefinitions>
-                                                <RowDefinition />
-                                                <RowDefinition Height="30.438" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="*" />
                                             </Grid.RowDefinitions>
-                                            <Label Content="{lang:Tr 精度（mm）}" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" VerticalContentAlignment="Bottom"/>
+                                            <Label Content="{lang:Tr 精度（mm）}" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" VerticalContentAlignment="Bottom" HorizontalContentAlignment="Left"/>
                                             <TextBox x:Name="tx_Precision" Grid.Row="1" Text="{Binding cpkParam.Precision, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                         </Grid>
                                     </Grid>
@@ -4041,16 +4041,16 @@
                                                 <RowDefinition Height="*" />
                                                 <RowDefinition Height="*" />
                                             </Grid.RowDefinitions>
-                                            <Label Content="{lang:Tr 取图次数}" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" VerticalContentAlignment="Bottom"/>
+                                            <Label Content="{lang:Tr 取图次数}" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" VerticalContentAlignment="Bottom" HorizontalContentAlignment="Left"/>
                                             <TextBox x:Name="tx_GrabImageCount" Grid.Row="1" Text="{Binding cpkParam.GrabImageCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                         </Grid>
 
-                                        <Grid Grid.Column="4">
+                                        <Grid Grid.Column="4" Grid.ColumnSpan="2" Margin="0,0,8,0">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="*" />
                                                 <RowDefinition Height="*" />
                                             </Grid.RowDefinitions>
-                                            <Label Content="{lang:Tr 'CCD对位稳定时间(ms)'}" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" Margin="0" />
+                                            <Label Content="{lang:Tr 'CCD对位稳定时间(ms)'}" ContentTemplate="{StaticResource CompactCaption}" Padding="2,0" VerticalContentAlignment="Bottom" HorizontalContentAlignment="Left" Margin="0"/>
                                             <TextBox x:Name="CCD_Timer" Grid.Row="1" Text="{Binding cpkParam.CCD_Timer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                         </Grid>
                                     </Grid>
@@ -4062,22 +4062,22 @@
                                         </Grid.ColumnDefinitions>
                                         <GroupBox  Header="{lang:Tr 测量台板}"  Grid.Column="0" Foreground="Black">
                                             <Grid>
-                                                <StackPanel  Orientation="Horizontal" >
-                                                    <RadioButton Unchecked="Rb_CPK_Left_Unchecked" Checked="Rb_CPK_Left_Checked"  x:Name="rb_CPK_Left" Content="{lang:Tr 左}"  HorizontalAlignment="Center"  VerticalAlignment="Center"  GroupName="Group1" IsChecked="{Binding cpkParam.CPK_Left, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                                </StackPanel>
-                                                <StackPanel  Orientation="Vertical"  VerticalAlignment="Center">
-                                                    <RadioButton x:Name="rb_CPK_Right" Content="{lang:Tr 右}" HorizontalAlignment="Center"  VerticalAlignment="Center" GroupName="Group1" IsChecked="{Binding cpkParam.CPK_Right, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                                </StackPanel>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <RadioButton Grid.Column="0" Unchecked="Rb_CPK_Left_Unchecked" Checked="Rb_CPK_Left_Checked" x:Name="rb_CPK_Left" Content="{lang:Tr 左}" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group1" IsChecked="{Binding cpkParam.CPK_Left, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                                <RadioButton Grid.Column="1" x:Name="rb_CPK_Right" Content="{lang:Tr 右}" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group1" IsChecked="{Binding cpkParam.CPK_Right, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                             </Grid>
                                         </GroupBox>
                                         <GroupBox Header="{lang:Tr 测量方式}" Grid.Column="2" Foreground="Black" >
                                             <Grid>
-                                                <StackPanel  Orientation="Horizontal" >
-                                                    <RadioButton x:Name="rb_CPK" Content="CPK" HorizontalAlignment="Center"  VerticalAlignment="Center" GroupName="Group2" IsChecked="{Binding cpkParam.CPK, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                                </StackPanel>
-                                                <StackPanel  Orientation="Vertical"  VerticalAlignment="Center">
-                                                    <RadioButton x:Name="rb_CMK" Content="CMK" HorizontalAlignment="Center"  VerticalAlignment="Center" GroupName="Group2" IsChecked="{Binding cpkParam.CMK, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                                </StackPanel>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <RadioButton Grid.Column="0" x:Name="rb_CPK" Content="CPK" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group2" IsChecked="{Binding cpkParam.CPK, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                                <RadioButton Grid.Column="1" x:Name="rb_CMK" Content="CMK" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group2" IsChecked="{Binding cpkParam.CMK, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                             </Grid>
                                         </GroupBox>
                                     </Grid>
@@ -4089,15 +4089,9 @@
                                                     <ColumnDefinition Width="1*"/>
                                                     <ColumnDefinition Width="1*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <StackPanel  Orientation="Horizontal"  Grid.Column="0">
-                                                    <RadioButton x:Name="rb_EntryFactory" Content="{lang:Tr 入厂}" HorizontalAlignment="Center"  VerticalAlignment="Center"  GroupName="Group3" IsChecked="{Binding cpkParam.EntryFactory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                                </StackPanel>
-                                                <StackPanel  Orientation="Horizontal"  Grid.Column="1">
-                                                    <RadioButton x:Name="rb_GeneralInvestigation" Content="{lang:Tr 普查}" HorizontalAlignment="Center"  VerticalAlignment="Center"  GroupName="Group3" IsChecked="{Binding cpkParam.GeneralInvestigation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                                </StackPanel>
-                                                <StackPanel  Orientation="Horizontal"  Grid.Column="2">
-                                                    <RadioButton x:Name="rb_Maintain" Content="{lang:Tr 维修}" HorizontalAlignment="Center"  VerticalAlignment="Center"  GroupName="Group3" IsChecked="{Binding cpkParam.Maintain, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                                </StackPanel>
+                                                <RadioButton Grid.Column="0" x:Name="rb_EntryFactory" Content="{lang:Tr 入厂}" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group3" IsChecked="{Binding cpkParam.EntryFactory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                                <RadioButton Grid.Column="1" x:Name="rb_GeneralInvestigation" Content="{lang:Tr 普查}" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group3" IsChecked="{Binding cpkParam.GeneralInvestigation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                                <RadioButton Grid.Column="2" x:Name="rb_Maintain" Content="{lang:Tr 维修}" HorizontalAlignment="Center" VerticalAlignment="Center" GroupName="Group3" IsChecked="{Binding cpkParam.Maintain, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                             </Grid>
                                         </GroupBox>
                                     </Grid>

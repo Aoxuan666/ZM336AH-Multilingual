@@ -3,7 +3,7 @@
     "code": "es-ES",
     "name": "Spanish",
     "nativeName": "Español",
-    "version": "3.2.1.5",
+    "version": "3.2.1.6",
     "fontFamily": "Segoe UI",
     "fontScale": 0.92,
     "aliases": [
@@ -4178,6 +4178,16 @@
     "马达参数": "Parámetros motor",
     "高度=": "Altura=",
     "默认速度回零失败 方法:LookForOrigin 异常描述:": "Error origen vel. defecto Método: LookForOrigin Error:",
-    "鼠标双击显示版本日志": "Doble clic para ver registro versión"
+    "鼠标双击显示版本日志": "Doble clic para ver registro versión",
+    "重试": "Reintentar",
+    "中止": "Anular",
+    "忽略": "Omitir",
+    "MessageBox|确定": "Aceptar",
+    "MessageBox|取消": "Cancelar",
+    "MessageBox|是": "Sí",
+    "MessageBox|否": "No",
+    "MessageBox|重试": "Reintentar",
+    "MessageBox|中止": "Anular",
+    "MessageBox|忽略": "Omitir"
   }
 }

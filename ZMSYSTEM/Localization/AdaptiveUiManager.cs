@@ -36,6 +36,8 @@ namespace ZMSYSTEM.Localization
             DependencyProperty.RegisterAttached("OrigMaxWidthIsLocal", typeof(bool), typeof(AdaptiveUiManager), new PropertyMetadata(false));
         private static readonly DependencyProperty TrimAppliedProperty =
             DependencyProperty.RegisterAttached("TrimApplied", typeof(bool), typeof(AdaptiveUiManager), new PropertyMetadata(false));
+        private static readonly DependencyProperty AppliedTextProperty =
+            DependencyProperty.RegisterAttached("AppliedText", typeof(string), typeof(AdaptiveUiManager), new PropertyMetadata(null));
         private static readonly DependencyProperty AutoToolTipAppliedProperty =
             DependencyProperty.RegisterAttached("AutoToolTipApplied", typeof(bool), typeof(AdaptiveUiManager), new PropertyMetadata(false));
 
@@ -195,15 +197,26 @@ namespace ZMSYSTEM.Localization
 
             CaptureBaseline(tb);
 
-            if (IsOverflowing(tb, host, text, out double availW, out bool widthOverflow))
+            // 若文本内容已变更（例如切换语言），先还原旧的 MaxWidth/Trimming，等待新布局后再评估，避免残留旧 MaxWidth 造成误截断
+            string prevText = tb.GetValue(AppliedTextProperty) as string;
+            if ((bool)tb.GetValue(TrimAppliedProperty) && !string.Equals(prevText, text, StringComparison.Ordinal))
             {
-                // 单行宽度溢出且 TextBlock 自身宽度未受约束时，以可见宽度作为 MaxWidth，使省略号生效（不改变字号与外部布局）
-                if (tb.TextWrapping == TextWrapping.NoWrap && widthOverflow && availW > 8 && double.IsNaN(tb.Width))
+                RestoreTrimming(tb);
+                ClearAutoToolTip(owner);
+                ScheduleFit(owner, DispatcherPriority.ContextIdle);
+                return;
+            }
+
+            if (IsOverflowing(tb, host, text, out double availW, out bool widthOverflow, out bool needsMaxWidthCap))
+            {
+                // 仅当控件存在明确裁剪边界/固定宽度且需要截断时，才设置 MaxWidth，绝不对 Auto 宽度控件循环扣减
+                if (tb.TextWrapping == TextWrapping.NoWrap && widthOverflow && needsMaxWidthCap && availW > 8 && double.IsNaN(tb.Width))
                 {
                     tb.MaxWidth = availW;
                 }
                 tb.TextTrimming = TextTrimming.CharacterEllipsis;
                 tb.SetValue(TrimAppliedProperty, true);
+                tb.SetValue(AppliedTextProperty, text);
                 SetAutoToolTip(owner, text);
             }
             else
@@ -213,33 +226,61 @@ namespace ZMSYSTEM.Localization
             }
         }
 
-        private static bool IsOverflowing(TextBlock tb, FrameworkElement host, string text, out double availW, out bool widthOverflow)
+        private static bool IsOverflowing(TextBlock tb, FrameworkElement host, string text, out double availW, out bool widthOverflow, out bool needsMaxWidthCap)
         {
             widthOverflow = false;
+            needsMaxWidthCap = false;
             availW = tb.ActualWidth;
             double availH = tb.ActualHeight;
 
             // 父容器分配的布局槽小于控件期望尺寸时，WPF 会对控件进行布局裁剪
             Geometry clip = LayoutInformation.GetLayoutClip(tb);
+            bool tbClipped = clip != null && !clip.Bounds.IsEmpty && clip.Bounds.Width < tb.ActualWidth - 0.5;
             if (clip != null && !clip.Bounds.IsEmpty)
             {
                 availW = Math.Min(availW, clip.Bounds.Width);
                 availH = Math.Min(availH, clip.Bounds.Height);
+                if (tbClipped) needsMaxWidthCap = true;
             }
             if (!double.IsNaN(tb.Width) && tb.Width > 0) availW = Math.Min(availW, tb.Width);
             if (!double.IsNaN(tb.Height) && tb.Height > 0) availH = Math.Min(availH, tb.Height);
 
             if (host is System.Windows.Controls.Control ctl && !(host is TabItem))
             {
-                double hostW = ctl.ActualWidth;
                 Geometry hostClip = LayoutInformation.GetLayoutClip(ctl);
-                if (hostClip != null && !hostClip.Bounds.IsEmpty) hostW = Math.Min(hostW, hostClip.Bounds.Width);
-                if (hostW > 0)
+                bool hostHasClip = hostClip != null && !hostClip.Bounds.IsEmpty && hostClip.Bounds.Width < ctl.ActualWidth - 0.5;
+                bool hostExplicitWidth = !double.IsNaN(ctl.Width) && ctl.Width > 0;
+                bool hostExplicitMaxWidth = !double.IsInfinity(ctl.MaxWidth) && ctl.MaxWidth > 0;
+
+                // 仅当宿主有显式宽度/最大宽度或真实发生布局裁剪时，按实际坐标偏移计算可用宽度；
+                // 对 Width=Auto 且未裁剪的 RadioButton/CheckBox/Button/Label 绝不扣减固定 chrome，彻底杜绝 "Slow -> Sl..." 级联缩窄
+                if (hostHasClip || hostExplicitWidth || hostExplicitMaxWidth)
                 {
-                    double chrome = ctl.Padding.Left + ctl.Padding.Right + ctl.BorderThickness.Left + ctl.BorderThickness.Right;
-                    if (ctl is CheckBox || ctl is RadioButton) chrome += 18;
-                    double inner = hostW - chrome;
-                    if (inner > 4) availW = Math.Min(availW, inner);
+                    double hostVisibleW = ctl.ActualWidth;
+                    if (hostClip != null && !hostClip.Bounds.IsEmpty)
+                        hostVisibleW = Math.Min(hostVisibleW, hostClip.Bounds.Width);
+                    if (hostExplicitWidth)
+                        hostVisibleW = Math.Min(hostVisibleW, ctl.Width);
+                    if (hostExplicitMaxWidth)
+                        hostVisibleW = Math.Min(hostVisibleW, ctl.MaxWidth);
+
+                    double offsetX = 0;
+                    try
+                    {
+                        if (ctl.IsAncestorOf(tb))
+                        {
+                            Point origin = tb.TransformToAncestor(ctl).Transform(new Point(0, 0));
+                            if (origin.X > 0) offsetX = origin.X;
+                        }
+                    }
+                    catch { }
+
+                    double inner = hostVisibleW - offsetX - ctl.BorderThickness.Right - ctl.Padding.Right;
+                    if (inner > 4 && inner < availW - 0.5)
+                    {
+                        availW = inner;
+                        needsMaxWidthCap = true;
+                    }
                 }
             }
 
@@ -256,7 +297,7 @@ namespace ZMSYSTEM.Localization
                 {
                     Trimming = TextTrimming.None
                 };
-                widthOverflow = ft.WidthIncludingTrailingWhitespace > availW + 1.0;
+                widthOverflow = ft.WidthIncludingTrailingWhitespace > availW + 1.5;
                 return widthOverflow;
             }
             else
@@ -329,6 +370,7 @@ namespace ZMSYSTEM.Localization
         {
             if (!(bool)tb.GetValue(TrimAppliedProperty)) return;
             tb.SetValue(TrimAppliedProperty, false);
+            tb.ClearValue(AppliedTextProperty);
 
             if ((bool)tb.GetValue(OrigTrimmingIsLocalProperty)) tb.TextTrimming = (TextTrimming)tb.GetValue(OrigTrimmingProperty);
             else tb.ClearValue(TextBlock.TextTrimmingProperty);

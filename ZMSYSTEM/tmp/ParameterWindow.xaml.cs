@@ -32,6 +32,7 @@ using ZMSYSTEM.Altimetry;
 using ZMSYSTEM.Common;
 using ZMSYSTEM.Language;
 using ZMSYSTEM.UI.Pages;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM.UI
 {
@@ -5590,7 +5591,7 @@ namespace ZMSYSTEM.UI
                     if (!ret)
                     {
                         string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(err);
-                        System.Windows.MessageBox.Show(msg);
+                        ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                         return false;
                     }
 

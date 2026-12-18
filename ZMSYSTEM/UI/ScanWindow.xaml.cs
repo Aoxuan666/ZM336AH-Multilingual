@@ -35,6 +35,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using ZMSYSTEM.Common;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM.UI
 {
@@ -2857,7 +2858,7 @@ namespace ZMSYSTEM.UI
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -3115,7 +3116,7 @@ namespace ZMSYSTEM.UI
             }
             else
             {
-                System.Windows.MessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("未连接控制器！\r\n请重新连接。"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
         }
@@ -15310,7 +15311,7 @@ namespace ZMSYSTEM.UI
                                 App.Current.Dispatcher.Invoke(new Action(() =>
                                 {
                                     Common.Common.WriteMessage(false, ThisFile, "CheckPathData", (int)SystemErr.Err_OPERATE_SPATH_FAIL, Lang.T("编号:") + dt.Rows[i][0].ToString() + Lang.T("切削笔记录数据不完整"));
-                                    System.Windows.MessageBox.Show(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), Lang.T("信息"));
+                                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("请完善切削笔记录数据.  或使用鼠标右键\r\n      单击下方表格对应的切削记录，选择修改"), Lang.T("信息"));
                                 }));
                                 return false;
                             }

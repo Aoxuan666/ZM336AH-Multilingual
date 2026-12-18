@@ -40,6 +40,8 @@ namespace Seprays.Model.Localization
 
         private static List<LanguageMeta> _availableLanguages = new List<LanguageMeta> { BuiltInChineseMeta };
         private static readonly Dictionary<string, string> _codeToFilePath = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, LanguagePack> _embeddedPacks = new Dictionary<string, LanguagePack>(StringComparer.OrdinalIgnoreCase);
+        private static Assembly _embeddedPackAssembly;
         private static readonly ConcurrentDictionary<System.Enum, string> EnumDescCache = new ConcurrentDictionary<System.Enum, string>();
         private static readonly ConcurrentDictionary<string, byte> MissingKeys = new ConcurrentDictionary<string, byte>(StringComparer.Ordinal);
 
@@ -90,14 +92,29 @@ namespace Seprays.Model.Localization
         }
 
         /// <summary>
-        /// 应用启动时调用：扫描 Languages 目录并加载持久化语言（兼容旧 "en" / "0" / "1"）
+        /// 应用启动时调用：扫描内置回退语言包与外部 Languages 目录并加载持久化语言（兼容旧 "en" / "0" / "1"）
         /// </summary>
         public static void Initialize(string languagesDirectory, string initialLanguageCode)
+        {
+            Initialize(languagesDirectory, initialLanguageCode, null);
+        }
+
+        /// <summary>
+        /// 应用启动时调用：支持注册内嵌语言包程序集作为防过期/防缺失兜底，
+        /// 若磁盘旧版语言包缺失词条或版本号低于内嵌语言包，自动以内嵌新版兜底修复，同时保留新版外部自定义词条。
+        /// </summary>
+        public static void Initialize(string languagesDirectory, string initialLanguageCode, Assembly embeddedPackAssembly)
         {
             lock (SyncRoot)
             {
                 if (!string.IsNullOrWhiteSpace(languagesDirectory))
                     _languagesDir = languagesDirectory;
+
+                if (embeddedPackAssembly != null)
+                {
+                    _embeddedPackAssembly = embeddedPackAssembly;
+                    LoadEmbeddedPacksLocked(embeddedPackAssembly);
+                }
 
                 ScanLanguagePacksLocked();
             }
@@ -141,8 +158,12 @@ namespace Seprays.Model.Localization
                         matched = _availableLanguages.FirstOrDefault(m => !string.Equals(m.Code, DefaultLanguageCode, StringComparison.OrdinalIgnoreCase));
                     }
 
-                    string filePath;
-                    if (matched == null || !_codeToFilePath.TryGetValue(matched.Code, out filePath) || !File.Exists(filePath))
+                    string filePath = null;
+                    bool hasDisk = matched != null && _codeToFilePath.TryGetValue(matched.Code, out filePath) && File.Exists(filePath);
+                    LanguagePack embeddedPack = null;
+                    bool hasEmbedded = matched != null && _embeddedPacks.TryGetValue(matched.Code, out embeddedPack) && embeddedPack != null;
+
+                    if (matched == null || (!hasDisk && !hasEmbedded))
                     {
                         targetMeta = BuiltInChineseMeta;
                         targetDict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -150,16 +171,38 @@ namespace Seprays.Model.Localization
                     }
                     else
                     {
-                        var pack = LoadPackFile(filePath);
-                        if (pack == null)
+                        LanguagePack diskPack = hasDisk ? LoadPackFile(filePath) : null;
+                        if (diskPack == null && embeddedPack == null)
                             return false;
 
-                        targetMeta = pack.Meta ?? matched;
                         targetDict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-                        if (pack.Translations != null)
+                        if (diskPack != null && embeddedPack != null)
                         {
-                            foreach (var kv in pack.Translations)
-                                targetDict[kv.Key] = kv.Value;
+                            // 若磁盘语言包版本 >= 内嵌版本：内嵌垫底补齐缺词，磁盘覆盖保留现场自定义翻译；
+                            // 若磁盘语言包版本更旧（例如旧构建目录残留的 en-US.json）：磁盘垫底，内嵌新版覆盖修复过期/错误词条！
+                            int cmp = CompareVersion(diskPack.Meta?.Version, embeddedPack.Meta?.Version);
+                            if (cmp >= 0)
+                            {
+                                MergeInto(targetDict, embeddedPack.Translations);
+                                MergeInto(targetDict, diskPack.Translations);
+                                targetMeta = diskPack.Meta ?? embeddedPack.Meta ?? matched;
+                            }
+                            else
+                            {
+                                MergeInto(targetDict, diskPack.Translations);
+                                MergeInto(targetDict, embeddedPack.Translations);
+                                targetMeta = embeddedPack.Meta ?? diskPack.Meta ?? matched;
+                            }
+                        }
+                        else if (diskPack != null)
+                        {
+                            MergeInto(targetDict, diskPack.Translations);
+                            targetMeta = diskPack.Meta ?? matched;
+                        }
+                        else
+                        {
+                            MergeInto(targetDict, embeddedPack.Translations);
+                            targetMeta = embeddedPack.Meta ?? matched;
                         }
                         isZh = false;
                     }
@@ -312,32 +355,102 @@ namespace Seprays.Model.Localization
             return value.ToString();
         }
 
+        private static void LoadEmbeddedPacksLocked(Assembly assembly)
+        {
+            _embeddedPacks.Clear();
+            if (assembly == null) return;
+            try
+            {
+                foreach (string resName in assembly.GetManifestResourceNames().OrderBy(n => n, StringComparer.OrdinalIgnoreCase))
+                {
+                    if (!resName.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    if (resName.IndexOf(".Languages.", StringComparison.OrdinalIgnoreCase) < 0)
+                        continue;
+
+                    using (Stream stream = assembly.GetManifestResourceStream(resName))
+                    {
+                        if (stream == null) continue;
+                        using (var reader = new StreamReader(stream, Encoding.UTF8, true))
+                        {
+                            var pack = SimpleJson.ParseLanguagePack(reader.ReadToEnd());
+                            if (pack?.Meta == null || string.IsNullOrWhiteSpace(pack.Meta.Code))
+                                continue;
+                            if (string.Equals(pack.Meta.Code, DefaultLanguageCode, StringComparison.OrdinalIgnoreCase))
+                                continue;
+                            _embeddedPacks[pack.Meta.Code] = pack;
+                        }
+                    }
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private static void MergeInto(Dictionary<string, string> dest, Dictionary<string, string> src)
+        {
+            if (src == null) return;
+            foreach (var kv in src)
+            {
+                if (!string.IsNullOrEmpty(kv.Value))
+                    dest[kv.Key] = kv.Value;
+            }
+        }
+
+        private static int CompareVersion(string v1, string v2)
+        {
+            Version p1 = ParsePackVersion(v1);
+            Version p2 = ParsePackVersion(v2);
+            if (p1 != null && p2 != null) return p1.CompareTo(p2);
+            if (p1 != null) return 1;
+            if (p2 != null) return -1;
+            return string.Compare(v1 ?? string.Empty, v2 ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static Version ParsePackVersion(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return null;
+            string s = raw.Trim();
+            if (s.StartsWith("v", StringComparison.OrdinalIgnoreCase)) s = s.Substring(1);
+            int dash = s.IndexOf('-');
+            if (dash > 0) s = s.Substring(0, dash);
+            Version parsed;
+            return Version.TryParse(s, out parsed) ? parsed : null;
+        }
+
         private static void ScanLanguagePacksLocked()
         {
             _availableLanguages = new List<LanguageMeta> { BuiltInChineseMeta };
             _codeToFilePath.Clear();
+            var seenCodes = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { DefaultLanguageCode };
 
-            if (!Directory.Exists(_languagesDir))
-                return;
-
-            foreach (string file in Directory.GetFiles(_languagesDir, "*.json", SearchOption.TopDirectoryOnly).OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
+            if (Directory.Exists(_languagesDir))
             {
-                string fileName = Path.GetFileName(file);
-                if (fileName.StartsWith("_", StringComparison.Ordinal))
-                    continue;
-
-                var pack = LoadPackFile(file);
-                if (pack == null || pack.Meta == null || string.IsNullOrWhiteSpace(pack.Meta.Code))
-                    continue;
-
-                if (string.Equals(pack.Meta.Code, DefaultLanguageCode, StringComparison.OrdinalIgnoreCase))
-                    continue;
-
-                if (!_codeToFilePath.ContainsKey(pack.Meta.Code))
+                foreach (string file in Directory.GetFiles(_languagesDir, "*.json", SearchOption.TopDirectoryOnly).OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
                 {
+                    string fileName = Path.GetFileName(file);
+                    if (fileName.StartsWith("_", StringComparison.Ordinal))
+                        continue;
+
+                    var pack = LoadPackFile(file);
+                    if (pack == null || pack.Meta == null || string.IsNullOrWhiteSpace(pack.Meta.Code))
+                        continue;
+
+                    if (seenCodes.Contains(pack.Meta.Code))
+                        continue;
+
                     _codeToFilePath[pack.Meta.Code] = file;
+                    seenCodes.Add(pack.Meta.Code);
                     _availableLanguages.Add(pack.Meta);
                 }
+            }
+
+            foreach (var kv in _embeddedPacks.OrderBy(p => p.Key, StringComparer.OrdinalIgnoreCase))
+            {
+                if (seenCodes.Contains(kv.Key)) continue;
+                seenCodes.Add(kv.Key);
+                _availableLanguages.Add(kv.Value.Meta);
             }
         }
 

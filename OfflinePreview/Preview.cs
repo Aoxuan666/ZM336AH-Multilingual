@@ -43,6 +43,17 @@ namespace Offline {
  public class Pack {
     public Dictionary<string,string> translations {get;set;}
  }
+ public class SimRightRow {
+    public string Index {get;set;}
+    public string Info {get;set;}
+    public bool GCCheck {get;set;}
+    public bool CZCheck {get;set;}
+    public Brush CheckBackground {get;set;}
+    public Visibility CbVisibility0 {get;set;}
+    public Visibility LbVisibility0 {get;set;}
+    public Visibility CbVisibility {get;set;}
+    public Visibility LbVisibility {get;set;}
+ }
 
  public class Preview : Window {
     const string Home="MainWindow", Settings="ParameterWindow";
@@ -525,6 +536,8 @@ namespace Offline {
         var msg=TryFind<ListBox>(mw,"ListBox_Message"); if(msg!=null)msg.Items.Add("Offline preview  ·  DEMO");
         var rows=SamplePathRows();
         foreach(string n in new[]{"LeftDataGrid","RightDataGrid"}){var dg=TryFind<DataGrid>(mw,n);if(dg!=null)dg.ItemsSource=rows;}
+        var tb4=TryFind<TextBlock>(mw,"Tb_Property4"); if(tb4!=null)tb4.Text="1026-L.pro";
+        var tb8=TryFind<TextBlock>(mw,"Tb_Property8"); if(tb8!=null)tb8.Text="Test1217-R.pro";
         var thumb=BuildFiducialThumb();
         foreach(string n in new[]{"LeftMarkImage1","LeftMarkImage2","RightMarkImage1","RightMarkImage2"}){var im=TryFind<Image>(mw,n);if(im!=null)im.Source=thumb;}
     }
@@ -689,7 +702,27 @@ namespace Offline {
                 foreach(string n in new[]{"img1","img2","img3"}){var im=TryFind<Image>(view,n);if(im!=null && im.Source==null){im.Source=fp;im.Stretch=Stretch.Uniform;}}
             }
             else if(name=="SetLoginWindow"){
-                Find<Frame>("FramePage").Content=Application.LoadComponent(new Uri("Views/RightPage.xaml",UriKind.Relative));
+                var udg=TryFind<DataGrid>(view,"UserDataGrid");
+                if(udg!=null){
+                    udg.ItemsSource=new[]{
+                        new{Index="1",UserName="ZM",RightName=""},
+                        new{Index="2",UserName="Root",RightName=T("最高权限")},
+                        new{Index="3",UserName="Def_Superintendent",RightName=T("管理者")},
+                        new{Index="4",UserName="Def_Engineer",RightName=T("工程人员")},
+                        new{Index="5",UserName="Def_Operator",RightName=T("操作人员")}
+                    };
+                }
+                var rf=(UserControl)Application.LoadComponent(new Uri("Views/RightFormPage.xaml",UriKind.Relative));
+                var rdg=TryFind<DataGrid>(rf,"RightDataGrid");
+                if(rdg!=null){
+                    rdg.ItemsSource=new[]{
+                        new SimRightRow{Index="No.",Info="",GCCheck=false,CZCheck=false,CheckBackground=new SolidColorBrush(Color.FromRgb(0,129,129)),CbVisibility0=Visibility.Hidden,LbVisibility0=Visibility.Visible,CbVisibility=Visibility.Hidden,LbVisibility=Visibility.Visible},
+                        new SimRightRow{Index="1",Info=T("刀具"),GCCheck=true,CZCheck=true,CheckBackground=Brushes.Transparent,CbVisibility0=Visibility.Visible,LbVisibility0=Visibility.Hidden,CbVisibility=Visibility.Visible,LbVisibility=Visibility.Hidden},
+                        new SimRightRow{Index="3",Info=T("程式"),GCCheck=true,CZCheck=false,CheckBackground=Brushes.Transparent,CbVisibility0=Visibility.Visible,LbVisibility0=Visibility.Hidden,CbVisibility=Visibility.Visible,LbVisibility=Visibility.Hidden},
+                        new SimRightRow{Index="12",Info=T("清除累计记录"),GCCheck=true,CZCheck=true,CheckBackground=Brushes.Transparent,CbVisibility0=Visibility.Visible,LbVisibility0=Visibility.Hidden,CbVisibility=Visibility.Visible,LbVisibility=Visibility.Hidden}
+                    };
+                }
+                Find<Frame>("FramePage").Content=rf;
             }
             view.AddHandler(Button.ClickEvent,new RoutedEventHandler(ClickView));
         }catch(Exception ex){
@@ -901,6 +934,24 @@ namespace Offline {
                 }
                 Go(Home);Log("Language OK "+codes[i]);
             }
+            // Capture 1920x1080 MainWindow (zh-CN + en-US) and Maintenance IO tab (zh-CN + en-US)
+            foreach(int li in new[]{0, 1}){
+                languages.SelectedIndex=li;
+                Go(Settings);
+                Tabs().SelectedIndex=7;
+                var tabIo=Find<TabItem>("tab_IO");
+                if(tabIo!=null) tabIo.IsSelected=true;
+                UpdateLayout();
+                Save(Path.Combine(check,"Settings-"+codes[li]+"-IO.png"));
+            }
+            Width=1920; Height=1080; UpdateLayout();
+            foreach(int li in new[]{0, 1}){
+                languages.SelectedIndex=li;
+                Go(Home);
+                UpdateLayout();
+                Save(Path.Combine(check,"Home-1920-"+codes[li]+".png"));
+            }
+            Width=1366; Height=768; UpdateLayout();
         }catch(Exception ex){failures++;Log("ERROR switch "+ex);}
         Log("DONE errors="+failures);Application.Current.Shutdown(failures);
     }

@@ -3,7 +3,7 @@
     "code": "ja-JP",
     "name": "Japanese",
     "nativeName": "日本語",
-    "version": "3.2.1.5",
+    "version": "3.2.1.6",
     "fontFamily": "Meiryo UI",
     "fontScale": 0.95,
     "aliases": [
@@ -4179,6 +4179,16 @@
     "马达参数": "モータパラメータ",
     "高度=": "高さ=",
     "默认速度回零失败 方法:LookForOrigin 异常描述:": "標準速度原点復帰失敗 Method:LookForOrigin 異常詳細:",
-    "鼠标双击显示版本日志": "ダブルクリックでバージョン履歴表示"
+    "鼠标双击显示版本日志": "ダブルクリックでバージョン履歴表示",
+    "重试": "再試行",
+    "中止": "中止",
+    "忽略": "無視",
+    "MessageBox|确定": "OK",
+    "MessageBox|取消": "キャンセル",
+    "MessageBox|是": "はい",
+    "MessageBox|否": "いいえ",
+    "MessageBox|重试": "再試行",
+    "MessageBox|中止": "中止",
+    "MessageBox|忽略": "無視"
   }
 }

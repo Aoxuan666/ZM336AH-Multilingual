@@ -108,6 +108,7 @@
     <Compile Include="Language\DescriptionEn.cs" />
     <Compile Include="Localization\Lang.cs" />
     <Compile Include="Localization\LanguagePack.cs" />
+    <Compile Include="Localization\NativeDialogLocalizer.cs" />
     <Compile Include="Localization\SimpleJson.cs" />
     <Compile Include="Module\IModule.cs" />
     <Compile Include="MotionPoint.cs" />

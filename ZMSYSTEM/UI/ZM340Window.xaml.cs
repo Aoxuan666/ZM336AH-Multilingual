@@ -35,6 +35,7 @@ using System.Text.RegularExpressions;
 using Color = System.Windows.Media.Color;
 using ColorConverter = System.Windows.Media.ColorConverter;
 using System.Reflection;
+using MessageBox = ZMSYSTEM.Localization.LocalizedMessageBox;
 
 namespace ZMSYSTEM.UI
 {
@@ -443,7 +444,7 @@ namespace ZMSYSTEM.UI
                 // 关真空
                 err = (int)SystemErr.Err_Palletize_VacuumFeeding_Failed;
                 string msg = Lang.T("保存移栽档案数据异常，请确认！") + Common.Common.GetErrDescription(err);
-                System.Windows.MessageBox.Show(msg);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                 return;
             }
             if (!global.palletize.CheckVacuumIsWithMaterial(ref isWithMaterial, ref err,true)) return;
@@ -452,7 +453,7 @@ namespace ZMSYSTEM.UI
                 // 关真空
                 err = (int)SystemErr.Err_Palletize_VacuumPush_Failed;
                 string msg = Lang.T("保存移栽档案数据异常，请确认！") + Common.Common.GetErrDescription(err);
-                System.Windows.MessageBox.Show(msg);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                 return;
             }
             // 关真空
@@ -481,7 +482,7 @@ namespace ZMSYSTEM.UI
                 if (!ret)
                 {
                     string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(err);
-                    System.Windows.MessageBox.Show(msg);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                     return;
                 }
 
@@ -2953,7 +2954,7 @@ namespace ZMSYSTEM.UI
                     {
                         global.Machine.SetMachineState(MachineState.STANDBY);
                     }
-                    System.Windows.MessageBox.Show(Lang.T("保存成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("保存成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
 
                 
 
@@ -3380,7 +3381,7 @@ namespace ZMSYSTEM.UI
                 }
             }
             catch { }
-            System.Windows.MessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
 
             return;
         ERR:
@@ -3581,7 +3582,7 @@ namespace ZMSYSTEM.UI
 
             }
 
-            System.Windows.MessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
+            ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("轴点设定成功！"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
 
             return;
         ERR:
@@ -3769,7 +3770,7 @@ namespace ZMSYSTEM.UI
                 if (!ret)
                 {
                     string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(liftErr);
-                    System.Windows.MessageBox.Show(msg);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                     return false;
                 }
 
@@ -3898,7 +3899,7 @@ namespace ZMSYSTEM.UI
                         if (!ret)
                         {
                             string msg = Lang.T("移载出料气缸下降失败,异常信息：") + Common.Common.GetErrDescription(err);
-                            System.Windows.MessageBox.Show(msg);
+                            ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                             return;
                         }
                     }
@@ -4545,7 +4546,7 @@ namespace ZMSYSTEM.UI
             if (!ret)
             {
                 string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(err);
-                System.Windows.MessageBox.Show(msg);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                 return;
             }
             Btn_PcbOutDown.Background = new SolidColorBrush(Color.FromRgb(120, 120, 120));
@@ -4561,7 +4562,7 @@ namespace ZMSYSTEM.UI
                 : Convert.ToSingle(Tb_Curpos_MZ.Text);
             if (pos != 0)
             {
-                System.Windows.MessageBox.Show(Lang.T("请先将移载Z轴回零"));
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("请先将移载Z轴回零"));
                 return;
             }
             err = 0;
@@ -4569,7 +4570,7 @@ namespace ZMSYSTEM.UI
             if (!ret)
             {
                 string msg = Lang.T("移载出料气缸下降失败,异常信息：") + Common.Common.GetErrDescription(err);
-                System.Windows.MessageBox.Show(msg);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                 return;
             }
             Btn_PcbOutDown.Background = new SolidColorBrush(Color.FromRgb(255, 255, 120));
@@ -4590,7 +4591,7 @@ namespace ZMSYSTEM.UI
                 if (!ret)
                 {
                     string msg = Lang.T("移载出料清料失败,异常信息：") + Common.Common.GetErrDescription(err);
-                    System.Windows.MessageBox.Show(msg);
+                    ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                     return;
                 }
             }
@@ -4608,7 +4609,7 @@ namespace ZMSYSTEM.UI
             if (!ret)
             {
                 string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(err);
-                System.Windows.MessageBox.Show(msg);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                 return false;
             }
 
@@ -4779,12 +4780,12 @@ namespace ZMSYSTEM.UI
                 //    global.systemParameter.Speed_IX = Convert.ToSingle(Tb_PcbSpeed.Text);
 
 
-                System.Windows.MessageBox.Show(Lang.T("储存内定值成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK/*, MessageBoxOptions.DefaultDesktopOnly*/);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("储存内定值成功"), Lang.T("提示"), MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK/*, MessageBoxOptions.DefaultDesktopOnly*/);
             }
             catch (Exception ex)
             {
 
-                System.Windows.MessageBox.Show(Lang.T("储存内定值失败，失败明细：") + ex.Message);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(Lang.T("储存内定值失败，失败明细：") + ex.Message);
             }
             finally
             {
@@ -4812,7 +4813,7 @@ namespace ZMSYSTEM.UI
             if (!ret)
             {
                 string msg = Lang.T("移载出料气缸上升失败,异常信息：") + Common.Common.GetErrDescription(err);
-                System.Windows.MessageBox.Show(msg);
+                ZMSYSTEM.Localization.LocalizedMessageBox.Show(msg);
                 return;
             }
 

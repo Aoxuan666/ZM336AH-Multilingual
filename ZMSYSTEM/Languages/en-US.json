@@ -3,7 +3,7 @@
     "code": "en-US",
     "name": "English",
     "nativeName": "English",
-    "version": "3.2.1.5",
+    "version": "3.2.1.6",
     "fontFamily": "Segoe UI",
     "fontScale": 0.95,
     "aliases": [
@@ -2793,7 +2793,7 @@
     "权限设定存档": "Save Permissions",
     "权限超时": "Permission timeout",
     "条码": "Barcode",
-    "条码:": "-->Barcode:",
+    "条码:": "Barcode:",
     "条码NG不排出": "Do not reject barcode-NG boards",
     "条码上传路径": "Barcode Upload Path",
     "条码不能为空": "The barcode cannot be empty",
@@ -4181,6 +4181,16 @@
     "马达参数": "Motor Parameters",
     "高度=": "Height=",
     "默认速度回零失败 方法:LookForOrigin 异常描述:": "Homing at default speed failed Method: LookForOrigin Error description:",
-    "鼠标双击显示版本日志": "Double-click to view version log"
+    "鼠标双击显示版本日志": "Double-click to view version log",
+    "重试": "Retry",
+    "中止": "Abort",
+    "忽略": "Ignore",
+    "MessageBox|确定": "OK",
+    "MessageBox|取消": "Cancel",
+    "MessageBox|是": "Yes",
+    "MessageBox|否": "No",
+    "MessageBox|重试": "Retry",
+    "MessageBox|中止": "Abort",
+    "MessageBox|忽略": "Ignore"
   }
 }

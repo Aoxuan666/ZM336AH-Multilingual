@@ -3,7 +3,7 @@
     "code": "de-DE",
     "name": "German",
     "nativeName": "Deutsch",
-    "version": "3.2.1.5",
+    "version": "3.2.1.6",
     "fontFamily": "Segoe UI",
     "fontScale": 0.9,
     "aliases": [
@@ -4178,6 +4178,16 @@
     "马达参数": "Motorparameter",
     "高度=": "Höhe=",
     "默认速度回零失败 方法:LookForOrigin 异常描述:": "Referenzfahrt mit Standardgeschw. fehlgeschl. Methode: LookForOrigin Fehler:",
-    "鼠标双击显示版本日志": "Doppelklick für Versionsprotokoll"
+    "鼠标双击显示版本日志": "Doppelklick für Versionsprotokoll",
+    "重试": "Wiederholen",
+    "中止": "Abbrechen",
+    "忽略": "Ignorieren",
+    "MessageBox|确定": "OK",
+    "MessageBox|取消": "Abbrechen",
+    "MessageBox|是": "Ja",
+    "MessageBox|否": "Nein",
+    "MessageBox|重试": "Wiederholen",
+    "MessageBox|中止": "Abbrechen",
+    "MessageBox|忽略": "Ignorieren"
   }
 }
