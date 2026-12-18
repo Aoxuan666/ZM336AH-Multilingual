@@ -84,11 +84,13 @@
                                         <RowDefinition Height="1.35*"/>
                                         <RowDefinition Height="0.55*"/>
                                     </Grid.RowDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="14,7,14,2" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,7,10,2">
+                                        <Rectangle x:Name="iconRect" Width="76" Height="64" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/权限常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/权限常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Margin="4,-1,4,2" Padding="2,0" HorizontalContentAlignment="Center" Foreground="Black" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
@@ -100,7 +102,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFAFFFFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/权限动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/权限动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -110,7 +112,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#CCA2A2A2"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/权限不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/权限不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -133,11 +135,13 @@
                                         <RowDefinition Height="1.35*"/>
                                         <RowDefinition Height="0.55*"/>
                                     </Grid.RowDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="14,7,14,2" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,7,10,2">
+                                        <Rectangle x:Name="iconRect" Width="76" Height="64" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/刀具制具常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/刀具制具常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Margin="4,-1,4,2" Padding="2,0" HorizontalContentAlignment="Center" Foreground="Black" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
@@ -149,7 +153,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFAFFFFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/刀具制具动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/刀具制具动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -159,7 +163,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#CCA2A2A2"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/刀具制具不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/刀具制具不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -182,11 +186,13 @@
                                         <RowDefinition Height="1.35*"/>
                                         <RowDefinition Height="0.55*"/>
                                     </Grid.RowDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="14,7,14,2" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,7,10,2">
+                                        <Rectangle x:Name="iconRect" Width="76" Height="64" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/对位常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/对位常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Margin="4,-1,4,2" Padding="2,0" HorizontalContentAlignment="Center" Foreground="Black" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
@@ -198,7 +204,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFAFFFFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/对位动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/对位动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -208,7 +214,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#CCA2A2A2"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/对位不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/对位不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -231,11 +237,13 @@
                                         <RowDefinition Height="1.35*"/>
                                         <RowDefinition Height="0.55*"/>
                                     </Grid.RowDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="14,7,14,2" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,7,10,2">
+                                        <Rectangle x:Name="iconRect" Width="76" Height="64" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/程式常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/程式常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Margin="4,-1,4,2" Padding="2,0" HorizontalContentAlignment="Center" Foreground="Black" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
@@ -247,7 +255,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFAFFFFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/程式动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/程式动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -257,7 +265,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#CCA2A2A2"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/程式不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/程式不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -280,11 +288,13 @@
                                         <RowDefinition Height="1.35*"/>
                                         <RowDefinition Height="0.55*"/>
                                     </Grid.RowDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="14,7,14,2" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,7,10,2">
+                                        <Rectangle x:Name="iconRect" Width="76" Height="64" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/模拟常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/模拟常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Margin="4,-1,4,2" Padding="2,0" HorizontalContentAlignment="Center" Foreground="Black" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
@@ -296,7 +306,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFAFFFFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/模拟动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/模拟动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -306,7 +316,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#CCA2A2A2"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/模拟不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/模拟不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -329,11 +339,13 @@
                                         <RowDefinition Height="1.35*"/>
                                         <RowDefinition Height="0.55*"/>
                                     </Grid.RowDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="14,7,14,2" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,7,10,2">
+                                        <Rectangle x:Name="iconRect" Width="76" Height="64" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/作业高度常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/作业高度常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Margin="4,-1,4,2" Padding="2,0" HorizontalContentAlignment="Center" Foreground="Black" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
@@ -345,7 +357,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFAFFFFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/作业高度动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/作业高度动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -355,7 +367,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#CCA2A2A2"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/作业高度不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/作业高度不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -378,11 +390,13 @@
                                         <RowDefinition Height="1.35*"/>
                                         <RowDefinition Height="0.55*"/>
                                     </Grid.RowDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="14,7,14,2" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,7,10,2">
+                                        <Rectangle x:Name="iconRect" Width="76" Height="64" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/中心矫正常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/中心矫正常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Margin="4,-1,4,2" Padding="2,0" HorizontalContentAlignment="Center" Foreground="Black" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
@@ -394,7 +408,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFAFFFFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/中心矫正动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/中心矫正动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -404,7 +418,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#CCA2A2A2"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/中心矫正不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/中心矫正不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -427,11 +441,13 @@
                                         <RowDefinition Height="1.35*"/>
                                         <RowDefinition Height="0.55*"/>
                                     </Grid.RowDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="14,7,14,2" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,7,10,2">
+                                        <Rectangle x:Name="iconRect" Width="76" Height="64" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/参数常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/参数常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Margin="4,-1,4,2" Padding="2,0" HorizontalContentAlignment="Center" Foreground="Black" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
@@ -443,7 +459,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFAFFFFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/参数动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/参数动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -453,7 +469,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#CCA2A2A2"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/参数不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/参数不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -476,11 +492,13 @@
                                         <RowDefinition Height="1.35*"/>
                                         <RowDefinition Height="0.55*"/>
                                     </Grid.RowDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="14,7,14,2" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,7,10,2">
+                                        <Rectangle x:Name="iconRect" Width="76" Height="64" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/复位常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/复位常规状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Label x:Name="label" VerticalContentAlignment="Center" Grid.Row="1" Margin="4,-1,4,2" Padding="2,0" HorizontalContentAlignment="Center" Foreground="Black" Content="{TemplateBinding Content}" ContentTemplate="{StaticResource CompactCaption}"/>
                                 </Grid>
                             </Border>
@@ -492,7 +510,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFAFFFFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/复位动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/复位动态状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -502,7 +520,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#CCA2A2A2"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/复位不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/复位不可选状态.png" Viewbox="0.22,0.12,0.56,0.51" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -646,11 +664,13 @@
                                         <ColumnDefinition Width="0.56*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Column="0" Margin="3,3,2,3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,3,2,3">
+                                        <Rectangle x:Name="iconRect" Width="59" Height="74" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/切割常规状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/切割常规状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Grid Grid.Column="1" VerticalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
@@ -671,7 +691,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFCECEFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割动态状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割动态状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -680,7 +700,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FF7A7878"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割不可选状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割不可选状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -703,11 +723,13 @@
                                         <ColumnDefinition Width="0.62*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Column="0" Margin="3,3,2,3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,3,2,3">
+                                        <Rectangle x:Name="iconRect" Width="66" Height="73" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/档案常规状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/档案常规状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Grid Grid.Column="1" VerticalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
@@ -728,7 +750,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFCECEFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案动态状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案动态状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -737,7 +759,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FF7A7878"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案不可选状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案不可选状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -848,11 +870,13 @@
                                         <ColumnDefinition Width="0.56*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Column="0" Margin="3,3,2,3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,3,2,3">
+                                        <Rectangle x:Name="iconRect" Width="59" Height="74" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/切割常规状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/切割常规状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Grid Grid.Column="1" VerticalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
@@ -873,7 +897,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFCECEFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割动态状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割动态状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -882,7 +906,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FF7A7878"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割不可选状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割不可选状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -905,11 +929,13 @@
                                         <ColumnDefinition Width="0.62*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Column="0" Margin="3,3,2,3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,3,2,3">
+                                        <Rectangle x:Name="iconRect" Width="66" Height="73" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/档案常规状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/档案常规状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Grid Grid.Column="1" VerticalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
@@ -930,7 +956,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FFCECEFF"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案动态状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案动态状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -939,7 +965,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FF7A7878"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案不可选状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案不可选状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -1561,11 +1587,13 @@
                                         <ColumnDefinition Width="0.56*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Column="0" Margin="3,3,2,3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,3,2,3">
+                                        <Rectangle x:Name="iconRect" Width="59" Height="74" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/切割选中状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/切割选中状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Grid Grid.Column="1" VerticalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
@@ -1588,7 +1616,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FF7A7878"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割不可选状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割不可选状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -1611,11 +1639,13 @@
                                         <ColumnDefinition Width="0.62*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Column="0" Margin="3,3,2,3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,3,2,3">
+                                        <Rectangle x:Name="iconRect" Width="66" Height="73" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/档案选中状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/档案选中状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Grid Grid.Column="1" VerticalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
@@ -1638,7 +1668,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FF7A7878"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案不可选状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案不可选状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -1737,11 +1767,13 @@
                                         <ColumnDefinition Width="0.56*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Column="0" Margin="3,3,2,3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,3,2,3">
+                                        <Rectangle x:Name="iconRect" Width="59" Height="74" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/切割选中状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/切割选中状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Grid Grid.Column="1" VerticalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
@@ -1764,7 +1796,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FF7A7878"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割不可选状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/切割不可选状态.png" Viewbox="0.06,0.06,0.39,0.87" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -1787,11 +1819,13 @@
                                         <ColumnDefinition Width="0.62*"/>
                                         <ColumnDefinition Width="1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Rectangle x:Name="iconRect" Grid.Column="0" Margin="3,3,2,3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Viewbox Grid.Column="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,3,2,3">
+                                        <Rectangle x:Name="iconRect" Width="66" Height="73" RenderOptions.BitmapScalingMode="HighQuality">
                                         <Rectangle.Fill>
-                                            <ImageBrush ImageSource="/ZMQX;component/Image/档案选中状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                            <ImageBrush ImageSource="/ZMQX;component/Image/档案选中状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                         </Rectangle.Fill>
                                     </Rectangle>
+                                    </Viewbox>
                                     <Grid Grid.Column="1" VerticalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
@@ -1814,7 +1848,7 @@
                                 <Setter TargetName="border" Property="Background" Value="#FF7A7878"/>
                                 <Setter TargetName="iconRect" Property="Fill">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案不可选状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Uniform"/>
+                                        <ImageBrush ImageSource="/ZMQX;component/Image/档案不可选状态.png" Viewbox="0.06,0.07,0.44,0.86" ViewboxUnits="RelativeToBoundingBox" Stretch="Fill"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
